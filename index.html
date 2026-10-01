@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Assistant - Intelligent Document Q&A</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Marked.js for markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for a sleeker look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617; /* slate-950 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; /* slate-700 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; /* slate-600 */
+        }
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .4; }
+        }
+        /* Custom Markdown styling inside assistant responses */
+        .prose-custom p {
+            margin-bottom: 0.75rem;
+        }
+        .prose-custom p:last-child {
+            margin-bottom: 0;
+        }
+        .prose-custom ul {
+            list-style-type: disc;
+            padding-left: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose-custom ol {
+            list-style-type: decimal;
+            padding-left: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose-custom li {
+            margin-bottom: 0.25rem;
+        }
+        .prose-custom pre {
+            background-color: #0f172a; /* slate-900 */
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            margin: 0.75rem 0;
+            overflow-x: auto;
+            border: 1px solid #1e293b;
+        }
+        .prose-custom code {
+            font-family: monospace;
+            font-size: 0.875em;
+            color: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="h-full flex overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between hidden md:flex">
+        <!-- Sidebar Top -->
+        <div class="p-6">
+            <!-- Logo Section -->
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="h-9 w-9 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-white tracking-wide">RAG Assistant</h1>
+                    <p class="text-xs text-slate-400 font-medium">Intelligent Document Q&A</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="space-y-1">
+                <button onclick="switchTab('chat')" id="nav-chat" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors bg-indigo-600/10 text-indigo-400 hover:bg-indigo-600/20">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    <span>Chat</span>
+                </button>
+
+                <button onclick="switchTab('documents')" id="nav-documents" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-slate-400 hover:bg-slate-800 hover:text-white">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span>Documents</span>
+                </button>
+
+                <button onclick="switchTab('about')" id="nav-about" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-slate-400 hover:bg-slate-800 hover:text-white">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>About</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Sidebar Bottom Footer -->
+        <div class="p-6 border-t border-slate-800">
+            <p class="text-[10px] text-slate-500 font-medium tracking-wider uppercase">Architecture</p>
+            <p class="text-xs text-slate-400 mt-1">Powered by LangChain + FAISS + Groq</p>
+        </div>
+    </aside>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="flex-1 flex flex-col h-full bg-slate-950 overflow-hidden relative">
+
+        <!-- MOBILE HEADER -->
+        <header class="md:hidden flex items-center justify-between p-4 bg-slate-900 border-b border-slate-800">
+            <div class="flex items-center space-x-2">
+                <div class="h-7 w-7 bg-indigo-600 rounded flex items-center justify-center">
+                    <svg class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                    </svg>
+                </div>
+                <h1 class="text-sm font-bold text-white">RAG Assistant</h1>
+            </div>
+            
+            <!-- Mobile Menu Buttons -->
+            <div class="flex space-x-2">
+                <button onclick="switchTab('chat')" class="p-2 text-slate-400 hover:text-white rounded" title="Chat">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                </button>
+                <button onclick="switchTab('documents')" class="p-2 text-slate-400 hover:text-white rounded" title="Documents">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                </button>
+                <button onclick="switchTab('about')" class="p-2 text-slate-400 hover:text-white rounded" title="About">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- TOP BAR -->
+        <div class="px-8 py-4 border-b border-slate-900 flex items-center justify-between bg-slate-950/50 backdrop-blur-sm z-10">
+            <div>
+                <h2 id="view-title" class="text-lg font-semibold text-white">RAG Document Assistant</h2>
+                <p id="view-subtitle" class="text-xs text-slate-400">Ask questions and get answers from your uploaded documents.</p>
+            </div>
+            <div class="flex items-center space-x-2 bg-emerald-500/10 text-emerald-400 px-3 py-1.5 rounded-full text-xs font-semibold border border-emerald-500/20">
+                <span class="h-2 w-2 rounded-full bg-emerald-500 pulse-dot"></span>
+                <span>RAG System Online</span>
+            </div>
+        </div>
+
+        <!-- MAIN VIEW PORT (SCROLLABLE CONTENT AREA) -->
+        <div class="flex-1 overflow-y-auto relative flex flex-col" id="view-port">
+            
+            <!-- VIEW 1: CHAT INTERFACE -->
+            <div id="tab-chat" class="flex-1 flex flex-col p-6 max-w-4xl mx-auto w-full relative">
+                <!-- Welcome/Empty State -->
+                <div id="welcome-state" class="flex-1 flex flex-col items-center justify-center text-center px-4 my-8">
+                    <div class="h-16 w-16 bg-indigo-600/10 rounded-2xl flex items-center justify-center border border-indigo-600/20 mb-6 shadow-xl shadow-indigo-600/5">
+                        <svg class="h-8 w-8 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white tracking-tight">Ask Your Documents Anything</h3>
+                    <p class="text-slate-400 mt-2 max-w-md text-sm">Upload a document to the data folder and ask questions based on its content.</p>
+
+                    <!-- Example Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 w-full max-w-2xl">
+                        <button onclick="submitExample('What is the main objective of this document?')" class="p-4 bg-slate-900/50 hover:bg-slate-900 border border-slate-800 hover:border-indigo-600/30 rounded-xl text-left transition duration-200 group">
+                            <h4 class="text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-1">Objective</h4>
+                            <p class="text-sm text-slate-300 group-hover:text-white transition-colors">"What is the main objective of this document?"</p>
+                        </button>
+
+                        <button onclick="submitExample('What tools and technologies are used?')" class="p-4 bg-slate-900/50 hover:bg-slate-900 border border-slate-800 hover:border-indigo-600/30 rounded-xl text-left transition duration-200 group">
+                            <h4 class="text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-1">Stack</h4>
+                            <p class="text-sm text-slate-300 group-hover:text-white transition-colors">"What tools and technologies are used?"</p>
+                        </button>
+
+                        <button onclick="submitExample('Summarize the key findings.')" class="p-4 bg-slate-900/50 hover:bg-slate-900 border border-slate-800 hover:border-indigo-600/30 rounded-xl text-left transition duration-200 group">
+                            <h4 class="text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-1">Summary</h4>
+                            <p class="text-sm text-slate-300 group-hover:text-white transition-colors">"Summarize the key findings."</p>
+                        </button>
+
+                        <button onclick="submitExample('What are the major conclusions?')" class="p-4 bg-slate-900/50 hover:bg-slate-900 border border-slate-800 hover:border-indigo-600/30 rounded-xl text-left transition duration-200 group">
+                            <h4 class="text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-1">Conclusion</h4>
+                            <p class="text-sm text-slate-300 group-hover:text-white transition-colors">"What are the major conclusions?"</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat History Messages -->
+                <div id="chat-messages" class="flex-1 space-y-6 pb-28 hidden">
+                    <!-- Dynamic Messages Inserted Here -->
+                </div>
+            </div>
+
+            <!-- VIEW 2: KNOWLEDGE BASE -->
+            <div id="tab-documents" class="hidden p-8 max-w-4xl mx-auto w-full">
+                <h3 class="text-xl font-bold text-white mb-6">Knowledge Base</h3>
+                
+                <!-- Document Upload Card -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 mb-8 shadow-xl">
+                    <h4 class="text-sm font-semibold text-white mb-4">Upload New Document</h4>
+                    <div id="upload-zone" class="border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-xl p-6 flex flex-col items-center justify-center transition-colors cursor-pointer" onclick="document.getElementById('file-input').click()">
+                        <svg class="h-10 w-10 text-slate-500 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                        <p class="text-sm text-slate-300 font-medium">Click to upload or drag & drop a file</p>
+                        <p class="text-xs text-slate-500 mt-1">Supported: PDF, TXT, CSV, DOCX, XLSX, JSON (Max 20MB)</p>
+                        <input type="file" id="file-input" class="hidden" accept=".pdf,.txt,.csv,.xlsx,.docx,.json" onchange="handleFileSelect(event)">
+                    </div>
+                    
+                    <div id="selected-file-container" class="hidden mt-4 flex items-center justify-between p-3 bg-slate-950 border border-slate-800 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-indigo-400">📄</span>
+                            <span id="selected-file-name" class="text-sm font-medium text-white">document.pdf</span>
+                            <span id="selected-file-size" class="text-xs text-slate-500">1.2 MB</span>
+                        </div>
+                        <button onclick="clearSelectedFile(event)" class="text-slate-500 hover:text-white">✕</button>
+                    </div>
+                    
+                    <div id="upload-progress-container" class="hidden mt-4">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span id="upload-status-text" class="text-xs font-medium text-indigo-400 flex items-center space-x-1.5">
+                                <svg class="animate-spin h-3.5 w-3.5 text-indigo-500" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                <span>Re-indexing documents (this might take a few moments)...</span>
+                            </span>
+                            <span id="upload-progress-percent" class="text-xs text-slate-500">Processing...</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                            <div id="upload-progress-bar" class="bg-indigo-600 h-full w-1/3 animate-pulse"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="upload-error-box" class="hidden mt-4 p-3 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-lg text-xs flex justify-between items-center">
+                        <span id="upload-error-message">Error uploading file.</span>
+                        <button onclick="document.getElementById('upload-error-box').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+                    </div>
+                    
+                    <div id="upload-success-box" class="hidden mt-4 p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-lg text-xs flex justify-between items-center">
+                        <span id="upload-success-message">File uploaded and indexed successfully!</span>
+                        <button onclick="document.getElementById('upload-success-box').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+                    </div>
+                    
+                    <div class="mt-4 flex justify-end">
+                        <button id="upload-btn" onclick="uploadSelectedFile()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-semibold transition disabled:opacity-50" disabled>
+                            Start Indexing
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document Table Card -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-800 bg-slate-900/50">
+                                    <th class="px-6 py-4 text-xs font-semibold text-slate-400 uppercase tracking-wider">Document Name</th>
+                                    <th class="px-6 py-4 text-xs font-semibold text-slate-400 uppercase tracking-wider">Size</th>
+                                    <th class="px-6 py-4 text-xs font-semibold text-slate-400 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-4 text-xs font-semibold text-slate-400 uppercase tracking-wider">Chunks</th>
+                                    <th class="px-6 py-4 text-xs font-semibold text-slate-400 uppercase tracking-wider">Vector Store</th>
+                                </tr>
+                            </thead>
+                            <tbody id="document-list-body" class="divide-y divide-slate-800">
+                                <!-- Loaded dynamically. Shows sample loading row initially. -->
+                                <tr>
+                                    <td colspan="5" class="px-6 py-8 text-center text-slate-500 text-sm">
+                                        Loading indexed documents...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Note card -->
+                <div class="bg-indigo-600/10 border border-indigo-600/20 p-5 rounded-xl mt-6 shadow-lg shadow-indigo-600/5">
+                    <h4 class="text-sm font-semibold text-white">How to Index New Documents</h4>
+                    <p class="text-xs text-indigo-300/80 mt-1 leading-relaxed">
+                        To add new knowledge, simply paste PDF, TXT, CSV, DOCX, XLSX, or JSON files inside the project's <code class="bg-slate-900 px-1 py-0.5 rounded text-white font-mono text-[10px]">data/</code> directory. When you query the assistant or launch the application, it will scan the data directory, segment the content, generate embeddings, and construct the FAISS vector database automatically.
+                    </p>
+                </div>
+            </div>
+
+            <!-- VIEW 3: ABOUT PAGE -->
+            <div id="tab-about" class="hidden p-8 max-w-4xl mx-auto w-full space-y-10">
+                <!-- Section 1: Intro -->
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-4">About This Project</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed max-w-3xl">
+                        This project is a Retrieval-Augmented Generation (RAG) system that allows users to ask questions about documents. It retrieves relevant document content using semantic vector search and uses an LLM to generate context-aware answers.
+                    </p>
+                </div>
+
+                <!-- Section 2: Tech Stack -->
+                <div>
+                    <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">Technology Stack</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg text-sm font-medium text-white flex items-center space-x-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                            <span>Python</span>
+                        </span>
+                        <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg text-sm font-medium text-white flex items-center space-x-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span>
+                            <span>LangChain</span>
+                        </span>
+                        <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg text-sm font-medium text-white flex items-center space-x-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+                            <span>FAISS</span>
+                        </span>
+                        <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg text-sm font-medium text-white flex items-center space-x-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+                            <span>Sentence Transformers</span>
+                        </span>
+                        <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg text-sm font-medium text-white flex items-center space-x-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                            <span>Groq LLM</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Section 3: Visual Pipeline Diagram -->
+                <div>
+                    <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-6">Interactive RAG Pipeline</h4>
+                    <div class="bg-slate-900/50 border border-slate-800/80 p-8 rounded-xl flex flex-col items-center justify-center max-w-2xl mx-auto space-y-4">
+                        
+                        <!-- Pipeline Steps -->
+                        <div class="flex flex-col items-center w-full max-w-sm space-y-3">
+                            <div class="w-full text-center py-2.5 px-4 bg-slate-900 border border-slate-800 rounded-lg text-xs font-semibold text-slate-300">
+                                📄 Document Loader
+                            </div>
+                            <div class="text-indigo-500">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 13l-7 7-7-7m14-6l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="w-full text-center py-2.5 px-4 bg-slate-900 border border-slate-800 rounded-lg text-xs font-semibold text-slate-300">
+                                ⚙️ Recursive Text Chunking
+                            </div>
+                            <div class="text-indigo-500">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 13l-7 7-7-7m14-6l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="w-full text-center py-2.5 px-4 bg-slate-900 border border-slate-800 rounded-lg text-xs font-semibold text-slate-300">
+                                🧠 Sentence Transformers Embeddings
+                            </div>
+                            <div class="text-indigo-500">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 13l-7 7-7-7m14-6l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="w-full text-center py-2.5 px-4 bg-slate-900 border border-slate-800 rounded-lg text-xs font-semibold text-indigo-400 border-indigo-600/30 bg-indigo-600/5 shadow-lg shadow-indigo-600/5">
+                                🔍 FAISS Vector Database Search
+                            </div>
+                            <div class="text-indigo-500">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 13l-7 7-7-7m14-6l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="w-full text-center py-2.5 px-4 bg-slate-900 border border-slate-800 rounded-lg text-xs font-semibold text-slate-300">
+                                📊 Context Compression & Injection
+                            </div>
+                            <div class="text-indigo-500">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 13l-7 7-7-7m14-6l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="w-full text-center py-2.5 px-4 bg-slate-900 border border-slate-800 rounded-lg text-xs font-semibold text-slate-300">
+                                ⚡ Groq Cloud LLM Integration
+                            </div>
+                            <div class="text-indigo-500">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 13l-7 7-7-7m14-6l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                            <div class="w-full text-center py-2.5 px-4 bg-emerald-600/10 border border-emerald-500/30 rounded-lg text-xs font-semibold text-emerald-400 shadow-lg shadow-emerald-500/5">
+                                💬 Generated Answer Output
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Section 4: How It Works -->
+                <div>
+                    <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-6">How It Works</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 bg-slate-900 border border-slate-800 rounded-xl">
+                            <span class="text-xs font-bold text-indigo-400">Step 01</span>
+                            <h5 class="text-sm font-semibold text-white mt-1">Load</h5>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Raw files are loaded and parsed into clean documents using Langchain document loaders.</p>
+                        </div>
+                        <div class="p-5 bg-slate-900 border border-slate-800 rounded-xl">
+                            <span class="text-xs font-bold text-indigo-400">Step 02</span>
+                            <h5 class="text-sm font-semibold text-white mt-1">Embed</h5>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Text segments are converted into semantic vector embeddings using local Sentence Transformers.</p>
+                        </div>
+                        <div class="p-5 bg-slate-900 border border-slate-800 rounded-xl">
+                            <span class="text-xs font-bold text-indigo-400">Step 03</span>
+                            <h5 class="text-sm font-semibold text-white mt-1">Retrieve</h5>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">FAISS index performs high-speed cosine vector search to fetch the most relevant text chunks.</p>
+                        </div>
+                        <div class="p-5 bg-slate-900 border border-slate-800 rounded-xl">
+                            <span class="text-xs font-bold text-indigo-400">Step 04</span>
+                            <h5 class="text-sm font-semibold text-white mt-1">Generate</h5>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">The Groq LLM evaluates the prompt injected with matching document context to deliver a grounded answer.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CHAT INPUT AREA (STAYS AT THE BOTTOM OF CHAT TAB) -->
+        <div id="chat-input-container" class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-slate-950 via-slate-950 to-transparent">
+            <div class="max-w-4xl mx-auto w-full relative">
+                <!-- Error Alert Box -->
+                <div id="error-box" class="hidden mb-4 p-4 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-xl text-xs flex justify-between items-center shadow-lg shadow-rose-500/5">
+                    <span id="error-message">Error processing query.</span>
+                    <button onclick="closeError()" class="text-slate-400 hover:text-white font-semibold">✕</button>
+                </div>
+
+                <!-- Input Box -->
+                <form id="chat-form" onsubmit="handleFormSubmit(event)" class="relative bg-slate-900 border border-slate-800 hover:border-slate-700 focus-within:border-indigo-600/60 focus-within:ring-2 focus-within:ring-indigo-600/10 rounded-2xl shadow-2xl transition duration-200 flex flex-col">
+                    <textarea id="user-input" rows="1" placeholder="Ask a question about your document..." 
+                              class="w-full bg-transparent border-0 text-sm placeholder-slate-500 text-white focus:ring-0 focus:outline-none resize-none px-5 py-4 min-h-[52px] max-h-[200px]"
+                              oninput="autoGrow(this)" onkeydown="checkSubmit(event)"></textarea>
+                    
+                    <div class="flex items-center justify-between px-5 pb-3 pt-1">
+                        <!-- Left indicator: show loading state text -->
+                        <div id="status-spinner" class="text-xs text-slate-400 flex items-center space-x-2 font-medium opacity-0 transition-opacity duration-200">
+                            <svg class="animate-spin h-3.5 w-3.5 text-indigo-500" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span id="spinner-text">Searching documents...</span>
+                        </div>
+
+                        <!-- Right Send Button -->
+                        <button type="submit" id="send-btn" class="p-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg shadow-lg shadow-indigo-600/25 transition disabled:opacity-50 disabled:hover:bg-indigo-600" disabled>
+                            <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Tab switching state
+        let currentTab = 'chat';
+        const views = {
+            'chat': {
+                title: 'RAG Document Assistant',
+                subtitle: 'Ask questions and get answers from your uploaded documents.'
+            },
+            'documents': {
+                title: 'Knowledge Base',
+                subtitle: 'Manage and view indexed reference files in FAISS store.'
+            },
+            'about': {
+                title: 'About This Project',
+                subtitle: 'RAG system architecture, technology stack, and workflow.'
+            }
+        };
+
+        const chatInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const errorBox = document.getElementById('error-box');
+        const errorMessage = document.getElementById('error-message');
+        const statusSpinner = document.getElementById('status-spinner');
+        const spinnerText = document.getElementById('spinner-text');
+
+        // Watch input keydown to enable/disable send button
+        chatInput.addEventListener('input', () => {
+            sendBtn.disabled = chatInput.value.trim().length === 0;
+        });
+
+        // Tab switcher
+        function switchTab(tabId) {
+            currentTab = tabId;
+
+            // Update Titles
+            document.getElementById('view-title').innerText = views[tabId].title;
+            document.getElementById('view-subtitle').innerText = views[tabId].subtitle;
+
+            // Toggle active tabs views
+            document.getElementById('tab-chat').classList.add('hidden');
+            document.getElementById('tab-documents').classList.add('hidden');
+            document.getElementById('tab-about').classList.add('hidden');
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Hide/Show Chat Input globally
+            if (tabId === 'chat') {
+                document.getElementById('chat-input-container').classList.remove('hidden');
+            } else {
+                document.getElementById('chat-input-container').classList.add('hidden');
+            }
+
+            // Update Navigation Buttons Active Class
+            ['chat', 'documents', 'about'].forEach(t => {
+                const btn = document.getElementById(`nav-${t}`);
+                if (btn) {
+                    if (t === tabId) {
+                        btn.classList.add('bg-indigo-600/10', 'text-indigo-400');
+                        btn.classList.remove('text-slate-400', 'hover:bg-slate-800', 'hover:text-white');
+                    } else {
+                        btn.classList.remove('bg-indigo-600/10', 'text-indigo-400');
+                        btn.classList.add('text-slate-400', 'hover:bg-slate-800', 'hover:text-white');
+                    }
+                }
+            });
+
+            // If switching to documents, fetch dynamic document metadata
+            if (tabId === 'documents') {
+                fetchDocumentInfo();
+            }
+        }
+
+        // Auto-grow textarea height based on content
+        function autoGrow(element) {
+            element.style.height = "5px";
+            element.style.height = (element.scrollHeight) + "px";
+        }
+
+        // Enter to submit (Shift+Enter for newline)
+        function checkSubmit(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+            }
+        }
+
+        // Prepopulate message from example cards
+        function submitExample(text) {
+            chatInput.value = text;
+            autoGrow(chatInput);
+            sendBtn.disabled = false;
+            chatInput.focus();
+            
+            // Automatically submit the example query
+            document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+        }
+
+        // UI Error Handling
+        function showError(msg) {
+            errorMessage.innerText = msg;
+            errorBox.classList.remove('hidden');
+        }
+
+        // Explicitly dismiss error box
+        function closeError() {
+            errorBox.classList.add('hidden');
+        }
+
+        // Get dynamic documents status metadata from Backend
+        async function fetchDocumentInfo() {
+            const tableBody = document.getElementById('document-list-body');
+            try {
+                const response = await fetch('/info');
+                if (!response.ok) throw new Error('Failed to retrieve knowledge base information');
+                const data = await response.json();
+                
+                tableBody.innerHTML = '';
+                
+                if (!data.documents || data.documents.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="px-6 py-8 text-center text-slate-500 text-sm">
+                                No files found in directory. Upload files to <code>data/</code> folder.
+                            </td>
+                        </tr>`;
+                    return;
+                }
+                
+                data.documents.forEach(doc => {
+                    tableBody.innerHTML += `
+                        <tr class="hover:bg-slate-900/30 transition-colors">
+                            <td class="px-6 py-4 text-sm font-semibold text-white flex items-center space-x-2.5">
+                                <span class="text-indigo-400">📄</span>
+                                <span>${doc.name}</span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-slate-400">${doc.size_str}</td>
+                            <td class="px-6 py-4 text-sm">
+                                <span class="px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
+                                    ${data.status} ✓
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-mono text-slate-300 font-medium">${data.chunks}</td>
+                            <td class="px-6 py-4 text-sm font-semibold text-indigo-400">${data.vector_store}</td>
+                        </tr>`;
+                });
+
+            } catch (err) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-6 py-8 text-center text-rose-400 text-sm">
+                            ⚠️ Error communicating with backend: ${err.message}
+                        </td>
+                    </tr>`;
+            }
+        }
+
+        // Form Submit handler
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            closeError();
+
+            // Clear & Reset Input textarea height
+            chatInput.value = '';
+            chatInput.style.height = "52px";
+            sendBtn.disabled = true;
+
+            // Show chat area (if welcome state was visible)
+            document.getElementById('welcome-state').classList.add('hidden');
+            const messagesContainer = document.getElementById('chat-messages');
+            messagesContainer.classList.remove('hidden');
+
+            // 1. Add User Message to UI
+            appendMessage('user', text);
+            scrollToBottom();
+
+            // 2. Set Loading States
+            statusSpinner.classList.remove('opacity-0');
+            chatInput.disabled = true;
+            
+            // Cycle Loading Texts to make RAG status feel interactive
+            spinnerText.innerText = "Searching documents...";
+            const spinnerTimer = setTimeout(() => {
+                spinnerText.innerText = "Generating answer...";
+            }, 1200);
+
+            try {
+                // Submit POST Request to backend API
+                const response = await fetch('/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: text })
+                });
+
+                clearTimeout(spinnerTimer);
+
+                if (!response.ok) {
+                    const errData = await response.json();
+                    throw new Error(errData.detail || 'Backend API error occurred');
+                }
+
+                const data = await response.json();
+                
+                // 3. Add Assistant Message
+                appendMessage('assistant', data.answer);
+
+            } catch (error) {
+                showError(error.message);
+                // Print a fallback response in chat
+                appendMessage('assistant', `⚠️ **Error:** Unable to retrieve response from RAG backend.\n\nDetails: *${error.message}*`);
+            } finally {
+                // Reset states
+                chatInput.disabled = false;
+                statusSpinner.classList.add('opacity-0');
+                chatInput.focus();
+                scrollToBottom();
+            }
+        }
+
+        // Add bubbles to chat window
+        function appendMessage(sender, text) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageElement = document.createElement('div');
+            
+            if (sender === 'user') {
+                messageElement.className = 'flex flex-col items-end space-y-1';
+                messageElement.innerHTML = `
+                    <div class="max-w-[85%] bg-indigo-600 text-white rounded-2xl rounded-tr-none px-4.5 py-3 text-sm leading-relaxed shadow-lg shadow-indigo-600/10">
+                        ${escapeHTML(text).replace(/\n/g, '<br>')}
+                    </div>
+                `;
+            } else {
+                messageElement.className = 'flex flex-col space-y-1.5';
+                
+                // Render markdown safely using marked.js
+                // Allow simple raw lists/newlines/formatting
+                const htmlAnswer = marked.parse(text);
+
+                messageElement.innerHTML = `
+                    <div class="flex items-center space-x-2 text-xs font-semibold text-indigo-400">
+                        <span>🤖</span>
+                        <span>RAG Assistant</span>
+                    </div>
+                    <div class="max-w-[90%] bg-slate-900 border border-slate-800 text-slate-100 rounded-2xl rounded-tl-none px-5 py-4 text-sm leading-relaxed shadow-md shadow-slate-950/20 prose-custom">
+                        ${htmlAnswer}
+                    </div>
+                `;
+            }
+
+            messagesContainer.appendChild(messageElement);
+        }
+
+        // Helper to scroll view port to bottom
+        function scrollToBottom() {
+            const viewPort = document.getElementById('view-port');
+            viewPort.scrollTop = viewPort.scrollHeight;
+        }
+
+        // Clean text escape to prevent XSS on User input display
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+
+        // Selected file state
+        let selectedFile = null;
+
+        // Handles file input selection changes
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files.length === 0) return;
+            
+            selectedFile = files[0];
+            document.getElementById('selected-file-name').innerText = selectedFile.name;
+            
+            // Format size
+            let size = selectedFile.size;
+            let sizeStr = '';
+            for (let unit of ['B', 'KB', 'MB', 'GB']) {
+                if (size < 1024.0) {
+                    sizeStr = `${size.toFixed(1)} ${unit}`;
+                    break;
+                }
+                size /= 1024.0;
+            }
+            document.getElementById('selected-file-size').innerText = sizeStr;
+            
+            document.getElementById('selected-file-container').classList.remove('hidden');
+            document.getElementById('upload-btn').disabled = false;
+            
+            // Hide alerts
+            document.getElementById('upload-success-box').classList.add('hidden');
+            document.getElementById('upload-error-box').classList.add('hidden');
+            document.getElementById('upload-progress-container').classList.add('hidden');
+        }
+
+        // Clears current file selection
+        function clearSelectedFile(e) {
+            if (e) e.stopPropagation();
+            selectedFile = null;
+            document.getElementById('file-input').value = '';
+            document.getElementById('selected-file-container').classList.add('hidden');
+            document.getElementById('upload-btn').disabled = true;
+        }
+
+        // Uploads the selected file to `/upload` API
+        async function uploadSelectedFile() {
+            if (!selectedFile) return;
+
+            const btn = document.getElementById('upload-btn');
+            const progressContainer = document.getElementById('upload-progress-container');
+            const errorBox = document.getElementById('upload-error-box');
+            const successBox = document.getElementById('upload-success-box');
+            
+            btn.disabled = true;
+            errorBox.classList.add('hidden');
+            successBox.classList.add('hidden');
+            progressContainer.classList.remove('hidden');
+            
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    const data = await response.json();
+                    throw new Error(data.detail || 'Upload and indexing failed');
+                }
+                
+                const data = await response.json();
+                
+                // Show success message
+                document.getElementById('upload-success-message').innerText = data.message;
+                successBox.classList.remove('hidden');
+                clearSelectedFile();
+                
+                // Refresh list of documents
+                fetchDocumentInfo();
+            } catch (err) {
+                document.getElementById('upload-error-message').innerText = err.message;
+                errorBox.classList.remove('hidden');
+                btn.disabled = false;
+            } finally {
+                progressContainer.classList.add('hidden');
+            }
+        }
+
+        // Setup onload
+        window.onload = () => {
+            chatInput.focus();
+        };
+    </script>
+</body>
+</html>
