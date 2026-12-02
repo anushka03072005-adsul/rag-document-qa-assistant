@@ -34,9 +34,17 @@ class Settings(BaseSettings):
     # Comma-separated list of allowed frontend origins
     cors_origins: str = "http://localhost:5173"
 
-    # Retrieval (used from Phase 2 on; the DB column dimension must match)
+    # Uploads: files are stored under upload_dir/<workspace_id>/<document_id>.pdf
+    upload_dir: Path = REPO_ROOT / "storage" / "uploads"
+    max_upload_mb: int = 25
+
+    # Ingestion. Chunk size/overlap match the legacy system (1000/200 chars)
+    # so the Phase 4 comparison changes one thing at a time.
+    chunk_size: int = 1000
+    chunk_overlap: int = 200
     embedding_model: str = "all-MiniLM-L6-v2"
-    embedding_dim: int = 384
+    embedding_dim: int = 384  # must match the chunks.embedding column
+    embedding_batch_size: int = 32
 
     @property
     def cors_origin_list(self) -> list[str]:

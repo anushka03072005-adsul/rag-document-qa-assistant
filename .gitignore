@@ -39,3 +39,6 @@ eval/results/.baseline_index/
 # arXiv PDFs are fetched by eval/data/download.py, not redistributed
 eval/data/rag_paper.pdf
 eval/data/sbert_paper.pdf
+
+# Uploaded documents (local dev)
+storage/

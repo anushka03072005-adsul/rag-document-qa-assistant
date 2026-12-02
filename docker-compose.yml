@@ -27,11 +27,16 @@ services:
 
   api:
     build: ./backend
+    image: docmind-backend
     env_file: .env
-    environment:
+    environment: &backend-env
       # Inside the compose network, services are reached by name.
       DATABASE_URL: postgresql+psycopg://docmind:${POSTGRES_PASSWORD:-docmind}@postgres:5432/docmind
       REDIS_URL: redis://redis:6379/0
+      UPLOAD_DIR: /data/uploads
+    volumes: &backend-volumes
+      - uploads:/data/uploads   # shared: api writes the PDF, worker reads it
+      - models:/models          # Hugging Face model cache (downloaded once)
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -40,5 +45,19 @@ services:
       redis:
         condition: service_healthy
 
+  worker:
+    image: docmind-backend      # same image as api, different command
+    env_file: .env
+    environment: *backend-env
+    volumes: *backend-volumes
+    command: celery -A app.worker.celery_app worker --loglevel=info --concurrency=1
+    depends_on:
+      api:
+        condition: service_started   # api runs the migrations
+      redis:
+        condition: service_healthy
+
 volumes:
   pgdata:
+  uploads:
+  models:
