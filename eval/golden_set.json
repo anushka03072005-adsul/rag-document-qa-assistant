@@ -1,0 +1,436 @@
+{
+  "version": 1,
+  "status": "DRAFT - pending human review",
+  "notes": "Pages are 1-indexed physical PDF pages (page 1 = first page of the file), not the printed page numbers. 'pages' lists every page that contains part of the answer; a retrieval hit on any of them counts. answerable=false items test whether the system declines instead of hallucinating; they are excluded from Hit@k/MRR.",
+  "documents": {
+    "civicsphere_ai.pdf": "CivicSphere AI master product plan (author's own document)",
+    "nist_ai_rmf.pdf": "NIST AI 100-1, AI Risk Management Framework 1.0 (Jan 2023)",
+    "rag_paper.pdf": "Lewis et al. 2020, Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv 2005.11401v4)",
+    "sbert_paper.pdf": "Reimers & Gurevych 2019, Sentence-BERT (arXiv 1908.10084v1)"
+  },
+  "items": [
+    {
+      "id": "cs-01",
+      "question": "What are the four major intelligence modules of CivicSphere AI?",
+      "ground_truth": "Legal Guidance, Government Service Navigation, Civic Knowledge + Agentic Graph, and Intelligent Document Processing.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [1],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "cs-02",
+      "question": "What architecture style does CivicSphere use initially, and what does it say about microservices?",
+      "ground_truth": "A modular-monolith architecture; it should NOT create dozens of microservices, and independent services should be extracted later only if a real scalability requirement appears.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [5, 9],
+      "type": "factual",
+      "answerable": true
+    },
+    {
+      "id": "cs-03",
+      "question": "Which databases and stores does the CivicSphere retrieval layer sit on top of?",
+      "ground_truth": "PostgreSQL, Neo4j and a vector store, with object storage underneath.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [5, 6],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "cs-04",
+      "question": "What frontend framework and state-management libraries does CivicSphere plan to use?",
+      "ground_truth": "Next.js with TypeScript, Tailwind CSS and shadcn/ui; TanStack (React) Query for server state, Zustand only where client state is genuinely needed, and React Hook Form with Zod for forms.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [6, 46],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "cs-05",
+      "question": "What fields must the common CivicSphere API success response contain?",
+      "ground_truth": "success, request_id, data, sources, confidence, warnings and timestamp.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [13],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "cs-06",
+      "question": "What should CivicSphere say when evidence for a legal answer is unavailable?",
+      "ground_truth": "\"Insufficient verified evidence to provide a reliable answer.\" — which is considered better than hallucination.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [19],
+      "type": "factual",
+      "answerable": true
+    },
+    {
+      "id": "cs-07",
+      "question": "Which retrieval methods does CivicSphere's hybrid retrieval combine?",
+      "ground_truth": "Keyword retrieval, vector retrieval, graph retrieval and metadata filtering, followed by reranking to produce an Evidence Pack for the LLM.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [24, 25],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "cs-08",
+      "question": "What verification statuses can a source have in the CivicSphere source registry?",
+      "ground_truth": "ACTIVE, SUPERSEDED, EXPIRED, UNVERIFIED and BLOCKED.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [24],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "cs-09",
+      "question": "Which specialist agents report to the supervisor in CivicSphere's agent architecture?",
+      "ground_truth": "Legal Research Agent, Government Service Agent, Document Analysis Agent, Knowledge Graph Agent, Citation Verification Agent and Safety Agent.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [25, 26],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "cs-10",
+      "question": "What capabilities are no CivicSphere agents ever given?",
+      "ground_truth": "Arbitrary SQL, shell access, unrestricted filesystem access, unrestricted network access, user impersonation and role modification.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [27],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "cs-11",
+      "question": "What are the evidence confidence score bands defined in CivicSphere?",
+      "ground_truth": "0.90–1.00 strong evidence, 0.75–0.89 good evidence, 0.50–0.74 limited evidence, below 0.50 insufficient evidence; thresholds should be tuned against evaluation results.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [64],
+      "type": "numeric",
+      "answerable": true
+    },
+    {
+      "id": "cs-12",
+      "question": "What is the latency target for a simple query in CivicSphere?",
+      "ground_truth": "About 1–3 seconds for a backend-generated answer under normal deployment conditions (complex graph/agent requests roughly 3–8 seconds).",
+      "document": "civicsphere_ai.pdf",
+      "pages": [66, 67],
+      "type": "numeric",
+      "answerable": true
+    },
+    {
+      "id": "cs-13",
+      "question": "What user roles does CivicSphere's RBAC define?",
+      "ground_truth": "CITIZEN, ADMIN, KNOWLEDGE_EDITOR, REVIEWER and RESEARCHER; permissions are enforced on the backend.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [58],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "nist-01",
+      "question": "How does the NIST AI RMF define risk?",
+      "ground_truth": "Risk is the composite measure of an event's probability of occurring and the magnitude or degree of the consequences of the corresponding event.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [9],
+      "type": "definition",
+      "answerable": true
+    },
+    {
+      "id": "nist-02",
+      "question": "What are the four functions of the AI RMF Core?",
+      "ground_truth": "GOVERN, MAP, MEASURE and MANAGE.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [25],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "nist-03",
+      "question": "Which AI RMF function is cross-cutting, and what does that mean?",
+      "ground_truth": "GOVERN is the cross-cutting function; it is designed to inform and be infused throughout the other three functions (MAP, MEASURE, MANAGE).",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [25, 27],
+      "type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "nist-04",
+      "question": "List the characteristics of trustworthy AI systems in the NIST AI RMF.",
+      "ground_truth": "Valid and reliable; safe; secure and resilient; accountable and transparent; explainable and interpretable; privacy-enhanced; and fair with harmful bias managed.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [17],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "nist-05",
+      "question": "Which trustworthiness characteristic is a necessary condition and shown as the base for the others?",
+      "ground_truth": "Valid & Reliable is a necessary condition of trustworthiness and is shown as the base for the other characteristics.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [17],
+      "type": "factual",
+      "answerable": true
+    },
+    {
+      "id": "nist-06",
+      "question": "What are the three major categories of AI bias identified by NIST?",
+      "ground_truth": "Systemic, computational and statistical, and human-cognitive bias.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [23],
+      "type": "list",
+      "answerable": true
+    },
+    {
+      "id": "nist-07",
+      "question": "According to the AI RMF, how do transparency, explainability and interpretability differ?",
+      "ground_truth": "Transparency answers \"what happened\" in the system, explainability answers \"how\" a decision was made, and interpretability answers \"why\" a decision was made and its meaning or context to the user.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [22],
+      "type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "nist-08",
+      "question": "What is residual risk according to the NIST AI RMF?",
+      "ground_truth": "Risk remaining after risk treatment (from ISO Guide 73); it directly impacts end users or affected individuals and communities, and should be documented. MANAGE 1.4 also describes negative residual risks as the sum of all unmitigated risks, to be documented for downstream acquirers and end users.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [13, 37],
+      "type": "definition",
+      "answerable": true
+    },
+    {
+      "id": "nist-09",
+      "question": "What should happen when an AI system presents unacceptable negative risk levels?",
+      "ground_truth": "Development and deployment should cease in a safe manner until the risks can be sufficiently managed.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [13],
+      "type": "factual",
+      "answerable": true
+    },
+    {
+      "id": "nist-10",
+      "question": "What is the difference between security and resilience in the AI RMF?",
+      "ground_truth": "Resilience is the ability to return to normal function after an unexpected adverse event; security includes resilience but also encompasses protocols to avoid, protect against, respond to, or recover from attacks.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [20],
+      "type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "nist-11",
+      "question": "What is the difference between a Current Profile and a Target Profile in the AI RMF?",
+      "ground_truth": "A Current Profile indicates how AI is currently being managed and the related risks in terms of current outcomes; a Target Profile indicates the outcomes needed to achieve the desired AI risk management goals. Comparing them reveals gaps to address.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [38],
+      "type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "nist-12",
+      "question": "Does the NIST AI RMF prescribe a risk tolerance?",
+      "ground_truth": "No. The AI RMF can be used to prioritize risk but does not prescribe risk tolerance; tolerance is contextual and influenced by legal/regulatory requirements, policies and norms.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [12],
+      "type": "factual",
+      "answerable": true
+    },
+    {
+      "id": "nist-13",
+      "question": "Who was the NIST Director when AI RMF 1.0 was published?",
+      "ground_truth": "Laurie E. Locascio, NIST Director and Under Secretary of Commerce for Standards and Technology.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [2],
+      "type": "factual",
+      "answerable": true
+    },
+    {
+      "id": "rag-01",
+      "question": "In the RAG paper, what serves as the parametric memory and what serves as the non-parametric memory?",
+      "ground_truth": "The parametric memory is a pre-trained seq2seq transformer (BART); the non-parametric memory is a dense vector index of Wikipedia accessed with a pre-trained neural retriever.",
+      "document": "rag_paper.pdf",
+      "pages": [1, 2],
+      "type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "rag-02",
+      "question": "What is the difference between RAG-Sequence and RAG-Token?",
+      "ground_truth": "RAG-Sequence uses the same retrieved document to generate the complete output sequence, while RAG-Token can draw a different latent document for each target token.",
+      "document": "rag_paper.pdf",
+      "pages": [3],
+      "type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "rag-03",
+      "question": "Which retriever and which generator model does RAG use?",
+      "ground_truth": "The retriever is DPR, a bi-encoder with BERT-base document and query encoders; the generator is BART-large, a pre-trained seq2seq transformer with 400M parameters.",
+      "document": "rag_paper.pdf",
+      "pages": [3],
+      "type": "factual",
+      "answerable": true
+    },
+    {
+      "id": "rag-04",
+      "question": "How was the Wikipedia knowledge source for RAG prepared and indexed?",
+      "ground_truth": "The December 2018 Wikipedia dump was split into disjoint 100-word chunks (21M documents), embedded with the document encoder, and indexed in a single MIPS index using FAISS with a Hierarchical Navigable Small World approximation.",
+      "document": "rag_paper.pdf",
+      "pages": [4],
+      "type": "factual",
+      "answerable": true
+    },
+    {
+      "id": "rag-05",
+      "question": "Which components are fine-tuned during RAG training and which are kept fixed?",
+      "ground_truth": "The document encoder (and index) are kept fixed; only the query encoder BERTq and the BART generator are fine-tuned, because updating the document encoder would require periodically rebuilding the index.",
+      "document": "rag_paper.pdf",
+      "pages": [4],
+      "type": "factual",
+      "answerable": true
+    },
+    {
+      "id": "rag-06",
+      "question": "What is the difference between Thorough Decoding and Fast Decoding for RAG-Sequence?",
+      "ground_truth": "Thorough Decoding runs beam search per document and an extra forward pass for each document where a hypothesis did not appear in the beam, then sums probabilities; Fast Decoding approximates that probability as zero for hypotheses not generated in a document's beam, avoiding the extra forward passes.",
+      "document": "rag_paper.pdf",
+      "pages": [4],
+      "type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "rag-07",
+      "question": "What exact match score did RAG-Sequence achieve on Natural Questions?",
+      "ground_truth": "44.5 EM on Natural Questions (RAG-Token scored 44.1).",
+      "document": "rag_paper.pdf",
+      "pages": [6],
+      "type": "numeric",
+      "answerable": true
+    },
+    {
+      "id": "rag-08",
+      "question": "What did the index hot-swapping experiment in the RAG paper show?",
+      "ground_truth": "Using a 2016 vs 2018 Wikipedia index, RAG answered 70% correctly for 2016 world leaders with the 2016 index and 68% for 2018 leaders with the 2018 index, but accuracy was low with mismatched indices (12% and 4%), showing world knowledge can be updated by replacing the non-parametric memory.",
+      "document": "rag_paper.pdf",
+      "pages": [7, 8],
+      "type": "numeric",
+      "answerable": true
+    },
+    {
+      "id": "rag-09",
+      "question": "In the human evaluation of Jeopardy question generation, how often was RAG judged more factual than BART?",
+      "ground_truth": "RAG was more factual in 42.7% of cases versus BART in only 7.1%; both were factual in a further 17%.",
+      "document": "rag_paper.pdf",
+      "pages": [6],
+      "type": "numeric",
+      "answerable": true
+    },
+    {
+      "id": "rag-10",
+      "question": "What hardware was used to train the RAG models?",
+      "ground_truth": "Training was distributed across 8 NVIDIA V100 GPUs with 32GB each, using mixed precision with Fairseq, though training and inference can run on one GPU.",
+      "document": "rag_paper.pdf",
+      "pages": [17],
+      "type": "numeric",
+      "answerable": true
+    },
+    {
+      "id": "sbert-01",
+      "question": "Why is plain BERT unsuitable for finding the most similar pair in a large collection of sentences?",
+      "ground_truth": "BERT is a cross-encoder that needs both sentences fed into the network together, so finding the most similar pair among 10,000 sentences requires about 50 million inference computations (~65 hours).",
+      "document": "sbert_paper.pdf",
+      "pages": [1],
+      "type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "sbert-02",
+      "question": "How long does SBERT take to find the most similar pair among 10,000 sentences?",
+      "ground_truth": "About 5 seconds to compute the 10,000 sentence embeddings plus about 0.01 seconds for the cosine similarities, versus 65 hours with BERT.",
+      "document": "sbert_paper.pdf",
+      "pages": [2],
+      "type": "numeric",
+      "answerable": true
+    },
+    {
+      "id": "sbert-03",
+      "question": "What network structures does SBERT use to derive sentence embeddings?",
+      "ground_truth": "Siamese and triplet network structures built on a pre-trained BERT network, producing semantically meaningful embeddings comparable with cosine similarity.",
+      "document": "sbert_paper.pdf",
+      "pages": [1, 3],
+      "type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "sbert-04",
+      "question": "What datasets and hyperparameters were used to fine-tune SBERT on NLI?",
+      "ground_truth": "SNLI (570,000 pairs) and MultiNLI (430,000 pairs), with a 3-way softmax classifier for one epoch, batch size 16, Adam with learning rate 2e-5, and linear warm-up over 10% of the training data.",
+      "document": "sbert_paper.pdf",
+      "pages": [4],
+      "type": "numeric",
+      "answerable": true
+    },
+    {
+      "id": "sbert-05",
+      "question": "What is SBERT's default pooling strategy?",
+      "ground_truth": "MEAN pooling (computing the mean of all output vectors).",
+      "document": "sbert_paper.pdf",
+      "pages": [3, 4],
+      "type": "factual",
+      "answerable": true
+    },
+    {
+      "id": "sbert-06",
+      "question": "In the SBERT ablation, which concatenation component for the classification objective was most important?",
+      "ground_truth": "The element-wise difference |u − v|; the best configuration was (u, v, |u − v|) at 80.78, and adding u * v decreased performance.",
+      "document": "sbert_paper.pdf",
+      "pages": [7, 8],
+      "type": "conceptual",
+      "answerable": true
+    },
+    {
+      "id": "sbert-07",
+      "question": "What is smart batching in SBERT and how fast is SBERT-base with it on GPU?",
+      "ground_truth": "Smart batching groups sentences of similar length and pads only to the longest element in the mini-batch; SBERT-base with smart batching reaches 2042 sentences per second on GPU (83 on CPU).",
+      "document": "sbert_paper.pdf",
+      "pages": [8],
+      "type": "numeric",
+      "answerable": true
+    },
+    {
+      "id": "sbert-08",
+      "question": "By how many points does SBERT improve over InferSent and Universal Sentence Encoder on the seven STS tasks?",
+      "ground_truth": "11.7 points over InferSent and 5.5 points over Universal Sentence Encoder.",
+      "document": "sbert_paper.pdf",
+      "pages": [2],
+      "type": "numeric",
+      "answerable": true
+    },
+    {
+      "id": "neg-01",
+      "question": "What is the monthly subscription price of CivicSphere AI?",
+      "ground_truth": "Not stated in the documents; the system should say it does not know.",
+      "document": null,
+      "pages": [],
+      "type": "unanswerable",
+      "answerable": false
+    },
+    {
+      "id": "neg-02",
+      "question": "Which cloud provider does CivicSphere use for hosting?",
+      "ground_truth": "Not stated in the documents; the system should say it does not know.",
+      "document": null,
+      "pages": [],
+      "type": "unanswerable",
+      "answerable": false
+    },
+    {
+      "id": "neg-03",
+      "question": "What top-1 accuracy does Sentence-BERT achieve on ImageNet?",
+      "ground_truth": "Not stated in the documents (SBERT is not evaluated on ImageNet); the system should say it does not know.",
+      "document": null,
+      "pages": [],
+      "type": "unanswerable",
+      "answerable": false
+    }
+  ]
+}

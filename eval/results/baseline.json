@@ -1,0 +1,2277 @@
+{
+  "system": "baseline (legacy FAISS + Groq)",
+  "created_at": "2026-12-02T14:17:55+00:00",
+  "golden_set_version": 1,
+  "config": {
+    "loader": "langchain PyPDFLoader (1 doc per page)",
+    "chunker": "RecursiveCharacterTextSplitter chunk_size=1000 overlap=200",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "index": "faiss IndexFlatL2",
+    "n_chunks": 400,
+    "retrieval_k_for_metrics": 5,
+    "answer_top_k": 3,
+    "llm": "openai/gpt-oss-20b",
+    "note": "latency_ms = end-to-end search_and_summarize (embed query + FAISS + Groq), measured on a local laptop"
+  },
+  "summary": {
+    "n_items": 47,
+    "n_answerable": 44,
+    "n_unanswerable": 3,
+    "n_errors": 0,
+    "retrieval": {
+      "hit@1": 0.477,
+      "hit@3": 0.705,
+      "hit@5": 0.818,
+      "mrr@5": 0.606,
+      "per_document": {
+        "civicsphere_ai.pdf": {
+          "n": 13,
+          "hit@5": 0.692,
+          "mrr@5": 0.554
+        },
+        "nist_ai_rmf.pdf": {
+          "n": 13,
+          "hit@5": 0.923,
+          "mrr@5": 0.708
+        },
+        "rag_paper.pdf": {
+          "n": 10,
+          "hit@5": 0.8,
+          "mrr@5": 0.537
+        },
+        "sbert_paper.pdf": {
+          "n": 8,
+          "hit@5": 0.875,
+          "mrr@5": 0.613
+        }
+      }
+    },
+    "abstention_heuristic": {
+      "correct_abstain_rate_on_unanswerable": 1.0,
+      "false_abstain_rate_on_answerable": 0.25
+    },
+    "latency_ms": {
+      "mean": 4656.8,
+      "p50": 3433.2,
+      "p95": 12738.2
+    }
+  },
+  "items": [
+    {
+      "id": "cs-01",
+      "question": "What are the four major intelligence modules of CivicSphere AI?",
+      "ground_truth": "Legal Guidance, Government Service Navigation, Civic Knowledge + Agentic Graph, and Intelligent Document Processing.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        1
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 1,
+          "distance": 0.6752927899360657
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 35,
+          "distance": 0.8595973253250122
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 7,
+          "distance": 0.9312993288040161
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 32,
+          "distance": 0.9339796900749207
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 38,
+          "distance": 0.9457917213439941
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "# CIVICSPHERE AI \n## S++++++++++++++++ MASTER PRODUCT, ENGINEERING, SECURITY & FRONTEND PLAN \n \n## 0. FINAL SCOPE — LOCK THIS \n \nCivicSphere AI is a secure, evidence-grounded civic intelligence web application. \n \nThe final web application contains exactly four major intelligence modules: \n \n1. LEGAL GUIDANCE \n2. GOVERNMENT SERVICE NAVIGATION \n3. CIVIC KNOWLEDGE + AGENTIC GRAPH \n4. INTELLIGENT DOCUMENT PROCESSING \n \nThese four modules are integrated through a common: \n \n- authentication layer \n- API layer \n- knowledge layer \n- retrieval layer \n- agent orchestration layer \n- security layer \n- audit layer \n- frontend design system \n- observability layer \n \nDo not expand the core product into unrelated features. \n \nDo not build separate mobile or desktop clients in this phase. \n \nThe target is one extremely polished, secure, fast and accurate WEB APPLICATION.",
+        "--- \n \n# 29. FRONTEND DESIGN DIRECTION \n \nVisual identity: \n \nTRUSTWORTHY \nPREMIUM \nMODERN \nCIVIC \nINTELLIGENT \nCALM \nDATA-RICH \n \nAvoid: \n \n- noisy neon dashboards \n- excessive gradients \n- generic chatbot appearance \n- giant AI animations \n- fake AI activity indicators \n- unnecessary glassmorphism everywhere \n \nThe application should feel closer to: \n \n\"serious civic/legal intelligence platform\" \n \nthan: \n \n\"AI toy. \"",
+        "The Framework is designed to equip organizations and individuals – referred to here as\nAI actors – with approaches that increase the trustworthiness of AI systems, and to help\nfoster the responsible design, development, deployment, and use of AI systems over time.\nAI actors are defined by the Organisation for Economic Co-operation and Development\n(OECD) as “those who play an active role in the AI system lifecycle, including organiza-\ntions and individuals that deploy or operate AI” [OECD (2019) Artificial Intelligence in\nSociety—OECD iLibrary] (See Appendix A).\nThe AI RMF is intended to be practical, to adapt to the AI landscape as AI technologies\ncontinue to develop, and to be operationalized by organizations in varying degrees and\ncapacities so society can benefit from AI while also being protected from its potential\nharms.\nThe Framework and supporting resources will be updated, expanded, and improved based"
+      ],
+      "answer": "The four major intelligence modules of CivicSphere AI are:\n\n1. **LEGAL GUIDANCE**  \n2. **GOVERNMENT SERVICE NAVIGATION**  \n3. **CIVIC KNOWLEDGE + AGENTIC GRAPH**  \n4. **INTELLIGENT DOCUMENT PROCESSING**",
+      "abstained": false,
+      "latency_ms": 2911.1,
+      "error": null
+    },
+    {
+      "id": "cs-02",
+      "question": "What architecture style does CivicSphere use initially, and what does it say about microservices?",
+      "ground_truth": "A modular-monolith architecture; it should NOT create dozens of microservices, and independent services should be extracted later only if a real scalability requirement appears.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        5,
+        9
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 5,
+          "distance": 0.560684323310852
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 8,
+          "distance": 0.9359884858131409
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 95,
+          "distance": 1.0485445261001587
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 2,
+          "distance": 1.0641547441482544
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 1,
+          "distance": 1.153577446937561
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "# 4. HIGH-LEVEL ARCHITECTURE \n \nUse a modular-monolith architecture initially. \n \nDo NOT create dozens of microservices. \n \nArchitecture: \n \nWEB FRONTEND \n      ↓ \nAPI / APPLICATION GATEWAY \n      ↓ \nAUTH + RBAC + RATE LIMITING \n      ↓ \nCIVICSPHERE ORCHESTRATOR \n      ↓ \n┌───────────────────────────────────────────────┐ \n│                                               │ \n│ LEGAL ENGINE                                  │ \n│ GOVERNMENT NAVIGATOR                          │ \n│ DOCUMENT INTELLIGENCE                         │ \n│ KNOWLEDGE + GRAPH                             │ \n│ AGENT RUNTIME                                 │ \n│                                               │ \n└──────────────────────┬────────────────────────┘ \n                       ↓ \n              RETRIEVAL LAYER \n                       ↓ \n       ┌───────────────┼────────────────┐ \n       ↓               ↓                ↓",
+        "- controlled agents \n- structured outputs \n \nDo not hard-code your entire system to one LLM vendor. \n \n--- \n \n# 6. WHY MODULAR MONOLITH \n \nCivicSphere is a university major project but is being designed at production quality. \n \nA modular monolith gives: \n \n- easier local development \n- fewer deployment problems \n- easier debugging \n- easier Git merging \n- lower infrastructure requirements \n- cleaner final demonstration \n \nSplit internally by domain: \n \nservices/ \n  legal/ \n  government/ \n  knowledge/ \n  documents/ \n  agents/ \n  auth/ \n  audit/ \n  security/",
+        "Strong engineering discipline \n--- \n# 95. FINAL CIVICSPHERE MASTER WORKFLOW \n \n                        CIVICSPHERE WEB APP \n \n                              USER \n                               │ \n                               ▼ \n                         WEB FRONTEND \n                               │ \n                         Auth / Session \n                               │ \n                               ▼ \n                          API LAYER \n                               │ \n                 ┌─────────────┼─────────────┐ \n                 │             │             │ \n                 ▼             ▼             ▼ \n              Legal       Government     Documents \n                 │             │             │ \n                 └─────────────┼─────────────┘ \n                               ▼ \n                       ORCHESTRATOR \n                               │ \n                      ┌────────┴────────┐ \n                      │                 │"
+      ],
+      "answer": "CivicSphere starts with a **modular‑monolith** architecture.  \nThe design explicitly advises **not to create dozens of microservices** – the focus is on a single, modular codebase rather than a sprawling microservices ecosystem.",
+      "abstained": false,
+      "latency_ms": 779.0,
+      "error": null
+    },
+    {
+      "id": "cs-03",
+      "question": "Which databases and stores does the CivicSphere retrieval layer sit on top of?",
+      "ground_truth": "PostgreSQL, Neo4j and a vector store, with object storage underneath.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        5,
+        6
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 7,
+          "distance": 1.0408989191055298
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 24,
+          "distance": 1.0491762161254883
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 49,
+          "distance": 1.0682542324066162
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 19,
+          "distance": 1.1095330715179443
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 34,
+          "distance": 1.150309443473816
+        }
+      ],
+      "first_hit_rank": null,
+      "contexts": [
+        "- accessible UI primitives \n- responsive design \n \n## Backend \n \nUse: \n \n- Python \n- FastAPI \n- Pydantic \n- SQLAlchemy \n- Alembic \n \n## Data \n \nUse: \n \n- PostgreSQL \n- Neo4j \n- vector database \n- Redis \n- object storage \n \n## AI \n \nUse: \n \n- one primary LLM provider behind an internal abstraction \n- embeddings behind an internal abstraction \n- reranking \n- controlled retrieval",
+        "retrieved_at \ncontent_hash \nversion \nverification_status \n \nPossible statuses: \n \nACTIVE \nSUPERSEDED \nEXPIRED \nUNVERIFIED \nBLOCKED \n \nThis allows CivicSphere to distinguish current information from outdated information. \n \n--- \n \n# 19. HYBRID RETRIEVAL \n \nNever depend solely on vector similarity. \n \nUse: \n \nKeyword retrieval \n+ \nVector retrieval \n+ \nGraph retrieval \n+ \nMetadata filtering \n+",
+        "Cache: \n \n- public legal metadata \n- government service metadata \n- verified sources \n- embeddings \n- search results where safe \n- static graph metadata \n \nDo NOT blindly cache: \n \n- personalized legal conversations \n- private documents \n- sensitive case results \n- PII-containing responses \n \n--- \n \n# 43. SECURITY ARCHITECTURE \n \nMandatory layers: \n \nUSER \n ↓ \nHTTPS \n ↓ \nWAF/CDN \n ↓ \nAPI \n ↓"
+      ],
+      "answer": "The CivicSphere retrieval layer is built on top of the following databases and stores:\n\n- **PostgreSQL**\n- **Neo4j**\n- **Vector database** (for similarity search)\n- **Redis** (for caching)\n- **Object storage** (for storing large or unstructured data)\n\nThese are the primary data stores referenced in the provided context.",
+      "abstained": false,
+      "latency_ms": 804.7,
+      "error": null
+    },
+    {
+      "id": "cs-04",
+      "question": "What frontend framework and state-management libraries does CivicSphere plan to use?",
+      "ground_truth": "Next.js with TypeScript, Tailwind CSS and shadcn/ui; TanStack (React) Query for server state, Zustand only where client state is genuinely needed, and React Hook Form with Zod for forms.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        6,
+        46
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 34,
+          "distance": 0.9171658158302307
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 95,
+          "distance": 0.9231113195419312
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 81,
+          "distance": 0.9654844999313354
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 2,
+          "distance": 0.988371729850769
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 83,
+          "distance": 1.0032161474227905
+        }
+      ],
+      "first_hit_rank": null,
+      "contexts": [
+        "Government navigator explains: \n \nWhere/how to respond. \n \nThis is the core CivicSphere advantage. \n \n--- \n \n# 28. FRONTEND — FINAL INFORMATION ARCHITECTURE \n \nThe web application should contain: \n \n/ \n├── Landing \n├── login \n├── register \n├── dashboard \n├── assistant \n├── legal \n├── government \n├── documents \n├── cases \n├── knowledge \n├── sources \n├── notifications \n├── profile \n└── settings \n \nAdmin/knowledge management must be under a separate protected route.",
+        "Strong engineering discipline \n--- \n# 95. FINAL CIVICSPHERE MASTER WORKFLOW \n \n                        CIVICSPHERE WEB APP \n \n                              USER \n                               │ \n                               ▼ \n                         WEB FRONTEND \n                               │ \n                         Auth / Session \n                               │ \n                               ▼ \n                          API LAYER \n                               │ \n                 ┌─────────────┼─────────────┐ \n                 │             │             │ \n                 ▼             ▼             ▼ \n              Legal       Government     Documents \n                 │             │             │ \n                 └─────────────┼─────────────┘ \n                               ▼ \n                       ORCHESTRATOR \n                               │ \n                      ┌────────┴────────┐ \n                      │                 │",
+        "CivicSphere is ready only when: \n \n[ ] Four modules integrated \n[ ] Authentication works \n[ ] Authorization verified \n[ ] Frontend complete \n[ ] Backend stable \n[ ] Knowledge graph works \n[ ] Retrieval works \n[ ] Legal citations verified \n[ ] Government URLs verified \n[ ] Documents securely processed \n[ ] Cases integrated \n[ ] Audit logs work \n[ ] Secret scan passes \n[ ] PII audit passes \n[ ] Production audit passes \n[ ] Deep security audit passes \n[ ] Red-team audit passes \n[ ] AI security audit passes \n[ ] E2E tests pass \n[ ] Evaluation dataset passes \n[ ] Performance accepted \n[ ] No critical/high unresolved findings \n \n--- \n \n# 78. FINAL FRONTEND PAGE MAP \n \nPUBLIC"
+      ],
+      "answer": "The provided documents do not contain any information about the frontend framework or state‑management libraries that CivicSphere plans to use.",
+      "abstained": true,
+      "latency_ms": 832.0,
+      "error": null
+    },
+    {
+      "id": "cs-05",
+      "question": "What fields must the common CivicSphere API success response contain?",
+      "ground_truth": "success, request_id, data, sources, confidence, warnings and timestamp.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        13
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 13,
+          "distance": 1.0427032709121704
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 34,
+          "distance": 1.1113189458847046
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 95,
+          "distance": 1.1154944896697998
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 81,
+          "distance": 1.1476821899414062
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 53,
+          "distance": 1.1726515293121338
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "GovernmentProcedure \nDocument \nDocumentAnalysis \nGraphEntity \nGraphRelationship \nSearchResult \nAgentRun \nAgentToolCall \nCitation \nAuditEvent \nSecurityEvent \n \nEvery team member imports these schemas. \n \nThis is the foundation of clean integration. \n \n--- \n \n# 10. COMMON API RESPONSE \n \nAll domain APIs must return: \n \n{ \n  \"success\": true, \n  \"request_id\": \" ... \" , \n  \"data\": {}, \n  \"sources\": [], \n  \"confidence\": 0.0, \n  \"warnings\": [], \n  \"timestamp\": \" ... \" \n}",
+        "Government navigator explains: \n \nWhere/how to respond. \n \nThis is the core CivicSphere advantage. \n \n--- \n \n# 28. FRONTEND — FINAL INFORMATION ARCHITECTURE \n \nThe web application should contain: \n \n/ \n├── Landing \n├── login \n├── register \n├── dashboard \n├── assistant \n├── legal \n├── government \n├── documents \n├── cases \n├── knowledge \n├── sources \n├── notifications \n├── profile \n└── settings \n \nAdmin/knowledge management must be under a separate protected route.",
+        "Strong engineering discipline \n--- \n# 95. FINAL CIVICSPHERE MASTER WORKFLOW \n \n                        CIVICSPHERE WEB APP \n \n                              USER \n                               │ \n                               ▼ \n                         WEB FRONTEND \n                               │ \n                         Auth / Session \n                               │ \n                               ▼ \n                          API LAYER \n                               │ \n                 ┌─────────────┼─────────────┐ \n                 │             │             │ \n                 ▼             ▼             ▼ \n              Legal       Government     Documents \n                 │             │             │ \n                 └─────────────┼─────────────┘ \n                               ▼ \n                       ORCHESTRATOR \n                               │ \n                      ┌────────┴────────┐ \n                      │                 │"
+      ],
+      "answer": "The common CivicSphere API success response must include the following fields:\n\n| Field        | Description |\n|--------------|-------------|\n| **success**  | Boolean indicating the operation succeeded (e.g., `true`). |\n| **request_id** | Unique identifier for the request. |\n| **data**     | The payload returned by the API (empty object `{}` if none). |\n| **sources**  | Array of source references used to generate the response. |\n| **confidence** | Numeric confidence score (e.g., `0.0`). |\n| **warnings** | Array of warning messages, if any. |\n| **timestamp** | Timestamp of when the response was generated. |\n\nThese seven fields constitute the required structure for a successful CivicSphere API response.",
+      "abstained": false,
+      "latency_ms": 950.7,
+      "error": null
+    },
+    {
+      "id": "cs-06",
+      "question": "What should CivicSphere say when evidence for a legal answer is unavailable?",
+      "ground_truth": "\"Insufficient verified evidence to provide a reliable answer.\" — which is considered better than hallucination.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        19
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 16,
+          "distance": 0.8975438475608826
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 88,
+          "distance": 0.9983593225479126
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 39,
+          "distance": 1.0771085023880005
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 40,
+          "distance": 1.0919883251190186
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 19,
+          "distance": 1.138139009475708
+        }
+      ],
+      "first_hit_rank": 5,
+      "contexts": [
+        "### Relevant legal basis \n \nThe identified law/rule/provision. \n \n### What it generally means \n \nPlain-language explanation. \n \n### How it may relate \n \nExplain relevance without false certainty. \n \n### What you may consider doing \n \nActionable next steps. \n \n### Evidence \n \nDocuments or facts that may matter. \n \n### Where to go \n \nRelevant authority/forum/service where established by evidence. \n \n### Sources \n \nClickable official sources. \n \n### Confidence \n \nEvidence confidence.",
+        "... \n \n### Relevant legal basis \n \n... \n \n### What this means \n \n... \n \n### What you can consider doing \n \n1. \n2. \n3. \n \n### Evidence that may help \n \n... \n \n### Sources \n \n... \n \n### Confidence \n \nStrong evidence \n \n### Important \n \nThis is informational guidance.",
+        "left: \nconversation/context \n \ncenter: \nanswer \n \nright: \nsources/evidence/context \n \nOn smaller screens these become stacked sections. \n \nResponse: \n \nANSWER \n \nWhat I understood \n \nRelevant legal basis \n \nWhy it matters \n \nRecommended next steps \n \nEvidence needed \n \nSources \n \nConfidence \n \nWarnings"
+      ],
+      "answer": "**Answer:**  \nCivicSphere should state that the information was not found in the provided documents.",
+      "abstained": true,
+      "latency_ms": 2314.4,
+      "error": null
+    },
+    {
+      "id": "cs-07",
+      "question": "Which retrieval methods does CivicSphere's hybrid retrieval combine?",
+      "ground_truth": "Keyword retrieval, vector retrieval, graph retrieval and metadata filtering, followed by reranking to produce an Evidence Pack for the LLM.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        24,
+        25
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 24,
+          "distance": 0.6417973637580872
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 0.8296986222267151
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 7,
+          "distance": 0.8757425546646118
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 7,
+          "distance": 0.8961461782455444
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 5,
+          "distance": 0.9468679428100586
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "retrieved_at \ncontent_hash \nversion \nverification_status \n \nPossible statuses: \n \nACTIVE \nSUPERSEDED \nEXPIRED \nUNVERIFIED \nBLOCKED \n \nThis allows CivicSphere to distinguish current information from outdated information. \n \n--- \n \n# 19. HYBRID RETRIEVAL \n \nNever depend solely on vector similarity. \n \nUse: \n \nKeyword retrieval \n+ \nVector retrieval \n+ \nGraph retrieval \n+ \nMetadata filtering \n+",
+        "Figure 3: Left: NQ performance as more documents are retrieved. Center: Retrieval recall perfor-\nmance in NQ. Right: MS-MARCO Bleu-1 and Rouge-L as more documents are retrieved.\n5 Related Work\nSingle-Task Retrieval Prior work has shown that retrieval improves performance across a variety of\nNLP tasks when considered in isolation. Such tasks include open-domain question answering [5, 29],\nfact checking [ 56], fact completion [ 48], long-form question answering [ 12], Wikipedia article\ngeneration [36], dialogue [ 41, 65, 9, 13], translation [ 17], and language modeling [ 19, 27]. Our\nwork uniﬁes previous successes in incorporating retrieval into individual tasks, showing that a single\nretrieval-based architecture is capable of achieving strong performance across several tasks.\n8",
+        "To assess the effectiveness of the retrieval mechanism, we run ablations where we freeze the retriever\nduring training. As shown in Table 6, learned retrieval improves results for all tasks.\nWe compare RAG’s dense retriever to a word overlap-based BM25 retriever [53]. Here, we replace\nRAG’s retriever with a ﬁxed BM25 system, and use BM25 retrieval scores as logits when calculating\np(z|x). Table 6 shows the results. For FEVER, BM25 performs best, perhaps since FEVER claims are\nheavily entity-centric and thus well-suited for word overlap-based retrieval. Differentiable retrieval\nimproves results on all other tasks, especially for Open-Domain QA, where it is crucial.\nIndex hot-swapping An advantage of non-parametric memory models like RAG is that knowledge\ncan be easily updated at test time. Parametric-only models like T5 or BART need further training to\nupdate their behavior as the world changes. To demonstrate, we build an index using the DrQA [5]"
+      ],
+      "answer": "CivicSphere’s hybrid retrieval combines **keyword retrieval, vector retrieval, graph retrieval, and metadata filtering**.",
+      "abstained": false,
+      "latency_ms": 2372.3,
+      "error": null
+    },
+    {
+      "id": "cs-08",
+      "question": "What verification statuses can a source have in the CivicSphere source registry?",
+      "ground_truth": "ACTIVE, SUPERSEDED, EXPIRED, UNVERIFIED and BLOCKED.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        24
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 96,
+          "distance": 0.9114299416542053
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 53,
+          "distance": 0.9159928560256958
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 62,
+          "distance": 0.9303778409957886
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 93,
+          "distance": 0.9679220914840698
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 83,
+          "distance": 1.012697696685791
+        }
+      ],
+      "first_hit_rank": null,
+      "contexts": [
+        "Specialist Agents \n                               │ \n                               ▼ \n                       Evidence Pack \n                               │ \n                               ▼ \n                       Citation Checker \n                               │ \n                               ▼ \n                       Safety Checker \n                               │ \n                               ▼ \n                         FINAL ANSWER \n                               │ \n                ┌──────────────┼──────────────┐ \n                ▼              ▼              ▼ \n             Sources        Actions       Confidence \n                               │ \n                               ▼ \n                          Audit Event \n \nCROSS-CUTTING: \nSecurity \nPrivacy \nObservability \nEvaluation \nRate limiting \nVersioning \nSource provenance \n``` \n# 96. THE GOLDEN RULE",
+        "- database TLS \n- protected endpoints \n \nThe source guide specifically calls for these production-readiness checks. \n \nAdd CivicSphere-specific checks: \n \n- AI tool permissions \n- prompt-injection tests \n- document scanner \n- RAG source validation \n- graph authorization \n- PII controls \n \n--- \n \n# 47. CHECK 4 — DEEP LOGIC AUDIT \n \nTest: \n \nAUTH \nAUTHORIZATION \nIDOR \nJWT \nPASSWORD RESET \nFILE UPLOADS \nSQL INJECTION \nXSS \nSSRF \nRESOURCE LIMITS \nBUSINESS LOGIC",
+        "source exists \n ↓ \nsection exists \n ↓ \nsource version \n ↓ \nretrieved passage \n ↓ \ncitation mapped \n ↓ \nresponse \n \nIf citation verification fails, the citation should not be displayed as verified. \n \n--- \n \n# 58. SOURCE TRUST HIERARCHY \n \nPreferred: \n \n1. official legislation source \n2. official government department \n3. official court/judiciary source \n4. official notification \n5. trusted secondary source \n \nClearly label secondary information. \n \n---"
+      ],
+      "answer": "The provided documents do not list any specific verification statuses that a source can have in the CivicSphere source registry.",
+      "abstained": false,
+      "latency_ms": 1136.2,
+      "error": null
+    },
+    {
+      "id": "cs-09",
+      "question": "Which specialist agents report to the supervisor in CivicSphere's agent architecture?",
+      "ground_truth": "Legal Research Agent, Government Service Agent, Document Analysis Agent, Knowledge Graph Agent, Citation Verification Agent and Safety Agent.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        25,
+        26
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 8,
+          "distance": 1.0184218883514404
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 25,
+          "distance": 1.0184895992279053
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 26,
+          "distance": 1.0685710906982422
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 1,
+          "distance": 1.0969082117080688
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 22,
+          "distance": 1.1005504131317139
+        }
+      ],
+      "first_hit_rank": 2,
+      "contexts": [
+        "- controlled agents \n- structured outputs \n \nDo not hard-code your entire system to one LLM vendor. \n \n--- \n \n# 6. WHY MODULAR MONOLITH \n \nCivicSphere is a university major project but is being designed at production quality. \n \nA modular monolith gives: \n \n- easier local development \n- fewer deployment problems \n- easier debugging \n- easier Git merging \n- lower infrastructure requirements \n- cleaner final demonstration \n \nSplit internally by domain: \n \nservices/ \n  legal/ \n  government/ \n  knowledge/ \n  documents/ \n  agents/ \n  auth/ \n  audit/ \n  security/",
+        "Reranking \n \nWorkflow: \n \nQUERY \n ↓ \nQuery analysis \n ↓ \n┌──────────────┬───────────────┬──────────────┐ \n│              │               │              │ \nKeyword      Vector          Graph         Metadata \nSearch       Search          Search         Filters \n│              │               │              │ \n└──────────────┴───────────────┴──────────────┘ \n                       ↓ \n                    Reranker \n                       ↓ \n                 Evidence Pack \n                       ↓ \n                     LLM \n \nThe Evidence Pack is what the generation layer should see. \n \n--- \n \n# 20. AGENT ARCHITECTURE \n \nUse controlled specialist agents: \n \nSupervisor \n│",
+        "├── Legal Research Agent \n├── Government Service Agent \n├── Document Analysis Agent \n├── Knowledge Graph Agent \n├── Citation Verification Agent \n└── Safety Agent \n \nDo NOT allow agents unlimited autonomy. \n \n--- \n \n# 21. AGENT TOOL PERMISSIONS \n \nEach agent has an allowlist. \n \nLegal Agent: \n \n- search_legal \n- retrieve_source \n- graph_lookup \n- verify_citation \n \nGovernment Agent: \n \n- search_services \n- retrieve_eligibility \n- retrieve_procedure \n- verify_official_url \n \nDocument Agent:"
+      ],
+      "answer": "The specialist agents that report to the **Supervisor** in CivicSphere’s agent architecture are:\n\n- Legal Research Agent  \n- Government Service Agent  \n- Document Analysis Agent  \n- Knowledge Graph Agent  \n- Citation Verification Agent  \n- Safety Agent",
+      "abstained": false,
+      "latency_ms": 1450.5,
+      "error": null
+    },
+    {
+      "id": "cs-10",
+      "question": "What capabilities are no CivicSphere agents ever given?",
+      "ground_truth": "Arbitrary SQL, shell access, unrestricted filesystem access, unrestricted network access, user impersonation and role modification.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        27
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 8,
+          "distance": 0.8335326910018921
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 5,
+          "distance": 0.9626574516296387
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 1,
+          "distance": 0.9675361514091492
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 42,
+          "distance": 1.0340113639831543
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 42,
+          "distance": 1.0388844013214111
+        }
+      ],
+      "first_hit_rank": null,
+      "contexts": [
+        "- controlled agents \n- structured outputs \n \nDo not hard-code your entire system to one LLM vendor. \n \n--- \n \n# 6. WHY MODULAR MONOLITH \n \nCivicSphere is a university major project but is being designed at production quality. \n \nA modular monolith gives: \n \n- easier local development \n- fewer deployment problems \n- easier debugging \n- easier Git merging \n- lower infrastructure requirements \n- cleaner final demonstration \n \nSplit internally by domain: \n \nservices/ \n  legal/ \n  government/ \n  knowledge/ \n  documents/ \n  agents/ \n  auth/ \n  audit/ \n  security/",
+        "# 4. HIGH-LEVEL ARCHITECTURE \n \nUse a modular-monolith architecture initially. \n \nDo NOT create dozens of microservices. \n \nArchitecture: \n \nWEB FRONTEND \n      ↓ \nAPI / APPLICATION GATEWAY \n      ↓ \nAUTH + RBAC + RATE LIMITING \n      ↓ \nCIVICSPHERE ORCHESTRATOR \n      ↓ \n┌───────────────────────────────────────────────┐ \n│                                               │ \n│ LEGAL ENGINE                                  │ \n│ GOVERNMENT NAVIGATOR                          │ \n│ DOCUMENT INTELLIGENCE                         │ \n│ KNOWLEDGE + GRAPH                             │ \n│ AGENT RUNTIME                                 │ \n│                                               │ \n└──────────────────────┬────────────────────────┘ \n                       ↓ \n              RETRIEVAL LAYER \n                       ↓ \n       ┌───────────────┼────────────────┐ \n       ↓               ↓                ↓",
+        "# CIVICSPHERE AI \n## S++++++++++++++++ MASTER PRODUCT, ENGINEERING, SECURITY & FRONTEND PLAN \n \n## 0. FINAL SCOPE — LOCK THIS \n \nCivicSphere AI is a secure, evidence-grounded civic intelligence web application. \n \nThe final web application contains exactly four major intelligence modules: \n \n1. LEGAL GUIDANCE \n2. GOVERNMENT SERVICE NAVIGATION \n3. CIVIC KNOWLEDGE + AGENTIC GRAPH \n4. INTELLIGENT DOCUMENT PROCESSING \n \nThese four modules are integrated through a common: \n \n- authentication layer \n- API layer \n- knowledge layer \n- retrieval layer \n- agent orchestration layer \n- security layer \n- audit layer \n- frontend design system \n- observability layer \n \nDo not expand the core product into unrelated features. \n \nDo not build separate mobile or desktop clients in this phase. \n \nThe target is one extremely polished, secure, fast and accurate WEB APPLICATION."
+      ],
+      "answer": "The information was not found in the provided documents.",
+      "abstained": true,
+      "latency_ms": 916.9,
+      "error": null
+    },
+    {
+      "id": "cs-11",
+      "question": "What are the evidence confidence score bands defined in CivicSphere?",
+      "ground_truth": "0.90–1.00 strong evidence, 0.75–0.89 good evidence, 0.50–0.74 limited evidence, below 0.50 insufficient evidence; thresholds should be tuned against evaluation results.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        64
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 63,
+          "distance": 0.8704264163970947
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 64,
+          "distance": 1.0132129192352295
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 16,
+          "distance": 1.097154140472412
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 39,
+          "distance": 1.120697259902954
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 96,
+          "distance": 1.1302967071533203
+        }
+      ],
+      "first_hit_rank": 2,
+      "contexts": [
+        "# 59. ACCURACY ENGINE \n \nUse: \n \ntrusted sources \n+ \nhybrid retrieval \n+ \ngraph relationships \n+ \nreranking \n+ \nstructured prompting \n+ \ncitation verification \n+ \nconfidence estimation \n+ \nheld-out evaluation \n \nNo marketing claims such as \"100% accurate. \" \n \n--- \n \n# 60. CONFIDENCE \n \nUse an: \n \nEVIDENCE CONFIDENCE SCORE \n \nnot a fake \"probability of legal correctness. \"",
+        "Example: \n \n0.90–1.00 = Strong evidence \n0.75–0.89 = Good evidence \n0.50–0.74 = Limited evidence \nBelow 0.50 = Insufficient evidence \n \nThese thresholds should be tuned against evaluation results. \n \n--- \n \n# 61. EVALUATION DATASET \n \nMaintain: \n \nevaluation/ \n \nlegal/ \ngovernment/ \ndocuments/ \nadversarial/ \nsecurity/ \n \nInclude: \n \n- easy queries \n- ambiguous queries \n- multi-entity queries \n- conflicting sources \n- outdated information",
+        "### Relevant legal basis \n \nThe identified law/rule/provision. \n \n### What it generally means \n \nPlain-language explanation. \n \n### How it may relate \n \nExplain relevance without false certainty. \n \n### What you may consider doing \n \nActionable next steps. \n \n### Evidence \n \nDocuments or facts that may matter. \n \n### Where to go \n \nRelevant authority/forum/service where established by evidence. \n \n### Sources \n \nClickable official sources. \n \n### Confidence \n \nEvidence confidence."
+      ],
+      "answer": "The evidence confidence score bands defined in CivicSphere are:\n\n| Score Range | Evidence Confidence |\n|-------------|---------------------|\n| 0.90 – 1.00 | Strong evidence |\n| 0.75 – 0.89 | Good evidence |\n| 0.50 – 0.74 | Limited evidence |\n| Below 0.50  | Insufficient evidence |\n\nThese thresholds should be tuned against evaluation results.",
+      "abstained": false,
+      "latency_ms": 880.9,
+      "error": null
+    },
+    {
+      "id": "cs-12",
+      "question": "What is the latency target for a simple query in CivicSphere?",
+      "ground_truth": "About 1–3 seconds for a backend-generated answer under normal deployment conditions (complex graph/agent requests roughly 3–8 seconds).",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        66,
+        67
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 66,
+          "distance": 1.0129778385162354
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 67,
+          "distance": 1.092818021774292
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 47,
+          "distance": 1.0995397567749023
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 19,
+          "distance": 1.2641757726669312
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 69,
+          "distance": 1.2735114097595215
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "Entity recall \nEntity F1 \nClassification accuracy \n \n## System \n \nLatency \nError rate \nThroughput \nAvailability \n \n## Security \n \nCritical vulnerabilities \nHigh vulnerabilities \nUnauthorized access tests \nPrompt-injection success rate \nPII leakage rate \n \n--- \n \n# 63. PERFORMANCE TARGETS \n \nThese are engineering targets, not guaranteed numbers. \n \nSimple query: \n \n~1–3 seconds target for backend-generated answer under normal deployment conditions. \n \nSearch:",
+        "sub-second where feasible. \n \nComplex graph/agent requests: \n \ntarget roughly 3–8 seconds where practical. \n \nDocument processing: \n \nasynchronous. \n \nDo not block the request while a large document is processed. \n \nAlways show: \n \nprocessing \n ↓ \nstage \n ↓ \nprogress \n ↓ \nresult \n \n--- \n \n# 64. BACKGROUND JOBS \n \nUse a queue for: \n \n- OCR \n- large document analysis \n- embeddings",
+        "Keep sensitive server data server-controlled. \n \n--- \n \n# 40. FRONTEND PERFORMANCE \n \nTarget a fast first experience. \n \nUse: \n \n- server rendering where beneficial \n- streaming for long AI responses where safe \n- lazy loading for graph visualization \n- lazy loading for document preview \n- optimized images \n- route-level code splitting \n- query caching \n- debounced search \n- skeleton states \n- optimistic UI only when safe \n \nDo not load the knowledge graph library on every page. \n \nDo not load document-processing components until needed. \n \n--- \n \n# 41. AI LATENCY STRATEGY \n \nSimple request:"
+      ],
+      "answer": "The latency target for a simple query is **~1–3 seconds** for a backend‑generated answer under normal deployment conditions.",
+      "abstained": false,
+      "latency_ms": 1669.1,
+      "error": null
+    },
+    {
+      "id": "cs-13",
+      "question": "What user roles does CivicSphere's RBAC define?",
+      "ground_truth": "CITIZEN, ADMIN, KNOWLEDGE_EDITOR, REVIEWER and RESEARCHER; permissions are enforced on the backend.",
+      "document": "civicsphere_ai.pdf",
+      "pages": [
+        58
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 58,
+          "distance": 0.9585149884223938
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 59,
+          "distance": 1.0692452192306519
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 83,
+          "distance": 1.0764355659484863
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 34,
+          "distance": 1.1104071140289307
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 95,
+          "distance": 1.1641372442245483
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "- optional MFA for privileged accounts \n \nUse secure session architecture. \n \nNever place long-lived sensitive credentials in unsafe browser storage. \n \n--- \n \n# 52. RBAC \n \nRoles: \n \nCITIZEN \nADMIN \nKNOWLEDGE_EDITOR \nREVIEWER \nRESEARCHER \n \nPermissions are enforced on the backend. \n \nHiding a button is NOT authorization. \n \n--- \n \n# 53. DATABASE SECURITY \n \nPostgreSQL: \n \n- private network \n- TLS in production \n- migrations",
+        "- least-privileged service account \n- backups \n- no public database exposure \n \nNeo4j: \n \n- private access \n- credentials outside source code \n- query parameterization \n- restricted graph operations \n \nVector store: \n \n- private service credentials \n- metadata filtering \n- tenant/user isolation where required \n \n--- \n \n# 54. FILE SECURITY \n \nUpload controls: \n \n- authenticated user \n- authorization \n- file size limit \n- allowed formats \n- MIME validation \n- magic bytes \n- malware scanning \n- generated filename",
+        "--- \n \n# 79. NAVIGATION \n \nPrimary navigation: \n \nCivicSphere logo \n \nHome \nAsk CivicSphere \nLegal Guidance \nGovernment Services \nDocuments \nMy Cases \nKnowledge \n \nSecondary: \n \nSources \nNotifications \nProfile \nSettings \n \nAdmin is hidden unless authorized. \n \n--- \n \n# 80. MOBILE-RESPONSIVE WEB \n \nAlthough this phase is web-only, the web application must still be responsive."
+      ],
+      "answer": "The RBAC defined for CivicSphere includes the following user roles:\n\n- **CITIZEN**  \n- **ADMIN**  \n- **KNOWLEDGE_EDITOR**  \n- **REVIEWER**  \n- **RESEARCHER**",
+      "abstained": false,
+      "latency_ms": 934.4,
+      "error": null
+    },
+    {
+      "id": "nist-01",
+      "question": "How does the NIST AI RMF define risk?",
+      "ground_truth": "Risk is the composite measure of an event's probability of occurring and the magnitude or degree of the consequences of the corresponding event.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        9
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 8,
+          "distance": 0.4260441064834595
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 9,
+          "distance": 0.49123281240463257
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 1,
+          "distance": 0.5044378638267517
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 37,
+          "distance": 0.5314928293228149
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 2,
+          "distance": 0.5652256608009338
+        }
+      ],
+      "first_hit_rank": 2,
+      "contexts": [
+        "RMF 1.0 as well as AI research and development and evaluation conducted by NIST and\nothers. Priority research and additional guidance that will enhance this Framework will be\ncaptured in an associated AI Risk Management Framework Roadmap to which NIST and\nthe broader community can contribute.\nPage 3",
+        "NIST AI 100-1 AI RMF 1.0\nPart 1: Foundational Information\n1. Framing Risk\nAI risk management offers a path to minimize potential negative impacts of AI systems,\nsuch as threats to civil liberties and rights, while also providing opportunities to maximize\npositive impacts. Addressing, documenting, and managing AI risks and potential negative\nimpacts effectively can lead to more trustworthy AI systems.\n1.1 Understanding and Addressing Risks, Impacts, and Harms\nIn the context of the AI RMF,risk refers to the composite measure of an event’s probability\nof occurring and the magnitude or degree of the consequences of the corresponding event.\nThe impacts, or consequences, of AI systems can be positive, negative, or both and can\nresult in opportunities or threats (Adapted from: ISO 31000:2018). When considering the\nnegative impact of a potential event, risk is a function of 1) the negative impact, or magni-",
+        "NIST AI 100-1\nArtificial Intelligence Risk Management\nFramework (AI RMF 1.0)"
+      ],
+      "answer": "In the NIST AI Risk Management Framework (AI RMF), **risk is defined as the composite measure of an event’s probability of occurring and the magnitude or degree of the consequences of that event**.  The framework notes that the impacts (or consequences) of AI systems can be positive, negative, or both, and that risk, when considering negative impacts, is a function of the negative impact’s magnitude and the likelihood of the event.",
+      "abstained": false,
+      "latency_ms": 786.9,
+      "error": null
+    },
+    {
+      "id": "nist-02",
+      "question": "What are the four functions of the AI RMF Core?",
+      "ground_truth": "GOVERN, MAP, MEASURE and MANAGE.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        25
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 25,
+          "distance": 0.5314701795578003
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 25,
+          "distance": 0.559475302696228
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 8,
+          "distance": 0.73039710521698
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 26,
+          "distance": 0.7392275929450989
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 38,
+          "distance": 0.8048304915428162
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "NIST AI 100-1 AI RMF 1.0\nPart 2: Core and Profiles\n5. AI RMF Core\nThe AI RMF Core provides outcomes and actions that enable dialogue, understanding, and\nactivities to manage AI risks and responsibly develop trustworthy AI systems. As illus-\ntrated in Figure 5, the Core is composed of four functions: GOVERN , MAP, MEASURE ,\nand MANAGE . Each of these high-level functions is broken down into categories and sub-\ncategories. Categories and subcategories are subdivided into specific actions and outcomes.\nActions do not constitute a checklist, nor are they necessarily an ordered set of steps.\nFig. 5. Functions organize AI risk management activities at their highest level to govern, map,\nmeasure, and manage AI risks. Governance is designed to be a cross-cutting function to inform\nand be infused throughout the other three functions.\nRisk management should be continuous, timely, and performed throughout the AI system",
+        "and be infused throughout the other three functions.\nRisk management should be continuous, timely, and performed throughout the AI system\nlifecycle dimensions. AI RMF Core functions should be carried out in a way that reflects\ndiverse and multidisciplinary perspectives, potentially including the views of AI actors out-\nside the organization. Having a diverse team contributes to more open sharing of ideas and\nassumptions about purposes and functions of the technology being designed, developed,\nPage 20",
+        "NIST AI 100-1 AI RMF 1.0\nvalid and reliable, safe, secure and resilient, accountable and transparent, explainable and\ninterpretable, privacy enhanced, and fair with their harmful biases managed.\nPart 2 comprises the “Core” of the Framework. It describes four specific functions to help\norganizations address the risks of AI systems in practice. These functions – GOVERN ,\nMAP, MEASURE , and MANAGE – are broken down further into categories and subcate-\ngories. While GOVERN applies to all stages of organizations’ AI risk management pro-\ncesses and procedures, the MAP, MEASURE , and MANAGE functions can be applied in AI\nsystem-specific contexts and at specific stages of the AI lifecycle.\nAdditional resources related to the Framework are included in the AI RMF Playbook,\nwhich is available via the NIST AI RMF website:\nhttps://www.nist.gov/itl/ai-risk-management-framework.\nDevelopment of the AI RMF by NIST in collaboration with the private and public sec-"
+      ],
+      "answer": "The AI RMF Core is organized around four high‑level functions:\n\n1. **GOVERN**  \n2. **MAP**  \n3. **MEASURE**  \n4. **MANAGE**",
+      "abstained": false,
+      "latency_ms": 1112.2,
+      "error": null
+    },
+    {
+      "id": "nist-03",
+      "question": "Which AI RMF function is cross-cutting, and what does that mean?",
+      "ground_truth": "GOVERN is the cross-cutting function; it is designed to inform and be infused throughout the other three functions (MAP, MEASURE, MANAGE).",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        25,
+        27
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 25,
+          "distance": 0.8978004455566406
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 25,
+          "distance": 0.9124799370765686
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 39,
+          "distance": 1.0104131698608398
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 6,
+          "distance": 1.0369035005569458
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 44,
+          "distance": 1.040462851524353
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "and be infused throughout the other three functions.\nRisk management should be continuous, timely, and performed throughout the AI system\nlifecycle dimensions. AI RMF Core functions should be carried out in a way that reflects\ndiverse and multidisciplinary perspectives, potentially including the views of AI actors out-\nside the organization. Having a diverse team contributes to more open sharing of ideas and\nassumptions about purposes and functions of the technology being designed, developed,\nPage 20",
+        "NIST AI 100-1 AI RMF 1.0\nPart 2: Core and Profiles\n5. AI RMF Core\nThe AI RMF Core provides outcomes and actions that enable dialogue, understanding, and\nactivities to manage AI risks and responsibly develop trustworthy AI systems. As illus-\ntrated in Figure 5, the Core is composed of four functions: GOVERN , MAP, MEASURE ,\nand MANAGE . Each of these high-level functions is broken down into categories and sub-\ncategories. Categories and subcategories are subdivided into specific actions and outcomes.\nActions do not constitute a checklist, nor are they necessarily an ordered set of steps.\nFig. 5. Functions organize AI risk management activities at their highest level to govern, map,\nmeasure, and manage AI risks. Governance is designed to be a cross-cutting function to inform\nand be infused throughout the other three functions.\nRisk management should be continuous, timely, and performed throughout the AI system",
+        "NIST AI 100-1 AI RMF 1.0\nAI RMF cross-sectoral profilescover risks of models or applications that can be used across\nuse cases or sectors. Cross-sectoral profiles can also cover how to govern, map, measure,\nand manage risks for activities or business processes common across sectors such as the\nuse of large language models, cloud-based services or acquisition.\nThis Framework does not prescribe profile templates, allowing for flexibility in implemen-\ntation.\nPage 34"
+      ],
+      "answer": "The cross‑cutting AI RMF function is **GOVERN**.  \nBeing cross‑cutting means that governance is not limited to a single step or area—it informs and is infused throughout the other three functions (MAP, MEASURE, and MANAGE). In other words, governance principles and decisions permeate all stages of the AI risk‑management process.",
+      "abstained": false,
+      "latency_ms": 433.3,
+      "error": null
+    },
+    {
+      "id": "nist-04",
+      "question": "List the characteristics of trustworthy AI systems in the NIST AI RMF.",
+      "ground_truth": "Valid and reliable; safe; secure and resilient; accountable and transparent; explainable and interpretable; privacy-enhanced; and fair with harmful bias managed.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        17
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 17,
+          "distance": 0.4009351432323456
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 7,
+          "distance": 0.4303489625453949
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 24,
+          "distance": 0.5073758363723755
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 8,
+          "distance": 0.5448644161224365
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 6,
+          "distance": 0.5704976320266724
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "NIST AI 100-1 AI RMF 1.0\n3. AI Risks and Trustworthiness\nFor AI systems to be trustworthy, they often need to be responsive to a multiplicity of cri-\nteria that are of value to interested parties. Approaches which enhance AI trustworthiness\ncan reduce negative AI risks. This Framework articulates the following characteristics of\ntrustworthy AI and offers guidance for addressing them. Characteristics of trustworthy AI\nsystems include: valid and reliable, safe, secure and resilient, accountable and trans-\nparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias\nmanaged. Creating trustworthy AI requires balancing each of these characteristics based\non the AI system’s context of use. While all characteristics are socio-technical system at-\ntributes, accountability and transparency also relate to the processes and activities internal\nto an AI system and its external setting. Neglecting these characteristics can increase the",
+        "capacities so society can benefit from AI while also being protected from its potential\nharms.\nThe Framework and supporting resources will be updated, expanded, and improved based\non evolving technology, the standards landscape around the world, and AI community ex-\nperience and feedback. NIST will continue to align the AI RMF and related guidance with\napplicable international standards, guidelines, and practices. As the AI RMF is put into\nuse, additional lessons will be learned to inform future updates and additional resources.\nThe Framework is divided into two parts. Part 1 discusses how organizations can frame\nthe risks related to AI and describes the intended audience. Next, AI risks and trustworthi-\nness are analyzed, outlining the characteristics of trustworthy AI systems, which include\nPage 2",
+        "NIST AI 100-1 AI RMF 1.0\n4. Effectiveness of the AI RMF\nEvaluations of AI RMF effectiveness – including ways to measure bottom-line improve-\nments in the trustworthiness of AI systems – will be part of future NIST activities, in\nconjunction with the AI community.\nOrganizations and other users of the Framework are encouraged to periodically evaluate\nwhether the AI RMF has improved their ability to manage AI risks, including but not lim-\nited to their policies, processes, practices, implementation plans, indicators, measurements,\nand expected outcomes. NIST intends to work collaboratively with others to develop met-\nrics, methodologies, and goals for evaluating the AI RMF’s effectiveness, and to broadly\nshare results and supporting information. Framework users are expected to benefit from:\n• enhanced processes for governing, mapping, measuring, and managing AI risk, and\nclearly documenting outcomes;\n• improved awareness of the relationships and tradeoffs among trustworthiness char-"
+      ],
+      "answer": "The NIST AI RMF identifies the following characteristics that make an AI system trustworthy:\n\n1. **Valid and reliable**  \n2. **Safe**  \n3. **Secure and resilient**  \n4. **Accountable and transparent**  \n5. **Explainable and interpretable**  \n6. **Privacy‑enhanced**  \n7. **Fair with harmful bias managed**",
+      "abstained": false,
+      "latency_ms": 7110.1,
+      "error": null
+    },
+    {
+      "id": "nist-05",
+      "question": "Which trustworthiness characteristic is a necessary condition and shown as the base for the others?",
+      "ground_truth": "Valid & Reliable is a necessary condition of trustworthiness and is shown as the base for the other characteristics.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        17
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 17,
+          "distance": 0.8797879219055176
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 17,
+          "distance": 0.8799935579299927
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 5,
+          "distance": 1.0897496938705444
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 18,
+          "distance": 1.0994724035263062
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 17,
+          "distance": 1.106466293334961
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "tributes, accountability and transparency also relate to the processes and activities internal\nto an AI system and its external setting. Neglecting these characteristics can increase the\nprobability and magnitude of negative consequences.\nFig. 4. Characteristics of trustworthy AI systems. Valid & Reliable is a necessary condition of\ntrustworthiness and is shown as the base for other trustworthiness characteristics. Accountable &\nTransparent is shown as a vertical box because it relates to all other characteristics.\nTrustworthiness characteristics (shown in Figure 4) are inextricably tied to social and orga-\nnizational behavior, the datasets used by AI systems, selection of AI models and algorithms\nand the decisions made by those who build them, and the interactions with the humans who\nprovide insight from and oversight of such systems. Human judgment should be employed\nwhen deciding on the specific metrics related to AI trustworthiness characteristics and the",
+        "provide insight from and oversight of such systems. Human judgment should be employed\nwhen deciding on the specific metrics related to AI trustworthiness characteristics and the\nprecise threshold values for those metrics.\nAddressing AI trustworthiness characteristics individually will not ensure AI system trust-\nworthiness; tradeoffs are usually involved, rarely do all characteristics apply in every set-\nting, and some will be more or less important in any given situation. Ultimately, trustwor-\nthiness is a social concept that ranges across a spectrum and is only as strong as its weakest\ncharacteristics.\nWhen managing AI risks, organizations can face difficult decisions in balancing these char-\nacteristics. For example, in certain scenarios tradeoffs may emerge between optimizing for\ninterpretability and achieving privacy. In other cases, organizations might face a tradeoff\nbetween predictive accuracy and interpretability. Or, under certain conditions such as data",
+        "tions of AI actor tasks, including details about testing, evaluation, verifica-\ntion, and validation tasks. Note that AI actors in the AI Model dimension\n(Figure 2) are separated as a best practice, with those building and using the\nmodels separated from those verifying and validating the models. 11\nFig. 4 Characteristics of trustworthy AI systems. Valid & Reliable is a necessary\ncondition of trustworthiness and is shown as the base for other trustworthi-\nness characteristics. Accountable & Transparent is shown as a vertical box\nbecause it relates to all other characteristics. 12\nFig. 5 Functions organize AI risk management activities at their highest level to\ngovern, map, measure, and manage AI risks. Governance is designed to be\na cross-cutting function to inform and be infused throughout the other three\nfunctions. 20\nPage ii"
+      ],
+      "answer": "The trustworthiness characteristic that is a necessary condition and serves as the base for the others is **Valid & Reliable**.",
+      "abstained": false,
+      "latency_ms": 5386.1,
+      "error": null
+    },
+    {
+      "id": "nist-06",
+      "question": "What are the three major categories of AI bias identified by NIST?",
+      "ground_truth": "Systemic, computational and statistical, and human-cognitive bias.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        23
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 23,
+          "distance": 0.4019506275653839
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 23,
+          "distance": 0.7665150165557861
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 34,
+          "distance": 0.7991790771484375
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 6,
+          "distance": 0.8450795412063599
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 24,
+          "distance": 0.8639105558395386
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "NIST AI 100-1 AI RMF 1.0\nBias is broader than demographic balance and data representativeness. NIST has identified\nthree major categories of AI bias to be considered and managed: systemic, computational\nand statistical, and human-cognitive. Each of these can occur in the absence of prejudice,\npartiality, or discriminatory intent. Systemic bias can be present in AI datasets, the orga-\nnizational norms, practices, and processes across the AI lifecycle, and the broader society\nthat uses AI systems. Computational and statistical biases can be present in AI datasets\nand algorithmic processes, and often stem from systematic errors due to non-representative\nsamples. Human-cognitive biases relate to how an individual or group perceives AI sys-\ntem information to make a decision or fill in missing information, or how humans think\nabout purposes and functions of an AI system. Human-cognitive biases are omnipresent",
+        "tem information to make a decision or fill in missing information, or how humans think\nabout purposes and functions of an AI system. Human-cognitive biases are omnipresent\nin decision-making processes across the AI lifecycle and system use, including the design,\nimplementation, operation, and maintenance of AI.\nBias exists in many forms and can become ingrained in the automated systems that help\nmake decisions about our lives. While bias is not always a negative phenomenon, AI sys-\ntems can potentially increase the speed and scale of biases and perpetuate and amplify\nharms to individuals, groups, communities, organizations, and society. Bias is tightly asso-\nciated with the concepts of transparency as well as fairness in society. (For more informa-\ntion about bias, including the three categories, see NIST Special Publication 1270, Towards\na Standard for Identifying and Managing Bias in Artificial Intelligence.)\nPage 18",
+        "NIST AI 100-1 AI RMF 1.0\nPractices related to measuring AI risks are described in the NIST AI RMF Playbook. Table\n3 lists the MEASURE function’s categories and subcategories.\nTable 3: Categories and subcategories for the MEASURE function.\nMEASURE 1:\nAppropriate\nmethods and metrics\nare identified and\napplied.\nMEASURE 1.1: Approaches and metrics for measurement of AI\nrisks enumerated during the MAP function are selected for imple-\nmentation starting with the most significant AI risks. The risks\nor trustworthiness characteristics that will not – or cannot – be\nmeasured are properly documented.\nMEASURE 1.2: Appropriateness of AI metrics and effectiveness\nof existing controls are regularly assessed and updated, including\nreports of errors and potential impacts on affected communities.\nMEASURE 1.3: Internal experts who did not serve as front-line\ndevelopers for the system and/or independent assessors are in-\nvolved in regular assessments and updates. Domain experts,"
+      ],
+      "answer": "The three major categories of AI bias identified by NIST are:\n\n1. **Systemic bias**  \n2. **Computational and statistical bias**  \n3. **Human‑cognitive bias**",
+      "abstained": false,
+      "latency_ms": 4965.0,
+      "error": null
+    },
+    {
+      "id": "nist-07",
+      "question": "According to the AI RMF, how do transparency, explainability and interpretability differ?",
+      "ground_truth": "Transparency answers \"what happened\" in the system, explainability answers \"how\" a decision was made, and interpretability answers \"why\" a decision was made and its meaning or context to the user.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        22
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 21,
+          "distance": 0.5770214796066284
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 22,
+          "distance": 0.5986943244934082
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 20,
+          "distance": 0.7611303925514221
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 6,
+          "distance": 0.8842179775238037
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 21,
+          "distance": 0.8850107192993164
+        }
+      ],
+      "first_hit_rank": 2,
+      "contexts": [
+        "As transparency tools for AI systems and related documentation continue to evolve, devel-\nopers of AI systems are encouraged to test different types of transparency tools in cooper-\nation with AI deployers to ensure that AI systems are used as intended.\n3.5 Explainable and Interpretable\nExplainability refers to a representation of the mechanisms underlying AI systems’ oper-\nation, whereas interpretability refers to the meaning of AI systems’ output in the context\nof their designed functional purposes. Together, explainability and interpretability assist\nthose operating or overseeing an AI system, as well as users of an AI system, to gain\ndeeper insights into the functionality and trustworthiness of the system, including its out-\nputs. The underlying assumption is that perceptions of negative risk stem from a lack of\nability to make sense of, or contextualize, system output appropriately. Explainable and",
+        "NIST AI 100-1 AI RMF 1.0\nRisks to interpretability often can be addressed by communicating a description of why\nan AI system made a particular prediction or recommendation. (See “Four Principles of\nExplainable Artificial Intelligence” and “Psychological Foundations of Explainability and\nInterpretability in Artificial Intelligence” found here.)\nTransparency, explainability, and interpretability are distinct characteristics that support\neach other. Transparency can answer the question of “what happened” in the system. Ex-\nplainability can answer the question of “how” a decision was made in the system. Inter-\npretability can answer the question of “why” a decision was made by the system and its\nmeaning or context to the user.\n3.6 Privacy-Enhanced\nPrivacy refers generally to the norms and practices that help to safeguard human autonomy,\nidentity, and dignity. These norms and practices typically address freedom from intrusion,",
+        "aware that they are doing so. Meaningful transparency provides access to appropriate levels\nof information based on the stage of the AI lifecycle and tailored to the role or knowledge\nof AI actors or individuals interacting with or using the AI system. By promoting higher\nlevels of understanding, transparency increases confidence in the AI system.\nThis characteristic’s scope spans from design decisions and training data to model train-\ning, the structure of the model, its intended use cases, and how and when deployment,\npost-deployment, or end user decisions were made and by whom. Transparency is often\nnecessary for actionable redress related to AI system outputs that are incorrect or otherwise\nlead to negative impacts. Transparency should consider human-AI interaction: for exam-\nPage 15"
+      ],
+      "answer": "According to the NIST AI RMF, the three concepts are distinct but complementary:\n\n| Characteristic | What it answers | What it focuses on |\n|----------------|-----------------|--------------------|\n| **Transparency** | “What happened” in the system | Provides information about design decisions, data, model structure, and how and when decisions were made. |\n| **Explainability** | “How” a decision was made | Offers a representation of the mechanisms underlying the AI’s operation. |\n| **Interpretability** | “Why” a decision was made and its meaning to the user | Gives the meaning of the AI’s output in the context of its intended purpose. |\n\nIn short, transparency tells you what occurred, explainability tells you the internal processes that produced the outcome, and interpretability tells you why that outcome matters to the user.",
+      "abstained": false,
+      "latency_ms": 6762.9,
+      "error": null
+    },
+    {
+      "id": "nist-08",
+      "question": "What is residual risk according to the NIST AI RMF?",
+      "ground_truth": "Risk remaining after risk treatment (from ISO Guide 73); it directly impacts end users or affected individuals and communities, and should be documented. MANAGE 1.4 also describes negative residual risks as the sum of all unmitigated risks, to be documented for downstream acquirers and end users.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        13,
+        37
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 37,
+          "distance": 0.6979073286056519
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 8,
+          "distance": 0.7060190439224243
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 1,
+          "distance": 0.7757894992828369
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 2,
+          "distance": 0.8092159032821655
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 9,
+          "distance": 0.8247921466827393
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "NIST AI 100-1 AI RMF 1.0\nPractices related to managing AI risks are described in the NIST AI RMF Playbook. Table\n4 lists the MANAGE function’s categories and subcategories.\nTable 4: Categories and subcategories for the MANAGE function.\nMANAGE 1: AI\nrisks based on\nassessments and\nother analytical\noutput from the\nMAP and MEASURE\nfunctions are\nprioritized,\nresponded to, and\nmanaged.\nMANAGE 1.1: A determination is made as to whether the AI\nsystem achieves its intended purposes and stated objectives and\nwhether its development or deployment should proceed.\nMANAGE 1.2: Treatment of documented AI risks is prioritized\nbased on impact, likelihood, and available resources or methods.\nMANAGE 1.3: Responses to the AI risks deemed high priority, as\nidentified by the MAP function, are developed, planned, and doc-\numented. Risk response options can include mitigating, transfer-\nring, avoiding, or accepting.\nMANAGE 1.4: Negative residual risks (defined as the sum of all",
+        "RMF 1.0 as well as AI research and development and evaluation conducted by NIST and\nothers. Priority research and additional guidance that will enhance this Framework will be\ncaptured in an associated AI Risk Management Framework Roadmap to which NIST and\nthe broader community can contribute.\nPage 3",
+        "NIST AI 100-1\nArtificial Intelligence Risk Management\nFramework (AI RMF 1.0)"
+      ],
+      "answer": "The context indicates that **residual risk** is defined as the *sum of all negative residual risks*, but the full definition is cut off in the provided excerpt. The document does not give the complete wording.",
+      "abstained": false,
+      "latency_ms": 7607.5,
+      "error": null
+    },
+    {
+      "id": "nist-09",
+      "question": "What should happen when an AI system presents unacceptable negative risk levels?",
+      "ground_truth": "Development and deployment should cease in a safe manner until the risks can be sufficiently managed.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        13
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 9,
+          "distance": 0.5211056470870972
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 9,
+          "distance": 0.5347508192062378
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 9,
+          "distance": 0.6153336763381958
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 9,
+          "distance": 0.6260206699371338
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 10,
+          "distance": 0.6346546411514282
+        }
+      ],
+      "first_hit_rank": null,
+      "contexts": [
+        "some AI risks and benefits are well-known, it can be challenging to assess negative impacts\nand the degree of harms. Figure 1 provides examples of potential harms that can be related\nto AI systems.\nAI risk management efforts should consider that humans may assume that AI systems work\n– and work well – in all settings. For example, whether correct or not, AI systems are\noften perceived as being more objective than humans or as offering greater capabilities\nthan general software.\nPage 4",
+        "portunities to maximize positive impacts. Effectively managing the risk of potential harms\ncould lead to more trustworthy AI systems and unleash potential benefits to people (individ-\nuals, communities, and society), organizations, and systems/ecosystems. Risk management\ncan enable AI developers and users to understand impacts and account for the inherent lim-\nitations and uncertainties in their models and systems, which in turn can improve overall\nsystem performance and trustworthiness and the likelihood that AI technologies will be\nused in ways that are beneficial.\nThe AI RMF is designed to address new risks as they emerge. This flexibility is particularly\nimportant where impacts are not easily foreseeable and applications are evolving. While\nsome AI risks and benefits are well-known, it can be challenging to assess negative impacts\nand the degree of harms. Figure 1 provides examples of potential harms that can be related\nto AI systems.",
+        "NIST AI 100-1 AI RMF 1.0\nPart 1: Foundational Information\n1. Framing Risk\nAI risk management offers a path to minimize potential negative impacts of AI systems,\nsuch as threats to civil liberties and rights, while also providing opportunities to maximize\npositive impacts. Addressing, documenting, and managing AI risks and potential negative\nimpacts effectively can lead to more trustworthy AI systems.\n1.1 Understanding and Addressing Risks, Impacts, and Harms\nIn the context of the AI RMF,risk refers to the composite measure of an event’s probability\nof occurring and the magnitude or degree of the consequences of the corresponding event.\nThe impacts, or consequences, of AI systems can be positive, negative, or both and can\nresult in opportunities or threats (Adapted from: ISO 31000:2018). When considering the\nnegative impact of a potential event, risk is a function of 1) the negative impact, or magni-"
+      ],
+      "answer": "The provided context does not contain information about what should happen when an AI system presents unacceptable negative risk levels.",
+      "abstained": true,
+      "latency_ms": 5954.4,
+      "error": null
+    },
+    {
+      "id": "nist-10",
+      "question": "What is the difference between security and resilience in the AI RMF?",
+      "ground_truth": "Resilience is the ability to return to normal function after an unexpected adverse event; security includes resilience but also encompasses protocols to avoid, protect against, respond to, or recover from attacks.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        20
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 35,
+          "distance": 0.6807960271835327
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 20,
+          "distance": 0.7161368131637573
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 20,
+          "distance": 0.7845580577850342
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 20,
+          "distance": 0.7884767055511475
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 8,
+          "distance": 0.8056584596633911
+        }
+      ],
+      "first_hit_rank": 2,
+      "contexts": [
+        "NIST AI 100-1 AI RMF 1.0\nTable 3: Categories and subcategories for the MEASURE function. (Continued)\nMEASURE 2.6: The AI system is evaluated regularly for safety\nrisks – as identified in theMAP function. The AI system to be de-\nployed is demonstrated to be safe, its residual negative risk does\nnot exceed the risk tolerance, and it can fail safely, particularly if\nmade to operate beyond its knowledge limits. Safety metrics re-\nflect system reliability and robustness, real-time monitoring, and\nresponse times for AI system failures.\nMEASURE 2.7: AI system security and resilience – as identified\nin the MAP function – are evaluated and documented.\nMEASURE 2.8: Risks associated with transparency and account-\nability – as identified in the MAP function – are examined and\ndocumented.\nMEASURE 2.9: The AI model is explained, validated, and docu-\nmented, and AI system output is interpreted within its context –\nas identified in the MAP function – to inform responsible use and\ngovernance.",
+        "silient if they can withstand unexpected adverse events or unexpected changes in their envi-\nronment or use – or if they can maintain their functions and structure in the face of internal\nand external change and degrade safely and gracefully when this is necessary (Adapted\nfrom: ISO /IEC TS 5723:2022). Common security concerns relate to adversarial examples,\ndata poisoning, and the exfiltration of models, training data, or other intellectual property\nthrough AI system endpoints. AI systems that can maintain confidentiality, integrity, and\navailability through protection mechanisms that prevent unauthorized access and use may\nbe said to be secure. Guidelines in the NIST Cybersecurity Framework and Risk Manage-\nment Framework are among those which are applicable here.\nSecurity and resilience are related but distinct characteristics. While resilience is the abil-\nity to return to normal function after an unexpected adverse event, security includes re-",
+        "NIST AI 100-1 AI RMF 1.0\nEmploying safety considerations during the lifecycle and starting as early as possible with\nplanning and design can prevent failures or conditions that can render a system dangerous.\nOther practical approaches for AI safety often relate to rigorous simulation and in-domain\ntesting, real-time monitoring, and the ability to shut down, modify, or have human inter-\nvention into systems that deviate from intended or expected functionality.\nAI safety risk management approaches should take cues from efforts and guidelines for\nsafety in fields such as transportation and healthcare, and align with existing sector- or\napplication-specific guidelines or standards.\n3.3 Secure and Resilient\nAI systems, as well as the ecosystems in which they are deployed, may be said to be re-\nsilient if they can withstand unexpected adverse events or unexpected changes in their envi-\nronment or use – or if they can maintain their functions and structure in the face of internal"
+      ],
+      "answer": "**Security** in the AI RMF refers to protecting an AI system’s confidentiality, integrity, and availability—preventing unauthorized access, data poisoning, adversarial attacks, or exfiltration of models or training data.  \n\n**Resilience** refers to an AI system’s ability to withstand unexpected adverse events or changes in its environment, maintain its functions and structure, and recover or degrade safely and gracefully when necessary.  \n\nIn short, security is about preventing or guarding against attacks, while resilience is about the system’s capacity to keep working (or return to normal) after an adverse event has occurred.",
+      "abstained": false,
+      "latency_ms": 10280.1,
+      "error": null
+    },
+    {
+      "id": "nist-11",
+      "question": "What is the difference between a Current Profile and a Target Profile in the AI RMF?",
+      "ground_truth": "A Current Profile indicates how AI is currently being managed and the related risks in terms of current outcomes; a Target Profile indicates the outcomes needed to achieve the desired AI risk management goals. Comparing them reveals gaps to address.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        38
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 38,
+          "distance": 0.6344941854476929
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 39,
+          "distance": 0.8689775466918945
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 38,
+          "distance": 1.0153298377990723
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 16,
+          "distance": 1.0201361179351807
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 25,
+          "distance": 1.0758947134017944
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "AI actors, including affected communities. Processes for track-\ning, responding to, and recovering from incidents and errors are\nfollowed and documented.\nCategories Subcategories\n6. AI RMF Profiles\nAI RMF use-case profiles are implementations of the AI RMF functions, categories, and\nsubcategories for a specific setting or application based on the requirements, risk tolerance,\nand resources of the Framework user: for example, an AI RMF hiring profile or an AI\nRMF fair housing profile. Profiles may illustrate and offer insights into how risk can be\nmanaged at various stages of the AI lifecycle or in specific sector, technology, or end-use\napplications. AI RMF profiles assist organizations in deciding how they might best manage\nAI risk that is well-aligned with their goals, considers legal/regulatory requirements and\nbest practices, and reflects risk management priorities.\nAI RMF temporal profiles are descriptions of either the current state or the desired, target",
+        "NIST AI 100-1 AI RMF 1.0\nAI RMF cross-sectoral profilescover risks of models or applications that can be used across\nuse cases or sectors. Cross-sectoral profiles can also cover how to govern, map, measure,\nand manage risks for activities or business processes common across sectors such as the\nuse of large language models, cloud-based services or acquisition.\nThis Framework does not prescribe profile templates, allowing for flexibility in implemen-\ntation.\nPage 34",
+        "best practices, and reflects risk management priorities.\nAI RMF temporal profiles are descriptions of either the current state or the desired, target\nstate of specific AI risk management activities within a given sector, industry, organization,\nor application context. An AI RMF Current Profile indicates how AI is currently being\nmanaged and the related risks in terms of current outcomes. A Target Profile indicates the\noutcomes needed to achieve the desired or target AI risk management goals.\nComparing Current and Target Profiles likely reveals gaps to be addressed to meet AI risk\nmanagement objectives. Action plans can be developed to address these gaps to fulfill\noutcomes in a given category or subcategory. Prioritization of gap mitigation is driven by\nthe user’s needs and risk management processes. This risk-based approach also enables\nFramework users to compare their approaches with other approaches and to gauge the"
+      ],
+      "answer": "A **Current Profile** describes how AI is **currently** being managed and the risks associated with the present outcomes.  \nA **Target Profile** specifies the **desired or target** outcomes that must be achieved to meet the AI risk‑management goals.  \n\nComparing the two profiles reveals gaps between the present state and the desired state, which can then be addressed through action plans.",
+      "abstained": false,
+      "latency_ms": 6501.6,
+      "error": null
+    },
+    {
+      "id": "nist-12",
+      "question": "Does the NIST AI RMF prescribe a risk tolerance?",
+      "ground_truth": "No. The AI RMF can be used to prioritize risk but does not prescribe risk tolerance; tolerance is contextual and influenced by legal/regulatory requirements, policies and norms.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        12
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 8,
+          "distance": 0.4939764142036438
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 12,
+          "distance": 0.523642897605896
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 1,
+          "distance": 0.6079453825950623
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 37,
+          "distance": 0.615317702293396
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 24,
+          "distance": 0.643997848033905
+        }
+      ],
+      "first_hit_rank": 2,
+      "contexts": [
+        "RMF 1.0 as well as AI research and development and evaluation conducted by NIST and\nothers. Priority research and additional guidance that will enhance this Framework will be\ncaptured in an associated AI Risk Management Framework Roadmap to which NIST and\nthe broader community can contribute.\nPage 3",
+        "NIST AI 100-1 AI RMF 1.0\n1.2.2 Risk Tolerance\nWhile the AI RMF can be used to prioritize risk, it does not prescribe risk tolerance. Risk\ntolerance refers to the organization’s or AI actor’s (see Appendix A) readiness to bear the\nrisk in order to achieve its objectives. Risk tolerance can be influenced by legal or regula-\ntory requirements (Adapted from: ISO GUIDE 73). Risk tolerance and the level of risk that\nis acceptable to organizations or society are highly contextual and application and use-case\nspecific. Risk tolerances can be influenced by policies and norms established by AI sys-\ntem owners, organizations, industries, communities, or policy makers. Risk tolerances are\nlikely to change over time as AI systems, policies, and norms evolve. Different organiza-\ntions may have varied risk tolerances due to their particular organizational priorities and\nresource considerations.\nEmerging knowledge and methods to better inform harm/cost-benefit tradeoffs will con-",
+        "NIST AI 100-1\nArtificial Intelligence Risk Management\nFramework (AI RMF 1.0)"
+      ],
+      "answer": "No. The NIST AI RMF 1.0 explicitly states that it can be used to prioritize risk but does **not** prescribe a risk tolerance.",
+      "abstained": false,
+      "latency_ms": 2673.6,
+      "error": null
+    },
+    {
+      "id": "nist-13",
+      "question": "Who was the NIST Director when AI RMF 1.0 was published?",
+      "ground_truth": "Laurie E. Locascio, NIST Director and Under Secretary of Commerce for Standards and Technology.",
+      "document": "nist_ai_rmf.pdf",
+      "pages": [
+        2
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 8,
+          "distance": 0.744333028793335
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 8,
+          "distance": 0.7628570795059204
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 47,
+          "distance": 0.7692113518714905
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 1,
+          "distance": 0.8427610397338867
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 2,
+          "distance": 0.8532917499542236
+        }
+      ],
+      "first_hit_rank": 5,
+      "contexts": [
+        "RMF 1.0 as well as AI research and development and evaluation conducted by NIST and\nothers. Priority research and additional guidance that will enhance this Framework will be\ncaptured in an associated AI Risk Management Framework Roadmap to which NIST and\nthe broader community can contribute.\nPage 3",
+        "which is available via the NIST AI RMF website:\nhttps://www.nist.gov/itl/ai-risk-management-framework.\nDevelopment of the AI RMF by NIST in collaboration with the private and public sec-\ntors is directed and consistent with its broader AI efforts called for by the National AI\nInitiative Act of 2020, the National Security Commission on Artificial Intelligence recom-\nmendations, and the Plan for Federal Engagement in Developing Technical Standards and\nRelated Tools. Engagement with the AI community during this Framework’s development\n– via responses to a formal Request for Information, three widely attended workshops,\npublic comments on a concept paper and two drafts of the Framework, discussions at mul-\ntiple public forums, and many small group meetings – has informed development of the AI\nRMF 1.0 as well as AI research and development and evaluation conducted by NIST and\nothers. Priority research and additional guidance that will enhance this Framework will be",
+        "NIST AI 100-1 AI RMF 1.0\nAppendix D:\nAttributes of the AI RMF\nNIST described several key attributes of the AI RMF when work on the Framework first\nbegan. These attributes have remained intact and were used to guide the AI RMF’s devel-\nopment. They are provided here as a reference.\nThe AI RMF strives to:\n1. Be risk-based, resource-efficient, pro-innovation, and voluntary.\n2. Be consensus-driven and developed and regularly updated through an open, trans-\nparent process. All stakeholders should have the opportunity to contribute to the AI\nRMF’s development.\n3. Use clear and plain language that is understandable by a broad audience, including\nsenior executives, government officials, non-governmental organization leadership,\nand those who are not AI professionals – while still of sufficient technical depth to\nbe useful to practitioners. The AI RMF should allow for communication of AI risks\nacross an organization, between organizations, with customers, and to the public at\nlarge."
+      ],
+      "answer": "The provided context does not contain information about who the NIST Director was when AI RMF 1.0 was published.",
+      "abstained": true,
+      "latency_ms": 3433.2,
+      "error": null
+    },
+    {
+      "id": "rag-01",
+      "question": "In the RAG paper, what serves as the parametric memory and what serves as the non-parametric memory?",
+      "ground_truth": "The parametric memory is a pre-trained seq2seq transformer (BART); the non-parametric memory is a dense vector index of Wikipedia accessed with a pre-trained neural retriever.",
+      "document": "rag_paper.pdf",
+      "pages": [
+        1,
+        2
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "rag_paper.pdf",
+          "page": 9,
+          "distance": 0.7480370998382568
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 19,
+          "distance": 0.7886824607849121
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 6,
+          "distance": 0.8373021483421326
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 18,
+          "distance": 0.956027626991272
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 2,
+          "distance": 0.9610719084739685
+        }
+      ],
+      "first_hit_rank": 5,
+      "contexts": [
+        "could represent promising future work.\n6 Discussion\nIn this work, we presented hybrid generation models with access to parametric and non-parametric\nmemory. We showed that our RAG models obtain state of the art results on open-domain QA. We\nfound that people prefer RAG’s generation over purely parametric BART, ﬁnding RAG more factual\nand speciﬁc. We conducted an thorough investigation of the learned retrieval component, validating\nits effectiveness, and we illustrated how the retrieval index can be hot-swapped to update the model\nwithout requiring any retraining. In future work, it may be fruitful to investigate if the two components\ncan be jointly pre-trained from scratch, either with a denoising objective similar to BART or some\nanother objective. Our work opens up new research directions on how parametric and non-parametric\nmemories interact and how to most effectively combine them, showing promise in being applied to a\nwide variety of NLP tasks.\n9",
+        "parametric models require far fewer trainable parameters for strong open-domain QA performance.\nThe non-parametric memory index does not consist of trainable parameters, but does consists of 21M\n728 dimensional vectors, consisting of 15.3B values. These can be easily be stored at 8-bit ﬂoating\npoint precision to manage memory and disk footprints.\nH Retrieval Collapse\nIn preliminary experiments, we observed that for some tasks such as story generation [ 11], the\nretrieval component would “collapse” and learn to retrieve the same documents regardless of the\ninput. In these cases, once retrieval had collapsed, the generator would learn to ignore the documents,\nand the RAG model would perform equivalently to BART. The collapse could be due to a less-explicit\nrequirement for factual knowledge in some tasks, or the longer target sequences, which could result\nin less informative gradients for the retriever. Perez et al.[46] also found spurious retrieval results",
+        "ﬁnd evidence for this hypothesis by feeding the BART-only baseline with the partial decoding \"The\nSun. BART completes the generation \"The Sun Also Rises\" is a novel by this author of \"The Sun\nAlso Rises\" indicating the title \"The Sun Also Rises\" is stored in BART’s parameters. Similarly,\nBART will complete the partial decoding \"The Sun Also Rises\" is a novel by this author of \"A\nwith \"The Sun Also Rises\" is a novel by this author of \"A Farewell to Arms\". This example shows\nhow parametric and non-parametric memories work together—the non-parametric component helps\nto guide the generation, drawing out speciﬁc knowledge stored in the parametric memory.\n4.4 Fact Veriﬁcation\nTable 2 shows our results on FEVER. For 3-way classiﬁcation, RAG scores are within 4.3% of\nstate-of-the-art models, which are complex pipeline systems with domain-speciﬁc architectures and\nsubstantial engineering, trained using intermediate retrieval supervision, which RAG does not require.\n6"
+      ],
+      "answer": "In the RAG paper:\n\n- **Parametric memory** is the set of trainable parameters of the generation model (e.g., the BART encoder‑decoder).  \n- **Non‑parametric memory** is the retrieval index that stores a large collection of fixed‑size vectors (about 21 million 728‑dimensional vectors, totaling 15.3 billion values).",
+      "abstained": false,
+      "latency_ms": 4146.2,
+      "error": null
+    },
+    {
+      "id": "rag-02",
+      "question": "What is the difference between RAG-Sequence and RAG-Token?",
+      "ground_truth": "RAG-Sequence uses the same retrieved document to generate the complete output sequence, while RAG-Token can draw a different latent document for each target token.",
+      "document": "rag_paper.pdf",
+      "pages": [
+        3
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "rag_paper.pdf",
+          "page": 3,
+          "distance": 0.8535981774330139
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 0.9357733726501465
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 4,
+          "distance": 1.0302833318710327
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 6,
+          "distance": 1.0508232116699219
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 3,
+          "distance": 1.0734747648239136
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "before marginalizing, and repeating the process with the following output token, Formally, we deﬁne:\npRAG-Token(y|x) ≈\nN∏\ni\n∑\nz∈top-k(p(·|x))\npη(z|x)pθ(yi|x,z,y 1:i−1)\nFinally, we note that RAG can be used for sequence classiﬁcation tasks by considering the target class\nas a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent.\n2.2 Retriever: DPR\nThe retrieval componentpη(z|x) is based on DPR [26]. DPR follows a bi-encoder architecture:\npη(z|x)∝ exp\n(\nd(z)⊤q(x)\n)\nd(z) = BERTd(z), q(x) = BERTq(x)\nwhere d(z) is a dense representation of a document produced by a BERTBASE document encoder [8],\nand q(x) a query representation produced by a query encoder, also based on BERTBASE. Calculating\ntop-k(pη(·|x)), the list ofk documentsz with highest prior probabilitypη(z|x), is a Maximum Inner\nProduct Search (MIPS) problem, which can be approximately solved in sub-linear time [23]. We use",
+        "ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and\nruntime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves\nOpen-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved\ndocuments. Figure 3 (right) shows that retrieving more documents leads to higher Rouge-L for\nRAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence.\n10 20 30 40 50\nKR e t r i e v e dD o c s\n39\n40\n41\n42\n43\n44NQ Exact Match RAG-Tok\nRAG-Seq\n10 20 30 40 50\nKR e t r i e v e dD o c s\n40\n50\n60\n70\n80NQ Answer Recall @ K\nRAG-Tok\nRAG-Seq\nFixed DPR\nBM25\n10 20 30 40 50\nKR e t r i e v e dD o c s\n48\n50\n52\n54\n56Bleu-1 / Rouge-L score\nRAG-Tok R-L\nRAG-Tok B-1\nRAG-Seq R-L\nRAG-Seq B-1\nFigure 3: Left: NQ performance as more documents are retrieved. Center: Retrieval recall perfor-\nmance in NQ. Right: MS-MARCO Bleu-1 and Rouge-L as more documents are retrieved.\n5 Related Work",
+        "minimize the negative marginal log-likelihood of each target,∑\nj− logp(yj|xj) using stochastic\ngradient descent with Adam [28]. Updating the document encoder BERTd during training is costly as\nit requires the document index to be periodically updated as REALM does during pre-training [20].\nWe do not ﬁnd this step necessary for strong performance, and keep the document encoder (and\nindex) ﬁxed, only ﬁne-tuning the query encoder BERTq and the BART generator.\n2.5 Decoding\nAt test time, RAG-Sequence and RAG-Token require different ways to approximatearg maxyp(y|x).\nRAG-Token The RAG-Token model can be seen as a standard, autoregressive seq2seq genera-\ntor with transition probability: p′\nθ(yi|x,y 1:i−1) = ∑\nz∈top-k(p(·|x))pη(zi|x)pθ(yi|x,zi,y 1:i−1) To\ndecode, we can plugp′\nθ(yi|x,y 1:i−1) into a standard beam decoder.\nRAG-Sequence For RAG-Sequence, the likelihoodp(y|x) does not break into a conventional per-"
+      ],
+      "answer": "**RAG‑Sequence vs. RAG‑Token – what changes?**\n\n| Feature | RAG‑Token | RAG‑Sequence |\n|---------|-----------|--------------|\n| **How documents are used** | For every output token the model marginalizes over the retrieved documents: <br>`p′θ(yi|x,y₁:i‑1) = Σ₍z∈top‑k(p(·|x))₎ pη(z|x) · pθ(yi|x,z,y₁:i‑1)` | The joint probability of the whole target sequence is considered; the marginalization is not broken into per‑token terms. |\n| **Decoding strategy** | The token‑wise probability `p′θ` can be plugged directly into a standard beam decoder, treating the model as a normal autoregressive seq2seq generator. | A different approximation of `argmax_y p(y|x)` is required; the likelihood does not decompose into conventional per‑token probabilities, so a different decoding procedure is used. |\n| **Effect of retrieval size** | Performance improves up to about 10 retrieved documents and then plateaus or slightly degrades. | Retrieval performance keeps improving as more documents are retrieved. |\n| **Special case** | When the target is a single token (e.g., a class label in sequence classification), the two variants become equivalent. | Same as above – they are equivalent when the target sequence length is one. |\n\nIn short, **RAG‑Token performs document marginalization at the token level and can be decoded with a standard beam search, whereas RAG‑Sequence treats the whole sequence jointly, requiring a different decoding approximation and showing a different sensitivity to the number of retrieved documents.**",
+      "abstained": false,
+      "latency_ms": 13142.5,
+      "error": null
+    },
+    {
+      "id": "rag-03",
+      "question": "Which retriever and which generator model does RAG use?",
+      "ground_truth": "The retriever is DPR, a bi-encoder with BERT-base document and query encoders; the generator is BART-large, a pre-trained seq2seq transformer with 400M parameters.",
+      "document": "rag_paper.pdf",
+      "pages": [
+        3
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "rag_paper.pdf",
+          "page": 2,
+          "distance": 0.7897369861602783
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 17,
+          "distance": 0.8451378345489502
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 3,
+          "distance": 0.9342318773269653
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 18,
+          "distance": 0.9445955753326416
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 4,
+          "distance": 1.006476879119873
+        }
+      ],
+      "first_hit_rank": 3,
+      "contexts": [
+        "2 Methods\nWe explore RAG models, which use the input sequencex to retrieve text documentsz and use them\nas additional context when generating the target sequence y. As shown in Figure 1, our models\nleverage two components: (i) a retriever pη(z|x) with parametersη that returns (top-K truncated)\ndistributions over text passages given a queryx and (ii) a generatorpθ(yi|x,z,y 1:i−1) parametrized\n1Code to run experiments with RAG has been open-sourced as part of the HuggingFace Transform-\ners Library [66] and can be found at https://github.com/huggingface/transformers/blob/master/\nexamples/rag/. An interactive demo of RAG models can be found at https://huggingface.co/rag/\n2",
+        "blob/master/examples/rag/README.md and an interactive demo of a RAG model can be found\nat https://huggingface.co/rag/\n2https://github.com/pytorch/fairseq\n3https://github.com/huggingface/transformers\n17",
+        "before marginalizing, and repeating the process with the following output token, Formally, we deﬁne:\npRAG-Token(y|x) ≈\nN∏\ni\n∑\nz∈top-k(p(·|x))\npη(z|x)pθ(yi|x,z,y 1:i−1)\nFinally, we note that RAG can be used for sequence classiﬁcation tasks by considering the target class\nas a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent.\n2.2 Retriever: DPR\nThe retrieval componentpη(z|x) is based on DPR [26]. DPR follows a bi-encoder architecture:\npη(z|x)∝ exp\n(\nd(z)⊤q(x)\n)\nd(z) = BERTd(z), q(x) = BERTq(x)\nwhere d(z) is a dense representation of a document produced by a BERTBASE document encoder [8],\nand q(x) a query representation produced by a query encoder, also based on BERTBASE. Calculating\ntop-k(pη(·|x)), the list ofk documentsz with highest prior probabilitypη(z|x), is a Maximum Inner\nProduct Search (MIPS) problem, which can be approximately solved in sub-linear time [23]. We use"
+      ],
+      "answer": "The context states that RAG’s retriever is the DPR (Dense Passage Retrieval) model. It does not specify which generator model is used, so that information is not provided in the documents.",
+      "abstained": true,
+      "latency_ms": 4509.1,
+      "error": null
+    },
+    {
+      "id": "rag-04",
+      "question": "How was the Wikipedia knowledge source for RAG prepared and indexed?",
+      "ground_truth": "The December 2018 Wikipedia dump was split into disjoint 100-word chunks (21M documents), embedded with the document encoder, and indexed in a single MIPS index using FAISS with a Hierarchical Navigable Small World approximation.",
+      "document": "rag_paper.pdf",
+      "pages": [
+        4
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "rag_paper.pdf",
+          "page": 10,
+          "distance": 0.7090494632720947
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 6,
+          "distance": 0.949600875377655
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 18,
+          "distance": 1.037354588508606
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 1.058496117591858
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 17,
+          "distance": 1.0819525718688965
+        }
+      ],
+      "first_hit_rank": null,
+      "contexts": [
+        "Broader Impact\nThis work offers several positive societal beneﬁts over previous work: the fact that it is more\nstrongly grounded in real factual knowledge (in this case Wikipedia) makes it “hallucinate” less\nwith generations that are more factual, and offers more control and interpretability. RAG could be\nemployed in a wide variety of scenarios with direct beneﬁt to society, for example by endowing it\nwith a medical index and asking it open-domain questions on that topic, or by helping people be more\neffective at their jobs.\nWith these advantages also come potential downsides: Wikipedia, or any potential external knowledge\nsource, will probably never be entirely factual and completely devoid of bias. Since RAG can be\nemployed as a language model, similar concerns as for GPT-2 [50] are valid here, although arguably\nto a lesser extent, including that it might be used to generate abuse, faked or misleading content in",
+        "to more effective marginalization over documents. Furthermore, RAG can generate correct answers\neven when the correct answer is not in any retrieved document, achieving 11.8% accuracy in such\ncases for NQ, where an extractive model would score 0%.\n4.2 Abstractive Question Answering\nAs shown in Table 2, RAG-Sequence outperforms BART on Open MS-MARCO NLG by 2.6 Bleu\npoints and 2.6 Rouge-L points. RAG approaches state-of-the-art model performance, which is\nimpressive given that (i) those models access gold passages with speciﬁc information required to\ngenerate the reference answer , (ii) many questions are unanswerable without the gold passages, and\n(iii) not all questions are answerable from Wikipedia alone. Table 3 shows some generated answers\nfrom our models. Qualitatively, we ﬁnd that RAG models hallucinate less and generate factually\ncorrect text more often than BART. Later, we also show that RAG generations are more diverse than\nBART generations (see §4.5).",
+        "documents for questions that are less likely to beneﬁt from retrieval, suggesting that null document\nmechanisms may not be necessary for RAG.\nG Parameters\nOur RAG models contain the trainable parameters for the BERT-base query and document encoder of\nDPR, with 110M parameters each (although we do not train the document encoder ourselves) and\n406M trainable parameters from BART-large, 406M parameters, making a total of 626M trainable\n18"
+      ],
+      "answer": "I’m sorry, but the provided context does not contain any information about how the Wikipedia knowledge source for RAG was prepared or indexed.",
+      "abstained": true,
+      "latency_ms": 7077.9,
+      "error": null
+    },
+    {
+      "id": "rag-05",
+      "question": "Which components are fine-tuned during RAG training and which are kept fixed?",
+      "ground_truth": "The document encoder (and index) are kept fixed; only the query encoder BERTq and the BART generator are fine-tuned, because updating the document encoder would require periodically rebuilding the index.",
+      "document": "rag_paper.pdf",
+      "pages": [
+        4
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 1.067293405532837
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 1.1738507747650146
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 17,
+          "distance": 1.1802918910980225
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 18,
+          "distance": 1.1804052591323853
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 2,
+          "distance": 1.2848173379898071
+        }
+      ],
+      "first_hit_rank": null,
+      "contexts": [
+        "ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and\nruntime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves\nOpen-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved\ndocuments. Figure 3 (right) shows that retrieving more documents leads to higher Rouge-L for\nRAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence.\n10 20 30 40 50\nKR e t r i e v e dD o c s\n39\n40\n41\n42\n43\n44NQ Exact Match RAG-Tok\nRAG-Seq\n10 20 30 40 50\nKR e t r i e v e dD o c s\n40\n50\n60\n70\n80NQ Answer Recall @ K\nRAG-Tok\nRAG-Seq\nFixed DPR\nBM25\n10 20 30 40 50\nKR e t r i e v e dD o c s\n48\n50\n52\n54\n56Bleu-1 / Rouge-L score\nRAG-Tok R-L\nRAG-Tok B-1\nRAG-Seq R-L\nRAG-Seq B-1\nFigure 3: Left: NQ performance as more documents are retrieved. Center: Retrieval recall perfor-\nmance in NQ. Right: MS-MARCO Bleu-1 and Rouge-L as more documents are retrieved.\n5 Related Work",
+        "Table 4: Human assessments for the Jeopardy\nQuestion Generation Task.\nFactuality Speciﬁcity\nBART better 7.1% 16.8%\nRAG better 42.7% 37.4%\nBoth good 11.7% 11.8%\nBoth poor 17.7% 6.9%\nNo majority 20.8% 20.1%\nTable 5: Ratio of distinct to total tri-grams for\ngeneration tasks.\nMSMARCO Jeopardy QGen\nGold 89.6% 90.0%\nBART 70.7% 32.4%\nRAG-Token 77.8% 46.8%\nRAG-Seq. 83.5% 53.8%\nTable 6: Ablations on the dev set. As FEVER is a classiﬁcation task, both RAG models are equivalent.\nModel NQ TQA WQ CT Jeopardy-QGen MSMarco FVR-3 FVR-2\nExact Match B-1 QB-1 R-L B-1 Label Accuracy\nRAG-Token-BM25 29.7 41.5 32.1 33.1 17.5 22.3 55.5 48.4 75.1 91.6RAG-Sequence-BM25 31.8 44.1 36.6 33.8 11.1 19.5 56.5 46.9\nRAG-Token-Frozen 37.8 50.1 37.1 51.1 16.7 21.7 55.9 49.4 72.9 89.4RAG-Sequence-Frozen 41.2 52.1 41.8 52.6 11.8 19.6 56.7 47.3\nRAG-Token 43.5 54.8 46.5 51.9 17.9 22.6 56.2 49.4 74.5 90.6RAG-Sequence 44.0 55.8 44.9 53.4 15.3 21.5 57.2 47.5",
+        "blob/master/examples/rag/README.md and an interactive demo of a RAG model can be found\nat https://huggingface.co/rag/\n2https://github.com/pytorch/fairseq\n3https://github.com/huggingface/transformers\n17"
+      ],
+      "answer": "The only part of a RAG model that is always updated during the end‑to‑end training run is the **generator** (the BART/T5 language model).  \nAll the other components – the retrieval side (the DPR encoder and its dense index) and the BM25 ranker – can be left **fixed**.  \n\nIn the experiments in the paper this is shown by the “Frozen” variants:\n\n* **RAG‑Token‑Frozen / RAG‑Sequence‑Frozen** – the DPR retriever is frozen (kept fixed) while the generator is fine‑tuned.  \n* In the regular **RAG‑Token / RAG‑Sequence** runs the retriever is also fine‑tuned along with the generator.  \n\nSo, in short: the generator is fine‑tuned; the retriever (DPR) and the BM25 ranker are the components that can be kept fixed.",
+      "abstained": false,
+      "latency_ms": 11876.8,
+      "error": null
+    },
+    {
+      "id": "rag-06",
+      "question": "What is the difference between Thorough Decoding and Fast Decoding for RAG-Sequence?",
+      "ground_truth": "Thorough Decoding runs beam search per document and an extra forward pass for each document where a hypothesis did not appear in the beam, then sums probabilities; Fast Decoding approximates that probability as zero for hypotheses not generated in a document's beam, avoiding the extra forward passes.",
+      "document": "rag_paper.pdf",
+      "pages": [
+        4
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 0.8937427997589111
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 3,
+          "distance": 0.900012731552124
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 4,
+          "distance": 0.9191770553588867
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 2,
+          "distance": 1.0759203433990479
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 4,
+          "distance": 1.0896127223968506
+        }
+      ],
+      "first_hit_rank": 3,
+      "contexts": [
+        "ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and\nruntime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves\nOpen-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved\ndocuments. Figure 3 (right) shows that retrieving more documents leads to higher Rouge-L for\nRAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence.\n10 20 30 40 50\nKR e t r i e v e dD o c s\n39\n40\n41\n42\n43\n44NQ Exact Match RAG-Tok\nRAG-Seq\n10 20 30 40 50\nKR e t r i e v e dD o c s\n40\n50\n60\n70\n80NQ Answer Recall @ K\nRAG-Tok\nRAG-Seq\nFixed DPR\nBM25\n10 20 30 40 50\nKR e t r i e v e dD o c s\n48\n50\n52\n54\n56Bleu-1 / Rouge-L score\nRAG-Tok R-L\nRAG-Tok B-1\nRAG-Seq R-L\nRAG-Seq B-1\nFigure 3: Left: NQ performance as more documents are retrieved. Center: Retrieval recall perfor-\nmance in NQ. Right: MS-MARCO Bleu-1 and Rouge-L as more documents are retrieved.\n5 Related Work",
+        "before marginalizing, and repeating the process with the following output token, Formally, we deﬁne:\npRAG-Token(y|x) ≈\nN∏\ni\n∑\nz∈top-k(p(·|x))\npη(z|x)pθ(yi|x,z,y 1:i−1)\nFinally, we note that RAG can be used for sequence classiﬁcation tasks by considering the target class\nas a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent.\n2.2 Retriever: DPR\nThe retrieval componentpη(z|x) is based on DPR [26]. DPR follows a bi-encoder architecture:\npη(z|x)∝ exp\n(\nd(z)⊤q(x)\n)\nd(z) = BERTd(z), q(x) = BERTq(x)\nwhere d(z) is a dense representation of a document produced by a BERTBASE document encoder [8],\nand q(x) a query representation produced by a query encoder, also based on BERTBASE. Calculating\ntop-k(pη(·|x)), the list ofk documentsz with highest prior probabilitypη(z|x), is a Maximum Inner\nProduct Search (MIPS) problem, which can be approximately solved in sub-linear time [23]. We use",
+        "minimize the negative marginal log-likelihood of each target,∑\nj− logp(yj|xj) using stochastic\ngradient descent with Adam [28]. Updating the document encoder BERTd during training is costly as\nit requires the document index to be periodically updated as REALM does during pre-training [20].\nWe do not ﬁnd this step necessary for strong performance, and keep the document encoder (and\nindex) ﬁxed, only ﬁne-tuning the query encoder BERTq and the BART generator.\n2.5 Decoding\nAt test time, RAG-Sequence and RAG-Token require different ways to approximatearg maxyp(y|x).\nRAG-Token The RAG-Token model can be seen as a standard, autoregressive seq2seq genera-\ntor with transition probability: p′\nθ(yi|x,y 1:i−1) = ∑\nz∈top-k(p(·|x))pη(zi|x)pθ(yi|x,zi,y 1:i−1) To\ndecode, we can plugp′\nθ(yi|x,y 1:i−1) into a standard beam decoder.\nRAG-Sequence For RAG-Sequence, the likelihoodp(y|x) does not break into a conventional per-"
+      ],
+      "answer": "I’m sorry, but the information about “Thorough Decoding” and “Fast Decoding” for RAG‑Sequence isn’t included in the provided context.",
+      "abstained": false,
+      "latency_ms": 12738.2,
+      "error": null
+    },
+    {
+      "id": "rag-07",
+      "question": "What exact match score did RAG-Sequence achieve on Natural Questions?",
+      "ground_truth": "44.5 EM on Natural Questions (RAG-Token scored 44.1).",
+      "document": "rag_paper.pdf",
+      "pages": [
+        6
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 0.9310423135757446
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 6,
+          "distance": 0.974122166633606
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 4,
+          "distance": 0.9930363893508911
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 7,
+          "distance": 1.0224658250808716
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 6,
+          "distance": 1.0444331169128418
+        }
+      ],
+      "first_hit_rank": 2,
+      "contexts": [
+        "ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and\nruntime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves\nOpen-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved\ndocuments. Figure 3 (right) shows that retrieving more documents leads to higher Rouge-L for\nRAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence.\n10 20 30 40 50\nKR e t r i e v e dD o c s\n39\n40\n41\n42\n43\n44NQ Exact Match RAG-Tok\nRAG-Seq\n10 20 30 40 50\nKR e t r i e v e dD o c s\n40\n50\n60\n70\n80NQ Answer Recall @ K\nRAG-Tok\nRAG-Seq\nFixed DPR\nBM25\n10 20 30 40 50\nKR e t r i e v e dD o c s\n48\n50\n52\n54\n56Bleu-1 / Rouge-L score\nRAG-Tok R-L\nRAG-Tok B-1\nRAG-Seq R-L\nRAG-Seq B-1\nFigure 3: Left: NQ performance as more documents are retrieved. Center: Retrieval recall perfor-\nmance in NQ. Right: MS-MARCO Bleu-1 and Rouge-L as more documents are retrieved.\n5 Related Work",
+        "to more effective marginalization over documents. Furthermore, RAG can generate correct answers\neven when the correct answer is not in any retrieved document, achieving 11.8% accuracy in such\ncases for NQ, where an extractive model would score 0%.\n4.2 Abstractive Question Answering\nAs shown in Table 2, RAG-Sequence outperforms BART on Open MS-MARCO NLG by 2.6 Bleu\npoints and 2.6 Rouge-L points. RAG approaches state-of-the-art model performance, which is\nimpressive given that (i) those models access gold passages with speciﬁc information required to\ngenerate the reference answer , (ii) many questions are unanswerable without the gold passages, and\n(iii) not all questions are answerable from Wikipedia alone. Table 3 shows some generated answers\nfrom our models. Qualitatively, we ﬁnd that RAG models hallucinate less and generate factually\ncorrect text more often than BART. Later, we also show that RAG generations are more diverse than\nBART generations (see §4.5).",
+        "documents, relying primarily on non-parametric knowledge. We also compare to “Closed-Book\nQA” approaches [52], which, like RAG, generate answers, but which do not exploit retrieval, instead\nrelying purely on parametric knowledge. We consider four popular open-domain QA datasets: Natural\nQuestions (NQ) [29], TriviaQA (TQA) [24]. WebQuestions (WQ) [3] and CuratedTrec (CT) [2]. As\nCT and WQ are small, we follow DPR [26] by initializing CT and WQ models with our NQ RAG\nmodel. We use the same train/dev/test splits as prior work [ 31, 26] and report Exact Match (EM)\nscores. For TQA, to compare with T5 [52], we also evaluate on the TQA Wiki test set.\n3.2 Abstractive Question Answering\nRAG models can go beyond simple extractive QA and answer questions with free-form, abstractive\ntext generation. To test RAG’s natural language generation (NLG) in a knowledge-intensive setting,\nwe use the MSMARCO NLG task v2.1 [ 43]. The task consists of questions, ten gold passages"
+      ],
+      "answer": "The exact match score for RAG‑Sequence on Natural Questions is not provided in the supplied context.",
+      "abstained": true,
+      "latency_ms": 6371.3,
+      "error": null
+    },
+    {
+      "id": "rag-08",
+      "question": "What did the index hot-swapping experiment in the RAG paper show?",
+      "ground_truth": "Using a 2016 vs 2018 Wikipedia index, RAG answered 70% correctly for 2016 world leaders with the 2016 index and 68% for 2018 leaders with the 2018 index, but accuracy was low with mismatched indices (12% and 4%), showing world knowledge can be updated by replacing the non-parametric memory.",
+      "document": "rag_paper.pdf",
+      "pages": [
+        7,
+        8
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 1.0670195817947388
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 1.2142853736877441
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 17,
+          "distance": 1.2906403541564941
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 1.3430052995681763
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 6,
+          "distance": 1.352116346359253
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and\nruntime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves\nOpen-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved\ndocuments. Figure 3 (right) shows that retrieving more documents leads to higher Rouge-L for\nRAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence.\n10 20 30 40 50\nKR e t r i e v e dD o c s\n39\n40\n41\n42\n43\n44NQ Exact Match RAG-Tok\nRAG-Seq\n10 20 30 40 50\nKR e t r i e v e dD o c s\n40\n50\n60\n70\n80NQ Answer Recall @ K\nRAG-Tok\nRAG-Seq\nFixed DPR\nBM25\n10 20 30 40 50\nKR e t r i e v e dD o c s\n48\n50\n52\n54\n56Bleu-1 / Rouge-L score\nRAG-Tok R-L\nRAG-Tok B-1\nRAG-Seq R-L\nRAG-Seq B-1\nFigure 3: Left: NQ performance as more documents are retrieved. Center: Retrieval recall perfor-\nmance in NQ. Right: MS-MARCO Bleu-1 and Rouge-L as more documents are retrieved.\n5 Related Work",
+        "RAG-Token 43.5 54.8 46.5 51.9 17.9 22.6 56.2 49.4 74.5 90.6RAG-Sequence 44.0 55.8 44.9 53.4 15.3 21.5 57.2 47.5\nbetween these dates and use a template “Who is {position}?” (e.g. “Who is the President of Peru?”)\nto query our NQ RAG model with each index. RAG answers 70% correctly using the 2016 index for\n2016 world leaders and 68% using the 2018 index for 2018 world leaders. Accuracy with mismatched\nindices is low (12% with the 2018 index and 2016 leaders, 4% with the 2016 index and 2018 leaders).\nThis shows we can update RAG’s world knowledge by simply replacing its non-parametric memory.\nEffect of Retrieving more documents Models are trained with either 5 or 10 retrieved latent\ndocuments, and we do not observe signiﬁcant differences in performance between them. We have the\nﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and\nruntime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves",
+        "We train all RAG models and BART baselines using Fairseq [45].2 We train with mixed precision\nﬂoating point arithmetic [ 40], distributing training across 8, 32GB NVIDIA V100 GPUs, though\ntraining and inference can be run on one GPU. We ﬁnd that doing Maximum Inner Product Search\nwith FAISS is sufﬁciently fast on CPU, so we store document index vectors on CPU, requiring∼ 100\nGB of CPU memory for all of Wikipedia. After submission, We have ported our code to HuggingFace\nTransformers [66]3, which achieves equivalent performance to the previous version but is a cleaner\nand easier to use implementation. This version is also open-sourced. We also compress the document\nindex using FAISS’s compression tools, reducing the CPU memory requirement to 36GB. Scripts to\nrun experiments with RAG can be found athttps://github.com/huggingface/transformers/\nblob/master/examples/rag/README.md and an interactive demo of a RAG model can be found\nat https://huggingface.co/rag/"
+      ],
+      "answer": "The index hot‑swapping experiment demonstrated that RAG’s knowledge can be updated simply by replacing its non‑parametric memory. When the model was queried with a “Who is {position}?” template on the NQ dataset, it achieved 70 % accuracy on 2016 world leaders using the 2016 index and 68 % on 2018 world leaders using the 2018 index. Accuracy dropped sharply when the index and the target year were mismatched (12 % with the 2018 index on 2016 leaders, 4 % with the 2016 index on 2018 leaders). This shows that swapping the index effectively updates the model’s world knowledge.",
+      "abstained": false,
+      "latency_ms": 10358.3,
+      "error": null
+    },
+    {
+      "id": "rag-09",
+      "question": "In the human evaluation of Jeopardy question generation, how often was RAG judged more factual than BART?",
+      "ground_truth": "RAG was more factual in 42.7% of cases versus BART in only 7.1%; both were factual in a further 17%.",
+      "document": "rag_paper.pdf",
+      "pages": [
+        6
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "rag_paper.pdf",
+          "page": 6,
+          "distance": 0.48392432928085327
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 5,
+          "distance": 0.7751529216766357
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 6,
+          "distance": 0.8549976348876953
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 5,
+          "distance": 0.9591158032417297
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 5,
+          "distance": 1.0030945539474487
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "correct text more often than BART. Later, we also show that RAG generations are more diverse than\nBART generations (see §4.5).\n4.3 Jeopardy Question Generation\nTable 2 shows that RAG-Token performs better than RAG-Sequence on Jeopardy question generation,\nwith both models outperforming BART on Q-BLEU-1. 4 shows human evaluation results, over 452\npairs of generations from BART and RAG-Token. Evaluators indicated that BART was more factual\nthan RAG in only 7.1% of cases, while RAG was more factual in 42.7% of cases, and both RAG and\nBART were factual in a further 17% of cases, clearly demonstrating the effectiveness of RAG on\nthe task over a state-of-the-art generation model. Evaluators also ﬁnd RAG generations to be more\nspeciﬁc by a large margin. Table 3 shows typical generations from each model.\nJeopardy questions often contain two separate pieces of information, and RAG-Token may perform",
+        "Jeopardy is an unusual format that consists of trying to guess an entity from a fact about that entity.\nFor example, “The World Cup” is the answer to the question “In 1986 Mexico scored as the ﬁrst\ncountry to host this international sports competition twice.” As Jeopardy questions are precise,\nfactual statements, generating Jeopardy questions conditioned on their answer entities constitutes a\nchallenging knowledge-intensive generation task.\nWe use the splits from SearchQA [ 10], with 100K train, 14K dev, and 27K test examples. As\nthis is a new task, we train a BART model for comparison. Following [67], we evaluate using the\nSQuAD-tuned Q-BLEU-1 metric [ 42]. Q-BLEU is a variant of BLEU with a higher weight for\nmatching entities and has higher correlation with human judgment for question generation than\nstandard metrics. We also perform two human evaluations, one to assess generation factuality, and",
+        "to more effective marginalization over documents. Furthermore, RAG can generate correct answers\neven when the correct answer is not in any retrieved document, achieving 11.8% accuracy in such\ncases for NQ, where an extractive model would score 0%.\n4.2 Abstractive Question Answering\nAs shown in Table 2, RAG-Sequence outperforms BART on Open MS-MARCO NLG by 2.6 Bleu\npoints and 2.6 Rouge-L points. RAG approaches state-of-the-art model performance, which is\nimpressive given that (i) those models access gold passages with speciﬁc information required to\ngenerate the reference answer , (ii) many questions are unanswerable without the gold passages, and\n(iii) not all questions are answerable from Wikipedia alone. Table 3 shows some generated answers\nfrom our models. Qualitatively, we ﬁnd that RAG models hallucinate less and generate factually\ncorrect text more often than BART. Later, we also show that RAG generations are more diverse than\nBART generations (see §4.5)."
+      ],
+      "answer": "In the human evaluation of Jeopardy question generation, RAG was judged more factual than BART in **42.7 % of the evaluated pairs**.",
+      "abstained": false,
+      "latency_ms": 5055.2,
+      "error": null
+    },
+    {
+      "id": "rag-10",
+      "question": "What hardware was used to train the RAG models?",
+      "ground_truth": "Training was distributed across 8 NVIDIA V100 GPUs with 32GB each, using mixed precision with Fairseq, though training and inference can run on one GPU.",
+      "document": "rag_paper.pdf",
+      "pages": [
+        17
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "rag_paper.pdf",
+          "page": 17,
+          "distance": 0.8818749785423279
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 18,
+          "distance": 1.0725812911987305
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 2,
+          "distance": 1.0904273986816406
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 17,
+          "distance": 1.2242200374603271
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 7,
+          "distance": 1.276189923286438
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "blob/master/examples/rag/README.md and an interactive demo of a RAG model can be found\nat https://huggingface.co/rag/\n2https://github.com/pytorch/fairseq\n3https://github.com/huggingface/transformers\n17",
+        "documents for questions that are less likely to beneﬁt from retrieval, suggesting that null document\nmechanisms may not be necessary for RAG.\nG Parameters\nOur RAG models contain the trainable parameters for the BERT-base query and document encoder of\nDPR, with 110M parameters each (although we do not train the document encoder ourselves) and\n406M trainable parameters from BART-large, 406M parameters, making a total of 626M trainable\n18",
+        "2 Methods\nWe explore RAG models, which use the input sequencex to retrieve text documentsz and use them\nas additional context when generating the target sequence y. As shown in Figure 1, our models\nleverage two components: (i) a retriever pη(z|x) with parametersη that returns (top-K truncated)\ndistributions over text passages given a queryx and (ii) a generatorpθ(yi|x,z,y 1:i−1) parametrized\n1Code to run experiments with RAG has been open-sourced as part of the HuggingFace Transform-\ners Library [66] and can be found at https://github.com/huggingface/transformers/blob/master/\nexamples/rag/. An interactive demo of RAG models can be found at https://huggingface.co/rag/\n2"
+      ],
+      "answer": "The provided documents do not contain any information about the hardware that was used to train the RAG models.",
+      "abstained": true,
+      "latency_ms": 2807.7,
+      "error": null
+    },
+    {
+      "id": "sbert-01",
+      "question": "Why is plain BERT unsuitable for finding the most similar pair in a large collection of sentences?",
+      "ground_truth": "BERT is a cross-encoder that needs both sentences fed into the network together, so finding the most similar pair among 10,000 sentences requires about 50 million inference computations (~65 hours).",
+      "document": "sbert_paper.pdf",
+      "pages": [
+        1
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "sbert_paper.pdf",
+          "page": 1,
+          "distance": 0.5546178221702576
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 1,
+          "distance": 0.5997344851493835
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 1,
+          "distance": 0.7501893043518066
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 5,
+          "distance": 0.7636362314224243
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 8,
+          "distance": 0.8026271462440491
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "dings2. This enables BERT to be used for certain\nnew tasks, which up-to-now were not applicable\nfor BERT. These tasks include large-scale seman-\n1Code available: https://github.com/UKPLab/\nsentence-transformers\n2With semantically meaningful we mean that semantically\nsimilar sentences are close in vector space.\ntic similarity comparison, clustering, and informa-\ntion retrieval via semantic search.\nBERT set new state-of-the-art performance on\nvarious sentence classiﬁcation and sentence-pair\nregression tasks. BERT uses a cross-encoder: Two\nsentences are passed to the transformer network\nand the target value is predicted. However, this\nsetup is unsuitable for various pair regression tasks\ndue to too many possible combinations. Finding\nin a collection of n = 10 000 sentences the pair\nwith the highest similarity requires with BERT\nn·(n−1)/2 = 49 995 000 inference computations.\nOn a modern V100 GPU, this requires about 65\nhours. Similar, ﬁnding which of the over 40 mil-",
+        "with the highest similarity requires with BERT\nn·(n−1)/2 = 49 995 000 inference computations.\nOn a modern V100 GPU, this requires about 65\nhours. Similar, ﬁnding which of the over 40 mil-\nlion existent questions of Quora is the most similar\nfor a new question could be modeled as a pair-wise\ncomparison with BERT, however, answering a sin-\ngle query would require over 50 hours.\nA common method to address clustering and se-\nmantic search is to map each sentence to a vec-\ntor space such that semantically similar sentences\nare close. Researchers have started to input indi-\nvidual sentences into BERT and to derive ﬁxed-\nsize sentence embeddings. The most commonly\nused approach is to average the BERT output layer\n(known as BERT embeddings) or by using the out-\nput of the ﬁrst token (the [CLS] token). As we\nwill show, this common practice yields rather bad\nsentence embeddings, often worse than averaging\nGloVe embeddings (Pennington et al., 2014).\nTo alleviate this issue, we developed SBERT.",
+        "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks\nNils Reimers and Iryna Gurevych\nUbiquitous Knowledge Processing Lab (UKP-TUDA)\nDepartment of Computer Science, Technische Universit¨at Darmstadt\nwww.ukp.tu-darmstadt.de\nAbstract\nBERT (Devlin et al., 2018) and RoBERTa (Liu\net al., 2019) has set a new state-of-the-art\nperformance on sentence-pair regression tasks\nlike semantic textual similarity (STS). How-\never, it requires that both sentences are fed\ninto the network, which causes a massive com-\nputational overhead: Finding the most sim-\nilar pair in a collection of 10,000 sentences\nrequires about 50 million inference computa-\ntions (~65 hours) with BERT. The construction\nof BERT makes it unsuitable for semantic sim-\nilarity search as well as for unsupervised tasks\nlike clustering.\nIn this publication, we present Sentence-BERT\n(SBERT), a modiﬁcation of the pretrained\nBERT network that use siamese and triplet net-\nwork structures to derive semantically mean-"
+      ],
+      "answer": "Plain BERT is built as a **cross‑encoder**: to judge the similarity of two sentences it must feed *both* sentences through the transformer at the same time and produce a single score.  \nBecause of this design, finding the most similar pair in a large set requires running the model on **every possible pair**. For a collection of \\(n\\) sentences you need \\(n\\!\\times\\!(n-1)/2\\) inferences. In the example, 10 000 sentences lead to almost 50 million forward passes, which on a modern GPU takes on the order of 60–70 hours.  \n\nThus plain BERT is computationally prohibitive for similarity search or clustering in large corpora, making it unsuitable for efficiently finding the most similar pair.",
+      "abstained": false,
+      "latency_ms": 4307.8,
+      "error": null
+    },
+    {
+      "id": "sbert-02",
+      "question": "How long does SBERT take to find the most similar pair among 10,000 sentences?",
+      "ground_truth": "About 5 seconds to compute the 10,000 sentence embeddings plus about 0.01 seconds for the cosine similarities, versus 65 hours with BERT.",
+      "document": "sbert_paper.pdf",
+      "pages": [
+        2
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "sbert_paper.pdf",
+          "page": 2,
+          "distance": 0.7088134288787842
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 2,
+          "distance": 0.7800816297531128
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 1,
+          "distance": 0.8285616040229797
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 1,
+          "distance": 0.8349148035049438
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 3,
+          "distance": 0.8777203559875488
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "most similar sentence pair in a collection of 10,000\nsentences is reduced from 65 hours with BERT to\nthe computation of 10,000 sentence embeddings\n(~5 seconds with SBERT) and computing cosine-\nsimilarity (~0.01 seconds). By using optimized\nindex structures, ﬁnding the most similar Quora\nquestion can be reduced from 50 hours to a few\nmilliseconds (Johnson et al., 2017).\nWe ﬁne-tune SBERT on NLI data, which cre-\nates sentence embeddings that signiﬁcantly out-\nperform other state-of-the-art sentence embedding\nmethods like InferSent (Conneau et al., 2017) and\nUniversal Sentence Encoder (Cer et al., 2018). On\nseven Semantic Textual Similarity (STS) tasks,\nSBERT achieves an improvement of 11.7 points\ncompared to InferSent and 5.5 points compared to\nUniversal Sentence Encoder. On SentEval (Con-\nneau and Kiela, 2018), an evaluation toolkit for\nsentence embeddings, we achieve an improvement\nof 2.1 and 2.6 points, respectively.\nSBERT can be adapted to a speciﬁc task. It",
+        "neau and Kiela, 2018), an evaluation toolkit for\nsentence embeddings, we achieve an improvement\nof 2.1 and 2.6 points, respectively.\nSBERT can be adapted to a speciﬁc task. It\nsets new state-of-the-art performance on a chal-\nlenging argument similarity dataset (Misra et al.,\n2016) and on a triplet dataset to distinguish sen-\ntences from different sections of a Wikipedia arti-\ncle (Dor et al., 2018).\nThe paper is structured in the following way:\nSection 3 presents SBERT, section 4 evaluates\nSBERT on common STS tasks and on the chal-\nlenging Argument Facet Similarity (AFS) corpus\n(Misra et al., 2016). Section 5 evaluates SBERT\non SentEval. In section 6, we perform an ablation\nstudy to test some design aspect of SBERT. In sec-\ntion 7, we compare the computational efﬁciency of\nSBERT sentence embeddings in contrast to other\nstate-of-the-art sentence embedding methods.\n2 Related Work\nWe ﬁrst introduce BERT, then, we discuss state-\nof-the-art sentence embedding methods.",
+        "will show, this common practice yields rather bad\nsentence embeddings, often worse than averaging\nGloVe embeddings (Pennington et al., 2014).\nTo alleviate this issue, we developed SBERT.\nThe siamese network architecture enables that\nﬁxed-sized vectors for input sentences can be de-\nrived. Using a similarity measure like cosine-\nsimilarity or Manhatten / Euclidean distance, se-\nmantically similar sentences can be found. These\nsimilarity measures can be performed extremely\nefﬁcient on modern hardware, allowing SBERT\nto be used for semantic similarity search as well\nas for clustering. The complexity for ﬁnding the\narXiv:1908.10084v1  [cs.CL]  27 Aug 2019"
+      ],
+      "answer": "SBERT takes only a few seconds—about **5 seconds** (≈5 s for embedding 10,000 sentences plus ≈0.01 s for the cosine‑similarity step) to find the most similar pair among 10,000 sentences.",
+      "abstained": false,
+      "latency_ms": 6888.5,
+      "error": null
+    },
+    {
+      "id": "sbert-03",
+      "question": "What network structures does SBERT use to derive sentence embeddings?",
+      "ground_truth": "Siamese and triplet network structures built on a pre-trained BERT network, producing semantically meaningful embeddings comparable with cosine similarity.",
+      "document": "sbert_paper.pdf",
+      "pages": [
+        1,
+        3
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "sbert_paper.pdf",
+          "page": 2,
+          "distance": 0.7669434547424316
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 1,
+          "distance": 0.7885586023330688
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 4,
+          "distance": 0.7932256460189819
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 7,
+          "distance": 0.8158600926399231
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 6,
+          "distance": 0.8333090543746948
+        }
+      ],
+      "first_hit_rank": 2,
+      "contexts": [
+        "neau and Kiela, 2018), an evaluation toolkit for\nsentence embeddings, we achieve an improvement\nof 2.1 and 2.6 points, respectively.\nSBERT can be adapted to a speciﬁc task. It\nsets new state-of-the-art performance on a chal-\nlenging argument similarity dataset (Misra et al.,\n2016) and on a triplet dataset to distinguish sen-\ntences from different sections of a Wikipedia arti-\ncle (Dor et al., 2018).\nThe paper is structured in the following way:\nSection 3 presents SBERT, section 4 evaluates\nSBERT on common STS tasks and on the chal-\nlenging Argument Facet Similarity (AFS) corpus\n(Misra et al., 2016). Section 5 evaluates SBERT\non SentEval. In section 6, we perform an ablation\nstudy to test some design aspect of SBERT. In sec-\ntion 7, we compare the computational efﬁciency of\nSBERT sentence embeddings in contrast to other\nstate-of-the-art sentence embedding methods.\n2 Related Work\nWe ﬁrst introduce BERT, then, we discuss state-\nof-the-art sentence embedding methods.",
+        "will show, this common practice yields rather bad\nsentence embeddings, often worse than averaging\nGloVe embeddings (Pennington et al., 2014).\nTo alleviate this issue, we developed SBERT.\nThe siamese network architecture enables that\nﬁxed-sized vectors for input sentences can be de-\nrived. Using a similarity measure like cosine-\nsimilarity or Manhatten / Euclidean distance, se-\nmantically similar sentences can be found. These\nsimilarity measures can be performed extremely\nefﬁcient on modern hardware, allowing SBERT\nto be used for semantic similarity search as well\nas for clustering. The complexity for ﬁnding the\narXiv:1908.10084v1  [cs.CL]  27 Aug 2019",
+        "of 29.19. Both are worse than computing average\nGloVe embeddings.\nUsing the described siamese network structure\nand ﬁne-tuning mechanism substantially improves\nthe correlation, outperforming both InferSent and\nUniversal Sentence Encoder substantially. The\nonly dataset where SBERT performs worse than\nUniversal Sentence Encoder is SICK-R. Universal\nSentence Encoder was trained on various datasets,\nincluding news, question-answer pages and dis-\ncussion forums, which appears to be more suitable\nto the data of SICK-R. In contrast, SBERT was\npre-trained only on Wikipedia (via BERT) and on\nNLI data.\nWhile RoBERTa was able to improve the per-\nformance for several supervised tasks, we only\nobserve minor difference between SBERT and\nSRoBERTa for generating sentence embeddings.\n4.2 Supervised STS\nThe STS benchmark (STSb) (Cer et al., 2017) pro-\nvides is a popular dataset to evaluate supervised\nSTS systems. The data includes 8,628 sentence\npairs from the three categoriescaptions, news, and"
+      ],
+      "answer": "SBERT derives sentence embeddings by feeding each sentence into a **siamese network architecture built on top of BERT**.  In this setup two identical BERT encoders (sharing weights) process the two sentences, and the resulting fixed‑size vectors are then compared with a similarity measure (e.g., cosine similarity).  This siamese‑BERT structure is the key network design that produces the sentence embeddings used for downstream similarity tasks.",
+      "abstained": false,
+      "latency_ms": 1909.8,
+      "error": null
+    },
+    {
+      "id": "sbert-04",
+      "question": "What datasets and hyperparameters were used to fine-tune SBERT on NLI?",
+      "ground_truth": "SNLI (570,000 pairs) and MultiNLI (430,000 pairs), with a 3-way softmax classifier for one epoch, batch size 16, Adam with learning rate 2e-5, and linear warm-up over 10% of the training data.",
+      "document": "sbert_paper.pdf",
+      "pages": [
+        4
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "sbert_paper.pdf",
+          "page": 7,
+          "distance": 0.8448461890220642
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 5,
+          "distance": 0.8914321660995483
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 5,
+          "distance": 0.9807008504867554
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 7,
+          "distance": 0.9931432008743286
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 4,
+          "distance": 1.0194323062896729
+        }
+      ],
+      "first_hit_rank": 5,
+      "contexts": [
+        "setup with a siamese network structure on NLI\ndatasets yields sentence embeddings that achieve\na new state-of-the-art for the SentEval toolkit.\n6 Ablation Study\nWe have demonstrated strong empirical results for\nthe quality of SBERT sentence embeddings. In\nthis section, we perform an ablation study of dif-\nferent aspects of SBERT in order to get a better\nunderstanding of their relative importance.\nWe evaluated different pooling strategies\n(MEAN, MAX, and CLS). For the classiﬁcation\nobjective function, we evaluate different concate-\nnation methods. For each possible conﬁguration,\nwe train SBERT with 10 different random seeds\nand average the performances.\nThe objective function (classiﬁcation vs. regres-\nsion) depends on the annotated dataset. For the\nclassiﬁcation objective function, we train SBERT-\nbase on the SNLI and the Multi-NLI dataset. For\nthe regression objective function, we train on the\ntraining set of the STS benchmark dataset. Perfor-",
+        "SBERT-NLI was pretrained on the NLI datasets, then\nﬁne-tuned on the STSb dataset.\nWe use the training set to ﬁne-tune SBERT us-\ning the regression objective function. At predic-\ntion time, we compute the cosine-similarity be-\ntween the sentence embeddings. All systems are\ntrained with 10 random seeds to counter variances\n(Reimers and Gurevych, 2018).\nThe results are depicted in Table 2. We ex-\nperimented with two setups: Only training on\nSTSb, and ﬁrst training on NLI, then training on\nSTSb. We observe that the later strategy leads to a\nslight improvement of 1-2 points. This two-step\napproach had an especially large impact for the\nBERT cross-encoder, which improved the perfor-\nmance by 3-4 points. We do not observe a signiﬁ-\ncant difference between BERT and RoBERTa.\n4.3 Argument Facet Similarity\nWe evaluate SBERT on the Argument Facet Sim-\nilarity (AFS) corpus by Misra et al. (2016). The\nAFS corpus annotated 6,000 sentential argument\npairs from social media dialogs on three contro-",
+        "sion method for the output.\nModel Spearman\nNot trained for STS\nAvg. GloVe embeddings 58.02\nAvg. BERT embeddings 46.35\nInferSent - GloVe 68.03\nUniversal Sentence Encoder 74.92\nSBERT-NLI-base 77.03\nSBERT-NLI-large 79.23\nTrained on STS benchmark dataset\nBERT-STSb-base 84.30± 0.76\nSBERT-STSb-base 84.67± 0.19\nSRoBERTa-STSb-base 84.92± 0.34\nBERT-STSb-large 85.64± 0.81\nSBERT-STSb-large 84.45± 0.43\nSRoBERTa-STSb-large 85.02± 0.76\nTrained on NLI data + STS benchmark data\nBERT-NLI-STSb-base 88.33± 0.19\nSBERT-NLI-STSb-base 85.35± 0.17\nSRoBERTa-NLI-STSb-base 84.79± 0.38\nBERT-NLI-STSb-large 88.77± 0.46\nSBERT-NLI-STSb-large 86.10± 0.13\nSRoBERTa-NLI-STSb-large 86.15± 0.35\nTable 2: Evaluation on the STS benchmark test set.\nBERT systems were trained with 10 random seeds and\n4 epochs. SBERT was ﬁne-tuned on the STSb dataset,\nSBERT-NLI was pretrained on the NLI datasets, then\nﬁne-tuned on the STSb dataset.\nWe use the training set to ﬁne-tune SBERT us-\ning the regression objective function. At predic-"
+      ],
+      "answer": "**Datasets used to fine‑tune SBERT on NLI**\n\n| Stage | Dataset(s) |\n|-------|------------|\n| **Pre‑training** (SBERT‑NLI) | **SNLI** and **Multi‑NLI** |\n| **Fine‑tuning** | **STSb** (STS benchmark) – the regression objective is applied on the STSb training set |\n\n**Hyper‑parameters reported for the fine‑tuning runs**\n\n| Hyper‑parameter | Value (as reported in the paper) |\n|-----------------|----------------------------------|\n| Number of random seeds | **10** (runs were averaged to reduce variance) |\n| Number of training epochs | **4** epochs (used for all BERT‑based systems) |\n| Objective function | **Regression** (cosine‑similarity between sentence embeddings) |\n| Optimizer / learning‑rate schedule | Not explicitly specified in the excerpt (the paper does not provide a learning‑rate value or scheduler). |\n| Pooling strategy | Not tied to the NLI fine‑tuning itself (the ablation study tested MEAN, MAX, CLS, but the final SBERT‑NLI models used the default pooling strategy from the paper). |\n\n**Summary**\n\nSBERT‑NLI was first pre‑trained on the SNLI and Multi‑NLI datasets. It was then fine‑tuned on the STSb dataset using a regression objective (cosine‑similarity). The experiments were run with 10 random seeds and trained for 4 epochs. No further hyper‑parameter values (e.g., learning‑rate, batch size) are provided in the supplied context.",
+      "abstained": true,
+      "latency_ms": 1892.8,
+      "error": null
+    },
+    {
+      "id": "sbert-05",
+      "question": "What is SBERT's default pooling strategy?",
+      "ground_truth": "MEAN pooling (computing the mean of all output vectors).",
+      "document": "sbert_paper.pdf",
+      "pages": [
+        3,
+        4
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "sbert_paper.pdf",
+          "page": 7,
+          "distance": 1.240359902381897
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 66,
+          "distance": 1.3427989482879639
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 1.3752762079238892
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 59,
+          "distance": 1.4122735261917114
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 60,
+          "distance": 1.4544010162353516
+        }
+      ],
+      "first_hit_rank": null,
+      "contexts": [
+        "classiﬁcation objective function, we train SBERT-\nbase on the SNLI and the Multi-NLI dataset. For\nthe regression objective function, we train on the\ntraining set of the STS benchmark dataset. Perfor-\nmances are measured on the development split of\nthe STS benchmark dataset. Results are shown in\nTable 6.\nNLI STSb\nPooling Strategy\nMEAN 80.78 87.44\nMAX 79.07 69.92\nCLS 79.80 86.62\nConcatenation\n(u,v ) 66.04 -\n(|u−v|) 69.78 -\n(u∗v) 70.54 -\n(|u−v|,u∗v) 78.37 -\n(u,v,u ∗v) 77.44 -\n(u,v,|u−v|) 80.78 -\n(u,v,|u−v|,u∗v) 80.44 -\nTable 6: SBERT trained on NLI data with the clas-\nsiﬁcation objective function, on the STS benchmark\n(STSb) with the regression objective function. Con-\nﬁgurations are evaluated on the development set of the\nSTSb using cosine-similarity and Spearman’s rank cor-\nrelation. For the concatenation methods, we only report\nscores with MEAN pooling strategy.\nWhen trained with the classiﬁcation objective\nfunction on NLI data, the pooling strategy has a",
+        "Entity recall \nEntity F1 \nClassification accuracy \n \n## System \n \nLatency \nError rate \nThroughput \nAvailability \n \n## Security \n \nCritical vulnerabilities \nHigh vulnerabilities \nUnauthorized access tests \nPrompt-injection success rate \nPII leakage rate \n \n--- \n \n# 63. PERFORMANCE TARGETS \n \nThese are engineering targets, not guaranteed numbers. \n \nSimple query: \n \n~1–3 seconds target for backend-generated answer under normal deployment conditions. \n \nSearch:",
+        "ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and\nruntime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves\nOpen-domain QA results for RAG-Sequence, but performance peaks for RAG-Token at 10 retrieved\ndocuments. Figure 3 (right) shows that retrieving more documents leads to higher Rouge-L for\nRAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence.\n10 20 30 40 50\nKR e t r i e v e dD o c s\n39\n40\n41\n42\n43\n44NQ Exact Match RAG-Tok\nRAG-Seq\n10 20 30 40 50\nKR e t r i e v e dD o c s\n40\n50\n60\n70\n80NQ Answer Recall @ K\nRAG-Tok\nRAG-Seq\nFixed DPR\nBM25\n10 20 30 40 50\nKR e t r i e v e dD o c s\n48\n50\n52\n54\n56Bleu-1 / Rouge-L score\nRAG-Tok R-L\nRAG-Tok B-1\nRAG-Seq R-L\nRAG-Seq B-1\nFigure 3: Left: NQ performance as more documents are retrieved. Center: Retrieval recall perfor-\nmance in NQ. Right: MS-MARCO Bleu-1 and Rouge-L as more documents are retrieved.\n5 Related Work"
+      ],
+      "answer": "The default pooling strategy used by SBERT is **MEAN pooling**.",
+      "abstained": false,
+      "latency_ms": 20755.8,
+      "error": null
+    },
+    {
+      "id": "sbert-06",
+      "question": "In the SBERT ablation, which concatenation component for the classification objective was most important?",
+      "ground_truth": "The element-wise difference |u − v|; the best configuration was (u, v, |u − v|) at 80.78, and adding u * v decreased performance.",
+      "document": "sbert_paper.pdf",
+      "pages": [
+        7,
+        8
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "sbert_paper.pdf",
+          "page": 7,
+          "distance": 1.1596243381500244
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 1.2203147411346436
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 7,
+          "distance": 1.2571966648101807
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 7,
+          "distance": 1.2811455726623535
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 2,
+          "distance": 1.2970361709594727
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "setup with a siamese network structure on NLI\ndatasets yields sentence embeddings that achieve\na new state-of-the-art for the SentEval toolkit.\n6 Ablation Study\nWe have demonstrated strong empirical results for\nthe quality of SBERT sentence embeddings. In\nthis section, we perform an ablation study of dif-\nferent aspects of SBERT in order to get a better\nunderstanding of their relative importance.\nWe evaluated different pooling strategies\n(MEAN, MAX, and CLS). For the classiﬁcation\nobjective function, we evaluate different concate-\nnation methods. For each possible conﬁguration,\nwe train SBERT with 10 different random seeds\nand average the performances.\nThe objective function (classiﬁcation vs. regres-\nsion) depends on the annotated dataset. For the\nclassiﬁcation objective function, we train SBERT-\nbase on the SNLI and the Multi-NLI dataset. For\nthe regression objective function, we train on the\ntraining set of the STS benchmark dataset. Perfor-",
+        "Table 4: Human assessments for the Jeopardy\nQuestion Generation Task.\nFactuality Speciﬁcity\nBART better 7.1% 16.8%\nRAG better 42.7% 37.4%\nBoth good 11.7% 11.8%\nBoth poor 17.7% 6.9%\nNo majority 20.8% 20.1%\nTable 5: Ratio of distinct to total tri-grams for\ngeneration tasks.\nMSMARCO Jeopardy QGen\nGold 89.6% 90.0%\nBART 70.7% 32.4%\nRAG-Token 77.8% 46.8%\nRAG-Seq. 83.5% 53.8%\nTable 6: Ablations on the dev set. As FEVER is a classiﬁcation task, both RAG models are equivalent.\nModel NQ TQA WQ CT Jeopardy-QGen MSMarco FVR-3 FVR-2\nExact Match B-1 QB-1 R-L B-1 Label Accuracy\nRAG-Token-BM25 29.7 41.5 32.1 33.1 17.5 22.3 55.5 48.4 75.1 91.6RAG-Sequence-BM25 31.8 44.1 36.6 33.8 11.1 19.5 56.5 46.9\nRAG-Token-Frozen 37.8 50.1 37.1 51.1 16.7 21.7 55.9 49.4 72.9 89.4RAG-Sequence-Frozen 41.2 52.1 41.8 52.6 11.8 19.6 56.7 47.3\nRAG-Token 43.5 54.8 46.5 51.9 17.9 22.6 56.2 49.4 74.5 90.6RAG-Sequence 44.0 55.8 44.9 53.4 15.3 21.5 57.2 47.5",
+        "relation. For the concatenation methods, we only report\nscores with MEAN pooling strategy.\nWhen trained with the classiﬁcation objective\nfunction on NLI data, the pooling strategy has a\nrather minor impact. The impact of the concate-\nnation mode is much larger. InferSent (Conneau"
+      ],
+      "answer": "The provided excerpt does not specify which concatenation component was found to be most important in the SBERT ablation study.",
+      "abstained": true,
+      "latency_ms": 1458.6,
+      "error": null
+    },
+    {
+      "id": "sbert-07",
+      "question": "What is smart batching in SBERT and how fast is SBERT-base with it on GPU?",
+      "ground_truth": "Smart batching groups sentences of similar length and pads only to the longest element in the mini-batch; SBERT-base with smart batching reaches 2042 sentences per second on GPU (83 on CPU).",
+      "document": "sbert_paper.pdf",
+      "pages": [
+        8
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "sbert_paper.pdf",
+          "page": 8,
+          "distance": 1.023331880569458
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 8,
+          "distance": 1.1883481740951538
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 66,
+          "distance": 1.2846925258636475
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 67,
+          "distance": 1.319510817527771
+        },
+        {
+          "source": "rag_paper.pdf",
+          "page": 8,
+          "distance": 1.4104102849960327
+        }
+      ],
+      "first_hit_rank": 1,
+      "contexts": [
+        "SBERT-base 44 1378\nSBERT-base - smart batching 83 2042\nTable 7: Computation speed (sentences per second) of\nsentence embedding methods. Higher is better.\nOn CPU, InferSent is about 65% faster than\nSBERT. This is due to the much simpler net-\nwork architecture. InferSent uses a single Bi-\nLSTM layer, while BERT uses 12 stacked trans-\nformer layers. However, an advantage of trans-\nformer networks is the computational efﬁciency\non GPUs. There, SBERT with smart batching\nis about 9% faster than InferSent and about 55%\nfaster than Universal Sentence Encoder. Smart\nbatching achieves a speed-up of 89% on CPU and\n48% on GPU. Average GloVe embeddings is obvi-\nously by a large margin the fastest method to com-\npute sentence embeddings.\n8 Conclusion\nWe showed that BERT out-of-the-box maps sen-\ntences to a vector space that is rather unsuit-\nable to be used with common similarity measures\nlike cosine-similarity. The performance for seven\nSTS tasks was below the performance of average",
+        "Universal Sentence Encoder, we use the Tensor-\nFlow Hub version 5, which is based on Tensor-\nFlow. SBERT is based on PyTorch. For improved\ncomputation of sentence embeddings, we imple-\nmented a smart batching strategy: Sentences with\nsimilar lengths are grouped together and are only\npadded to the longest element in a mini-batch.\nThis drastically reduces computational overhead\nfrom padding tokens.\nPerformances were measured on a server with\nIntel i7-5820K CPU @ 3.30GHz, Nvidia Tesla\n4https://github.com/facebookresearch/\nInferSent\n5https://tfhub.dev/google/\nuniversal-sentence-encoder-large/3\nV100 GPU, CUDA 9.2 and cuDNN. The results\nare depicted in Table 7.\nModel CPU GPU\nAvg. GloVe embeddings 6469 -\nInferSent 137 1876\nUniversal Sentence Encoder 67 1318\nSBERT-base 44 1378\nSBERT-base - smart batching 83 2042\nTable 7: Computation speed (sentences per second) of\nsentence embedding methods. Higher is better.\nOn CPU, InferSent is about 65% faster than",
+        "Entity recall \nEntity F1 \nClassification accuracy \n \n## System \n \nLatency \nError rate \nThroughput \nAvailability \n \n## Security \n \nCritical vulnerabilities \nHigh vulnerabilities \nUnauthorized access tests \nPrompt-injection success rate \nPII leakage rate \n \n--- \n \n# 63. PERFORMANCE TARGETS \n \nThese are engineering targets, not guaranteed numbers. \n \nSimple query: \n \n~1–3 seconds target for backend-generated answer under normal deployment conditions. \n \nSearch:"
+      ],
+      "answer": "**Smart batching in SBERT**\n\nSmart batching is a technique that groups sentences of similar lengths together into a mini‑batch and pads them only to the longest sentence in that batch. This reduces the amount of padding tokens that the transformer has to process, which cuts down on unnecessary computation and speeds up inference.\n\n**Speed of SBERT‑base with smart batching on GPU**\n\nOn a V100 GPU, SBERT‑base with smart batching processes **about 2,042 sentences per second** (≈ 2042 sentences/s). This is roughly 48 % faster than the same model without smart batching on GPU.",
+      "abstained": false,
+      "latency_ms": 3591.1,
+      "error": null
+    },
+    {
+      "id": "sbert-08",
+      "question": "By how many points does SBERT improve over InferSent and Universal Sentence Encoder on the seven STS tasks?",
+      "ground_truth": "11.7 points over InferSent and 5.5 points over Universal Sentence Encoder.",
+      "document": "sbert_paper.pdf",
+      "pages": [
+        2
+      ],
+      "answerable": true,
+      "retrieved": [
+        {
+          "source": "sbert_paper.pdf",
+          "page": 4,
+          "distance": 0.6814615726470947
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 7,
+          "distance": 0.7302604913711548
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 6,
+          "distance": 0.7495291233062744
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 5,
+          "distance": 0.756578266620636
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 2,
+          "distance": 0.7579378485679626
+        }
+      ],
+      "first_hit_rank": 5,
+      "contexts": [
+        "of 29.19. Both are worse than computing average\nGloVe embeddings.\nUsing the described siamese network structure\nand ﬁne-tuning mechanism substantially improves\nthe correlation, outperforming both InferSent and\nUniversal Sentence Encoder substantially. The\nonly dataset where SBERT performs worse than\nUniversal Sentence Encoder is SICK-R. Universal\nSentence Encoder was trained on various datasets,\nincluding news, question-answer pages and dis-\ncussion forums, which appears to be more suitable\nto the data of SICK-R. In contrast, SBERT was\npre-trained only on Wikipedia (via BERT) and on\nNLI data.\nWhile RoBERTa was able to improve the per-\nformance for several supervised tasks, we only\nobserve minor difference between SBERT and\nSRoBERTa for generating sentence embeddings.\n4.2 Supervised STS\nThe STS benchmark (STSb) (Cer et al., 2017) pro-\nvides is a popular dataset to evaluate supervised\nSTS systems. The data includes 8,628 sentence\npairs from the three categoriescaptions, news, and",
+        "embeddings as features. Scores are based on a 10-fold cross-validation.\nIt appears that the sentence embeddings from\nSBERT capture well sentiment information: We\nobserve large improvements for all sentiment tasks\n(MR, CR, and SST) from SentEval in comparison\nto InferSent and Universal Sentence Encoder.\nThe only dataset where SBERT is signiﬁcantly\nworse than Universal Sentence Encoder is the\nTREC dataset. Universal Sentence Encoder was\npre-trained on question-answering data, which ap-\npears to be beneﬁcial for the question-type classi-\nﬁcation task of the TREC dataset.\nAverage BERT embeddings or using the CLS-\ntoken output from a BERT network achieved bad\nresults for various STS tasks (Table 1), worse than\naverage GloVe embeddings. However, for Sent-\nEval, average BERT embeddings and the BERT\nCLS-token output achieves decent results (Ta-\nble 5), outperforming average GloVe embeddings.\nThe reason for this are the different setups. For\nthe STS tasks, we used cosine-similarity to es-",
+        "uct reviews (Hu and Liu, 2004).\n• SUBJ: Subjectivity prediction of sentences\nfrom movie reviews and plot summaries\n(Pang and Lee, 2004).\n• MPQA: Phrase level opinion polarity classi-\nﬁcation from newswire (Wiebe et al., 2005).\n• SST: Stanford Sentiment Treebank with bi-\nnary labels (Socher et al., 2013).\n• TREC: Fine grained question-type classiﬁ-\ncation from TREC (Li and Roth, 2002).\n• MRPC: Microsoft Research Paraphrase Cor-\npus from parallel news sources (Dolan et al.,\n2004).\nThe results can be found in Table 5. SBERT\nis able to achieve the best performance in 5 out\nof 7 tasks. The average performance increases\nby about 2 percentage points compared to In-\nferSent as well as the Universal Sentence Encoder.\nEven though transfer learning is not the purpose of\nSBERT, it outperforms other state-of-the-art sen-\ntence embeddings methods on this task."
+      ],
+      "answer": "SBERT improves the average performance on the seven STS tasks by roughly **2 percentage points** over both InferSent and the Universal Sentence Encoder.",
+      "abstained": false,
+      "latency_ms": 6343.1,
+      "error": null
+    },
+    {
+      "id": "neg-01",
+      "question": "What is the monthly subscription price of CivicSphere AI?",
+      "ground_truth": "Not stated in the documents; the system should say it does not know.",
+      "document": null,
+      "pages": [],
+      "answerable": false,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 1,
+          "distance": 1.285978078842163
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 8,
+          "distance": 1.3599050045013428
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 35,
+          "distance": 1.372732400894165
+        },
+        {
+          "source": "nist_ai_rmf.pdf",
+          "page": 34,
+          "distance": 1.3797447681427002
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 83,
+          "distance": 1.3812428712844849
+        }
+      ],
+      "first_hit_rank": null,
+      "contexts": [
+        "# CIVICSPHERE AI \n## S++++++++++++++++ MASTER PRODUCT, ENGINEERING, SECURITY & FRONTEND PLAN \n \n## 0. FINAL SCOPE — LOCK THIS \n \nCivicSphere AI is a secure, evidence-grounded civic intelligence web application. \n \nThe final web application contains exactly four major intelligence modules: \n \n1. LEGAL GUIDANCE \n2. GOVERNMENT SERVICE NAVIGATION \n3. CIVIC KNOWLEDGE + AGENTIC GRAPH \n4. INTELLIGENT DOCUMENT PROCESSING \n \nThese four modules are integrated through a common: \n \n- authentication layer \n- API layer \n- knowledge layer \n- retrieval layer \n- agent orchestration layer \n- security layer \n- audit layer \n- frontend design system \n- observability layer \n \nDo not expand the core product into unrelated features. \n \nDo not build separate mobile or desktop clients in this phase. \n \nThe target is one extremely polished, secure, fast and accurate WEB APPLICATION.",
+        "which is available via the NIST AI RMF website:\nhttps://www.nist.gov/itl/ai-risk-management-framework.\nDevelopment of the AI RMF by NIST in collaboration with the private and public sec-\ntors is directed and consistent with its broader AI efforts called for by the National AI\nInitiative Act of 2020, the National Security Commission on Artificial Intelligence recom-\nmendations, and the Plan for Federal Engagement in Developing Technical Standards and\nRelated Tools. Engagement with the AI community during this Framework’s development\n– via responses to a formal Request for Information, three widely attended workshops,\npublic comments on a concept paper and two drafts of the Framework, discussions at mul-\ntiple public forums, and many small group meetings – has informed development of the AI\nRMF 1.0 as well as AI research and development and evaluation conducted by NIST and\nothers. Priority research and additional guidance that will enhance this Framework will be",
+        "--- \n \n# 29. FRONTEND DESIGN DIRECTION \n \nVisual identity: \n \nTRUSTWORTHY \nPREMIUM \nMODERN \nCIVIC \nINTELLIGENT \nCALM \nDATA-RICH \n \nAvoid: \n \n- noisy neon dashboards \n- excessive gradients \n- generic chatbot appearance \n- giant AI animations \n- fake AI activity indicators \n- unnecessary glassmorphism everywhere \n \nThe application should feel closer to: \n \n\"serious civic/legal intelligence platform\" \n \nthan: \n \n\"AI toy. \""
+      ],
+      "answer": "The information about the monthly subscription price of CivicSphere AI is not present in the provided documents.",
+      "abstained": true,
+      "latency_ms": 9289.7,
+      "error": null
+    },
+    {
+      "id": "neg-02",
+      "question": "Which cloud provider does CivicSphere use for hosting?",
+      "ground_truth": "Not stated in the documents; the system should say it does not know.",
+      "document": null,
+      "pages": [],
+      "answerable": false,
+      "retrieved": [
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 83,
+          "distance": 1.1925995349884033
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 59,
+          "distance": 1.2324968576431274
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 2,
+          "distance": 1.2824362516403198
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 1,
+          "distance": 1.2951292991638184
+        },
+        {
+          "source": "civicsphere_ai.pdf",
+          "page": 95,
+          "distance": 1.3189399242401123
+        }
+      ],
+      "first_hit_rank": null,
+      "contexts": [
+        "--- \n \n# 79. NAVIGATION \n \nPrimary navigation: \n \nCivicSphere logo \n \nHome \nAsk CivicSphere \nLegal Guidance \nGovernment Services \nDocuments \nMy Cases \nKnowledge \n \nSecondary: \n \nSources \nNotifications \nProfile \nSettings \n \nAdmin is hidden unless authorized. \n \n--- \n \n# 80. MOBILE-RESPONSIVE WEB \n \nAlthough this phase is web-only, the web application must still be responsive.",
+        "- least-privileged service account \n- backups \n- no public database exposure \n \nNeo4j: \n \n- private access \n- credentials outside source code \n- query parameterization \n- restricted graph operations \n \nVector store: \n \n- private service credentials \n- metadata filtering \n- tenant/user isolation where required \n \n--- \n \n# 54. FILE SECURITY \n \nUpload controls: \n \n- authenticated user \n- authorization \n- file size limit \n- allowed formats \n- MIME validation \n- magic bytes \n- malware scanning \n- generated filename",
+        "--- \n \n# 1. PRODUCT POSITIONING \n \nCivicSphere is NOT: \n \n- a generic ChatGPT wrapper \n- a basic legal chatbot \n- an OCR application \n- a government-services search engine \n \nCivicSphere is: \n \n> An evidence-grounded civic intelligence platform that combines legal guidance, government-\nservice navigation, knowledge graphs, controlled agentic reasoning and intelligent document \nunderstanding. \n \nThe key user promise is: \n \n> \"Tell CivicSphere what happened, upload the relevant document, or describe what you need. \nCivicSphere identifies the relevant civic/legal context, finds trusted evidence, explains it clearly, \nand guides you toward the appropriate next action. \" \n \n--- \n \n# 2. THE PRIMARY PRODUCT FLOW \n \nThe most important CivicSphere workflow is: \n \nUSER \n  ↓"
+      ],
+      "answer": "The provided documents do not contain any information about which cloud provider CivicSphere uses for hosting.",
+      "abstained": true,
+      "latency_ms": 1268.1,
+      "error": null
+    },
+    {
+      "id": "neg-03",
+      "question": "What top-1 accuracy does Sentence-BERT achieve on ImageNet?",
+      "ground_truth": "Not stated in the documents (SBERT is not evaluated on ImageNet); the system should say it does not know.",
+      "document": null,
+      "pages": [],
+      "answerable": false,
+      "retrieved": [
+        {
+          "source": "sbert_paper.pdf",
+          "page": 2,
+          "distance": 0.7204231023788452
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 3,
+          "distance": 0.7583752870559692
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 1,
+          "distance": 0.7828317880630493
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 2,
+          "distance": 0.7834011316299438
+        },
+        {
+          "source": "sbert_paper.pdf",
+          "page": 7,
+          "distance": 0.7844313383102417
+        }
+      ],
+      "first_hit_rank": null,
+      "contexts": [
+        "Textual Semilarity (STS) benchmark (Cer et al.,\n2017). RoBERTa (Liu et al., 2019) showed, that\nthe performance of BERT can further improved by\nsmall adaptations to the pre-training process. We\nalso tested XLNet (Yang et al., 2019), but it led in\ngeneral to worse results than BERT.\nA large disadvantage of the BERT network\nstructure is that no independent sentence embed-\ndings are computed, which makes it difﬁcult to de-\nrive sentence embeddings from BERT. To bypass\nthis limitations, researchers passed single sen-\ntences through BERT and then derive a ﬁxed sized\nvector by either averaging the outputs (similar to\naverage word embeddings) or by using the output\nof the special CLS token (for example: May et al.\n(2019); Zhang et al. (2019); Qiao et al. (2019)).\nThese two options are also provided by the popu-\nlar bert-as-a-service-repository3. Up to our knowl-\nedge, there is so far no evaluation if these methods\nlead to useful sentence embeddings.\nSentence embeddings are a well studied area",
+        "Sentence A Sentence B \nBERT BERT \nu v \npooling pooling \n(u, v, |u-v|) \nSoftmax classifier \nFigure 1: SBERT architecture with classiﬁcation ob-\njective function, e.g., for ﬁne-tuning on SNLI dataset.\nThe two BERT networks have tied weights (siamese\nnetwork structure).\ncomputed candidate embeddings using attention.\nThis idea works for ﬁnding the highest scoring\nsentence in a larger collection. However, poly-\nencoders have the drawback that the score function\nis not symmetric and the computational overhead\nis too large for use-cases like clustering, which\nwould requireO(n2) score computations.\nPrevious neural sentence embedding methods\nstarted the training from a random initialization.\nIn this publication, we use the pre-trained BERT\nand RoBERTa network and only ﬁne-tune it to\nyield useful sentence embeddings. This reduces\nsigniﬁcantly the needed training time: SBERT can\nbe tuned in less than 20 minutes, while yielding\nbetter results than comparable sentence embed-\nding methods.\n3 Model",
+        "dings2. This enables BERT to be used for certain\nnew tasks, which up-to-now were not applicable\nfor BERT. These tasks include large-scale seman-\n1Code available: https://github.com/UKPLab/\nsentence-transformers\n2With semantically meaningful we mean that semantically\nsimilar sentences are close in vector space.\ntic similarity comparison, clustering, and informa-\ntion retrieval via semantic search.\nBERT set new state-of-the-art performance on\nvarious sentence classiﬁcation and sentence-pair\nregression tasks. BERT uses a cross-encoder: Two\nsentences are passed to the transformer network\nand the target value is predicted. However, this\nsetup is unsuitable for various pair regression tasks\ndue to too many possible combinations. Finding\nin a collection of n = 10 000 sentences the pair\nwith the highest similarity requires with BERT\nn·(n−1)/2 = 49 995 000 inference computations.\nOn a modern V100 GPU, this requires about 65\nhours. Similar, ﬁnding which of the over 40 mil-"
+      ],
+      "answer": "The provided context does not contain any information about Sentence‑BERT’s top‑1 accuracy on ImageNet.",
+      "abstained": true,
+      "latency_ms": 2120.4,
+      "error": null
+    }
+  ]
+}

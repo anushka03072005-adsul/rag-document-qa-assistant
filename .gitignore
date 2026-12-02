@@ -33,3 +33,9 @@ faiss_store/
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Evaluation artifacts
+eval/results/.baseline_index/
+# arXiv PDFs are fetched by eval/data/download.py, not redistributed
+eval/data/rag_paper.pdf
+eval/data/sbert_paper.pdf
