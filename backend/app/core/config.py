@@ -46,6 +46,21 @@ class Settings(BaseSettings):
     embedding_dim: int = 384  # must match the chunks.embedding column
     embedding_batch_size: int = 32
 
+    # Retrieval. mode: vector | hybrid | hybrid_rerank
+    retrieval_mode: str = "hybrid_rerank"
+    retrieval_top_k: int = 5  # chunks given to the LLM
+    retrieval_candidates: int = 20  # per search method, before fusion/reranking
+    rrf_k: int = 60  # standard RRF constant
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L6-v2"
+
+    # LLM (Groq). Same model as the legacy system, so Phase 4 compares retrieval, not models.
+    groq_api_key: str | None = None
+    llm_model: str = "openai/gpt-oss-20b"
+    llm_reasoning_effort: str = "low"
+    llm_temperature: float = 0.0
+    llm_max_tokens: int = 1024
+    history_turns: int = 6  # recent messages used to rewrite follow-up questions
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
