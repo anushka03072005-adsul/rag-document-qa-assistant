@@ -61,6 +61,17 @@ class Settings(BaseSettings):
     llm_max_tokens: int = 1024
     history_turns: int = 6  # recent messages used to rewrite follow-up questions
 
+    # Logging. format: text (readable, for dev) | json (one object per line, for log collectors)
+    log_level: str = "INFO"
+    log_format: str = "text"
+
+    # Rate limits (fixed windows, counted in Redis). They protect the free LLM
+    # quota and stop password guessing; set rate_limit_enabled=false to turn off.
+    rate_limit_enabled: bool = True
+    rate_limit_auth_per_minute: int = 10  # login/register/refresh, per client IP
+    rate_limit_questions_per_minute: int = 15  # chat questions, per user
+    rate_limit_uploads_per_hour: int = 30  # document uploads, per user
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]

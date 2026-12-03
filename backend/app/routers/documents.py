@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import uuid
 
-from fastapi import APIRouter, File, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 
-from app.deps import CurrentUser, DbSession, Membership
+from app.deps import CurrentUser, DbSession, Membership, limit_uploads
 from app.schemas.document import DocumentOut
 from app.services import documents as doc_service
 from app.services.storage import UploadRejected
@@ -14,7 +14,12 @@ router = APIRouter(prefix="/workspaces/{workspace_id}/documents", tags=["documen
 _NOT_FOUND = HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found")
 
 
-@router.post("", response_model=DocumentOut, status_code=status.HTTP_202_ACCEPTED)
+@router.post(
+    "",
+    response_model=DocumentOut,
+    status_code=status.HTTP_202_ACCEPTED,
+    dependencies=[Depends(limit_uploads)],
+)
 def upload_document(
     member: Membership, user: CurrentUser, db: DbSession, file: UploadFile = File(...)
 ) -> DocumentOut:

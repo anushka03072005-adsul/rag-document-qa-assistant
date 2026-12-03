@@ -9,11 +9,13 @@ from __future__ import annotations
 import uuid
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core import rate_limit
+from app.core.config import get_settings
 from app.core.security import InvalidToken, decode_token
 from app.db.session import get_db
 from app.models import User, WorkspaceMember, WorkspaceRole
@@ -64,3 +66,22 @@ def require_owner(member: Membership) -> WorkspaceMember:
 
 
 OwnerMembership = Annotated[WorkspaceMember, Depends(require_owner)]
+
+
+# ---------------------------------------------------------------- rate limits
+
+
+def limit_auth(request: Request) -> None:
+    """Per client IP: slows down password guessing and mass sign-ups."""
+    ip = request.client.host if request.client else "unknown"
+    rate_limit.check(f"auth:{ip}", get_settings().rate_limit_auth_per_minute, 60)
+
+
+def limit_questions(user: CurrentUser) -> None:
+    """Per user: each question costs LLM quota."""
+    rate_limit.check(f"ask:{user.id}", get_settings().rate_limit_questions_per_minute, 60)
+
+
+def limit_uploads(user: CurrentUser) -> None:
+    """Per user: each upload costs disk space and embedding time in the worker."""
+    rate_limit.check(f"upload:{user.id}", get_settings().rate_limit_uploads_per_hour, 3600)

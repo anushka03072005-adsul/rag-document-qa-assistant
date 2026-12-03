@@ -34,6 +34,9 @@ services:
       DATABASE_URL: postgresql+psycopg://docmind:${POSTGRES_PASSWORD:-docmind}@postgres:5432/docmind
       REDIS_URL: redis://redis:6379/0
       UPLOAD_DIR: /data/uploads
+      # Trust X-Forwarded-For from the nginx container, so rate limits see the real
+      # client IP. Safe here because port 8000 is only published on 127.0.0.1.
+      FORWARDED_ALLOW_IPS: "*"
     volumes: &backend-volumes
       - uploads:/data/uploads   # shared: api writes the PDF, worker reads it
       - models:/models          # Hugging Face model cache (downloaded once)

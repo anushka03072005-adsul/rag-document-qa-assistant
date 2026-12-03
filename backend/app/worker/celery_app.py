@@ -7,8 +7,10 @@
 from __future__ import annotations
 
 from celery import Celery
+from celery.signals import setup_logging
 
 from app.core.config import get_settings
+from app.core.logging import configure_logging
 
 celery_app = Celery("docmind", broker=get_settings().redis_url, include=["app.worker.tasks"])
 celery_app.conf.update(
@@ -20,3 +22,10 @@ celery_app.conf.update(
     worker_prefetch_multiplier=1,  # long tasks: don't let one worker hoard the queue
     broker_connection_retry_on_startup=True,
 )
+
+
+@setup_logging.connect
+def _setup_logging(**_: object) -> None:
+    """Use the API's log format in the worker too (instead of Celery's own)."""
+    settings = get_settings()
+    configure_logging(settings.log_level, settings.log_format)

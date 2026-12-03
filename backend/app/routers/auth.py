@@ -6,15 +6,18 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 
 from app.core.security import InvalidToken, decode_token
-from app.deps import CurrentUser, DbSession
+from app.deps import CurrentUser, DbSession, limit_auth
 from app.models import User
 from app.schemas.auth import RefreshRequest, RegisterRequest, TokenPair, UserOut
 from app.services import auth as auth_service
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
+# Unauthenticated endpoints are limited per IP (see deps.limit_auth).
+_limited = [Depends(limit_auth)]
 
-@router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
+
+@router.post("/register", response_model=UserOut, dependencies=_limited, status_code=status.HTTP_201_CREATED)
 def register(body: RegisterRequest, db: DbSession) -> User:
     try:
         return auth_service.register(db, body.email, body.password)
@@ -22,7 +25,7 @@ def register(body: RegisterRequest, db: DbSession) -> User:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email already registered") from None
 
 
-@router.post("/login", response_model=TokenPair)
+@router.post("/login", response_model=TokenPair, dependencies=_limited)
 def login(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: DbSession) -> TokenPair:
     """OAuth2 password form (field `username` = email) so Swagger's Authorize button works."""
     user = auth_service.authenticate(db, form.username, form.password)
@@ -35,7 +38,7 @@ def login(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: DbSession) 
     return auth_service.issue_tokens(user)
 
 
-@router.post("/refresh", response_model=TokenPair)
+@router.post("/refresh", response_model=TokenPair, dependencies=_limited)
 def refresh(body: RefreshRequest, db: DbSession) -> TokenPair:
     try:
         user_id = decode_token(body.refresh_token, "refresh")

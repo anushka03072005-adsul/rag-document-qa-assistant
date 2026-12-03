@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Literal
 
 import bcrypt
@@ -31,7 +31,7 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 def create_token(user_id: uuid.UUID, token_type: TokenType) -> str:
     settings = get_settings()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     ttl = (
         timedelta(minutes=settings.access_token_minutes)
         if token_type == "access"

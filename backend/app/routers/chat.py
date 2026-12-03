@@ -8,7 +8,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 
-from app.deps import CurrentUser, DbSession, Membership
+from app.deps import CurrentUser, DbSession, Membership, limit_questions
 from app.models import Conversation, Message
 from app.schemas.chat import (
     ConversationCreate,
@@ -57,7 +57,11 @@ def delete_conversation(conv: OwnConversation, db: DbSession) -> None:
     chat_service.delete_conversation(db, conv)
 
 
-@router.post("/conversations/{conversation_id}/messages", response_class=EventSourceResponse)
+@router.post(
+    "/conversations/{conversation_id}/messages",
+    response_class=EventSourceResponse,
+    dependencies=[Depends(limit_questions)],
+)
 def send_message(body: MessageCreate, conv: OwnConversation) -> Iterator[ServerSentEvent]:
     """Ask a question; the answer streams back as Server-Sent Events:
 
@@ -72,7 +76,7 @@ def send_message(body: MessageCreate, conv: OwnConversation) -> Iterator[ServerS
         yield ServerSentEvent(event=event, data=data)
 
 
-@router.post("/retrieve", response_model=list[RetrievedChunkOut])
+@router.post("/retrieve", response_model=list[RetrievedChunkOut], dependencies=[Depends(limit_questions)])
 def retrieve_chunks(body: RetrieveRequest, member: Membership, db: DbSession) -> list[RetrievedChunkOut]:
     """Retrieval only (no LLM): useful for debugging and evaluation."""
     results = retrieve(db, member.workspace_id, body.query, body.mode, body.top_k)
