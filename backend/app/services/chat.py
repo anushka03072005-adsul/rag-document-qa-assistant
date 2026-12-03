@@ -13,6 +13,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Any
 
+import groq
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -159,6 +160,13 @@ def stream_turn(
         except llm.LLMUnavailable:
             db.rollback()
             yield "error", {"detail": "The language model is not configured on the server."}
+        except groq.RateLimitError:
+            db.rollback()
+            log.warning("LLM rate limit hit (conversation %s)", conversation_id)
+            yield "error", {"detail": "The AI service is at its usage limit right now. Please try again in a few minutes."}
+        except groq.APIConnectionError:
+            db.rollback()
+            yield "error", {"detail": "Could not reach the AI service. Please try again."}
         except Exception:
             db.rollback()
             log.exception("chat turn failed (conversation %s)", conversation_id)

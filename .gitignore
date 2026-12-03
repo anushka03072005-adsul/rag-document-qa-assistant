@@ -42,3 +42,7 @@ eval/data/sbert_paper.pdf
 
 # Uploaded documents (local dev)
 storage/
+
+# frontend
+frontend/node_modules/
+frontend/dist/

@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Chart colour roles (dataviz reference palette, categorical slot 1). */
+.viz-root {
+  --series-1: #257de0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}

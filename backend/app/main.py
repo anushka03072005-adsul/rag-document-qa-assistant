@@ -11,7 +11,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_settings
-from app.routers import auth, chat, documents, health, workspaces
+from app.routers import auth, chat, documents, evals, health, workspaces
 
 log = logging.getLogger(__name__)
 
@@ -53,6 +53,7 @@ def create_app() -> FastAPI:
     app.include_router(workspaces.router)
     app.include_router(documents.router)
     app.include_router(chat.router)
+    app.include_router(evals.router)
     return app
 
 
