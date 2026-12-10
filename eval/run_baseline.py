@@ -28,7 +28,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import shutil
 import statistics
 import sys
@@ -53,17 +52,12 @@ from src.embedding import EmbeddingPipeline  # noqa: E402
 from src.search import RAGSearch  # noqa: E402
 from src.vectorstore import FaissVectorStore  # noqa: E402
 
+sys.path.insert(0, str(EVAL_DIR))
+from common import ABSTAIN_RE  # noqa: E402
+
 RETRIEVAL_K = 5  # for Hit@k / MRR
 ANSWER_TOP_K = 3  # what the legacy web app passed to search_and_summarize
 
-# Phrases the legacy prompt tends to produce when it declines.
-ABSTAIN_RE = re.compile(
-    r"not (?:be )?(?:found|present|available|mentioned|provided|contain|stated|specified|included)"
-    r"|(?:doesn't|does not|do not|don't) (?:contain|mention|provide|include|specify|state)"
-    r"|(?:i )?(?:don't|do not) know|no (?:relevant )?information|cannot (?:be )?(?:determined|answer)"
-    r"|no relevant documents",
-    re.IGNORECASE,
-)
 
 
 def build_index() -> int:

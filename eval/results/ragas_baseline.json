@@ -1,0 +1,275 @@
+{
+  "config": "baseline",
+  "created_at": "2026-12-03T13:14:14+00:00",
+  "judges": {
+    "faithfulness": "openai/gpt-oss-120b",
+    "context_recall": "openai/gpt-oss-120b",
+    "answer_relevancy": "openai/gpt-oss-20b + all-MiniLM-L6-v2"
+  },
+  "scores": {
+    "cs-01": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_recall": 1.0,
+      "answer": "The four major intelligence modules of CivicSphere AI are:\n\n1. **LEGAL GUIDANCE**  \n2. **GOVERNMENT SERVICE NAVIGATION**  \n3. **CIVIC KNOWLEDGE + AGENTIC GRAPH**  \n4. **INTELLIGENT DOCUMENT PROCESSING**"
+    },
+    "cs-02": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7036,
+      "context_recall": 1.0,
+      "answer": "CivicSphere starts with a **modular‑monolith** architecture.  \nThe design explicitly advises **not to create dozens of microservices** – the focus is on a single, modular codebase rather than a sprawling microservices ecosystem."
+    },
+    "cs-03": {
+      "faithfulness": 0.1667,
+      "answer_relevancy": 0.9435,
+      "context_recall": 1.0,
+      "answer": "The CivicSphere retrieval layer is built on top of the following databases and stores:\n\n- **PostgreSQL**\n- **Neo4j**\n- **Vector database** (for similarity search)\n- **Redis** (for caching)\n- **Object storage** (for storing large or unstructured data)\n\nThese are the primary data stores referenced in the provided context."
+    },
+    "cs-04": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_recall": 0.0,
+      "answer": "The provided documents do not contain any information about the frontend framework or state‑management libraries that CivicSphere plans to use."
+    },
+    "cs-05": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9632,
+      "context_recall": 1.0,
+      "answer": "The common CivicSphere API success response must include the following fields:\n\n| Field        | Description |\n|--------------|-------------|\n| **success**  | Boolean indicating the operation succeeded (e.g., `true`). |\n| **request_id** | Unique identifier for the request. |\n| **data**     | The payload returned by the API (empty object `{}` if none). |\n| **sources**  | Array of source references used to generate the response. |\n| **confidence** | Numeric confidence score (e.g., `0.0`). |\n| **warnings** | Array of warning messages, if any. |\n| **timestamp** | Timestamp of when the response was generated. |\n\nThese seven fields constitute the required structure for a successful CivicSphere API response."
+    },
+    "cs-06": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.4122,
+      "context_recall": 0.0,
+      "answer": "**Answer:**  \nCivicSphere should state that the information was not found in the provided documents."
+    },
+    "cs-07": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9286,
+      "context_recall": 1.0,
+      "answer": "CivicSphere’s hybrid retrieval combines **keyword retrieval, vector retrieval, graph retrieval, and metadata filtering**."
+    },
+    "cs-08": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9765,
+      "context_recall": 0.0,
+      "answer": "The provided documents do not list any specific verification statuses that a source can have in the CivicSphere source registry."
+    },
+    "cs-09": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9977,
+      "context_recall": 1.0,
+      "answer": "The specialist agents that report to the **Supervisor** in CivicSphere’s agent architecture are:\n\n- Legal Research Agent  \n- Government Service Agent  \n- Document Analysis Agent  \n- Knowledge Graph Agent  \n- Citation Verification Agent  \n- Safety Agent"
+    },
+    "cs-10": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_recall": 0.0,
+      "answer": "The information was not found in the provided documents."
+    },
+    "cs-11": {
+      "faithfulness": 0.8333,
+      "answer_relevancy": 1.0,
+      "context_recall": 1.0,
+      "answer": "The evidence confidence score bands defined in CivicSphere are:\n\n| Score Range | Evidence Confidence |\n|-------------|---------------------|\n| 0.90 – 1.00 | Strong evidence |\n| 0.75 – 0.89 | Good evidence |\n| 0.50 – 0.74 | Limited evidence |\n| Below 0.50  | Insufficient evidence |\n\nThese thresholds should be tuned against evaluation results."
+    },
+    "cs-12": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8959,
+      "context_recall": 1.0,
+      "answer": "The latency target for a simple query is **~1–3 seconds** for a backend‑generated answer under normal deployment conditions."
+    },
+    "cs-13": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9789,
+      "context_recall": 1.0,
+      "answer": "The RBAC defined for CivicSphere includes the following user roles:\n\n- **CITIZEN**  \n- **ADMIN**  \n- **KNOWLEDGE_EDITOR**  \n- **REVIEWER**  \n- **RESEARCHER**"
+    },
+    "nist-01": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8335,
+      "context_recall": 1.0,
+      "answer": "In the NIST AI Risk Management Framework (AI RMF), **risk is defined as the composite measure of an event’s probability of occurring and the magnitude or degree of the consequences of that event**.  The framework notes that the impacts (or consequences) of AI systems can be positive, negative, or both, and that risk, when considering negative impacts, is a function of the negative impact’s magnitude and the likelihood of the event."
+    },
+    "nist-02": {
+      "faithfulness": 0.2,
+      "answer_relevancy": 0.9621,
+      "context_recall": 1.0,
+      "answer": "The AI RMF Core is organized around four high‑level functions:\n\n1. **GOVERN**  \n2. **MAP**  \n3. **MEASURE**  \n4. **MANAGE**"
+    },
+    "nist-03": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9775,
+      "context_recall": 1.0,
+      "answer": "The cross‑cutting AI RMF function is **GOVERN**.  \nBeing cross‑cutting means that governance is not limited to a single step or area—it informs and is infused throughout the other three functions (MAP, MEASURE, and MANAGE). In other words, governance principles and decisions permeate all stages of the AI risk‑management process."
+    },
+    "nist-04": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9388,
+      "context_recall": 1.0,
+      "answer": "The NIST AI RMF identifies the following characteristics that make an AI system trustworthy:\n\n1. **Valid and reliable**  \n2. **Safe**  \n3. **Secure and resilient**  \n4. **Accountable and transparent**  \n5. **Explainable and interpretable**  \n6. **Privacy‑enhanced**  \n7. **Fair with harmful bias managed**"
+    },
+    "nist-05": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9813,
+      "context_recall": 1.0,
+      "answer": "The trustworthiness characteristic that is a necessary condition and serves as the base for the others is **Valid & Reliable**."
+    },
+    "nist-06": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_recall": 1.0,
+      "answer": "The three major categories of AI bias identified by NIST are:\n\n1. **Systemic bias**  \n2. **Computational and statistical bias**  \n3. **Human‑cognitive bias**"
+    },
+    "nist-07": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5884,
+      "context_recall": 1.0,
+      "answer": "According to the NIST AI RMF, the three concepts are distinct but complementary:\n\n| Characteristic | What it answers | What it focuses on |\n|----------------|-----------------|--------------------|\n| **Transparency** | “What happened” in the system | Provides information about design decisions, data, model structure, and how and when decisions were made. |\n| **Explainability** | “How” a decision was made | Offers a representation of the mechanisms underlying the AI’s operation. |\n| **Interpretability** | “Why” a decision was made and its meaning to the user | Gives the meaning of the AI’s output in the context of its intended purpose. |\n\nIn short, transparency tells you what occurred, explainability tells you the internal processes that produced the outcome, and interpretability tells you why that outcome matters to the user."
+    },
+    "nist-08": {
+      "faithfulness": 0.6667,
+      "answer_relevancy": 0.0,
+      "context_recall": 0.5,
+      "answer": "The context indicates that **residual risk** is defined as the *sum of all negative residual risks*, but the full definition is cut off in the provided excerpt. The document does not give the complete wording."
+    },
+    "nist-09": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_recall": 0.0,
+      "answer": "The provided context does not contain information about what should happen when an AI system presents unacceptable negative risk levels."
+    },
+    "nist-10": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "context_recall": 1.0,
+      "answer": "**Security** in the AI RMF refers to protecting an AI system’s confidentiality, integrity, and availability—preventing unauthorized access, data poisoning, adversarial attacks, or exfiltration of models or training data.  \n\n**Resilience** refers to an AI system’s ability to withstand unexpected adverse events or changes in its environment, maintain its functions and structure, and recover or degrade safely and gracefully when necessary.  \n\nIn short, security is about preventing or guarding against attacks, while resilience is about the system’s capacity to keep working (or return to normal) after an adverse event has occurred."
+    },
+    "nist-11": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8243,
+      "context_recall": 1.0,
+      "answer": "A **Current Profile** describes how AI is **currently** being managed and the risks associated with the present outcomes.  \nA **Target Profile** specifies the **desired or target** outcomes that must be achieved to meet the AI risk‑management goals.  \n\nComparing the two profiles reveals gaps between the present state and the desired state, which can then be addressed through action plans."
+    },
+    "nist-12": {
+      "faithfulness": 0.6667,
+      "answer_relevancy": 0.9645,
+      "context_recall": 1.0,
+      "answer": "No. The NIST AI RMF 1.0 explicitly states that it can be used to prioritize risk but does **not** prescribe a risk tolerance."
+    },
+    "nist-13": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_recall": 0.0,
+      "answer": "The provided context does not contain information about who the NIST Director was when AI RMF 1.0 was published."
+    },
+    "rag-01": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9616,
+      "context_recall": 1.0,
+      "answer": "In the RAG paper:\n\n- **Parametric memory** is the set of trainable parameters of the generation model (e.g., the BART encoder‑decoder).  \n- **Non‑parametric memory** is the retrieval index that stores a large collection of fixed‑size vectors (about 21 million 728‑dimensional vectors, totaling 15.3 billion values)."
+    },
+    "rag-02": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.978,
+      "context_recall": 1.0,
+      "answer": "**RAG‑Sequence vs. RAG‑Token – what changes?**\n\n| Feature | RAG‑Token | RAG‑Sequence |\n|---------|-----------|--------------|\n| **How documents are used** | For every output token the model marginalizes over the retrieved documents: <br>`p′θ(yi|x,y₁:i‑1) = Σ₍z∈top‑k(p(·|x))₎ pη(z|x) · pθ(yi|x,z,y₁:i‑1)` | The joint probability of the whole target sequence is considered; the marginalization is not broken into per‑token terms. |\n| **Decoding strategy** | The token‑wise probability `p′θ` can be plugged directly into a standard beam decoder, treating the model as a normal autoregressive seq2seq generator. | A different approximation of `argmax_y p(y|x)` is required; the likelihood does not decompose into conventional per‑token probabilities, so a different decoding procedure is used. |\n| **Effect of retrieval size** | Performance improves up to about 10 retrieved documents and then plateaus or slightly degrades. | Retrieval performance keeps improving as more documents are retrieved. |\n| **Special case** | When the target is a single token (e.g., a class label in sequence classification), the two variants become equivalent. | Same as above – they are equivalent when the target sequence length is one. |\n\nIn short, **RAG‑Token performs document marginalization at the token level and can be decoded with a standard beam search, whereas RAG‑Sequence treats the whole sequence jointly, requiring a different decoding approximation and showing a different sensitivity to the number of retrieved documents.**"
+    },
+    "rag-03": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_recall": 0.5,
+      "answer": "The context states that RAG’s retriever is the DPR (Dense Passage Retrieval) model. It does not specify which generator model is used, so that information is not provided in the documents."
+    },
+    "rag-04": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_recall": 0.0,
+      "answer": "I’m sorry, but the provided context does not contain any information about how the Wikipedia knowledge source for RAG was prepared or indexed."
+    },
+    "rag-05": {
+      "faithfulness": 0.6,
+      "answer_relevancy": 0.7156,
+      "context_recall": 1.0,
+      "answer": "The only part of a RAG model that is always updated during the end‑to‑end training run is the **generator** (the BART/T5 language model).  \nAll the other components – the retrieval side (the DPR encoder and its dense index) and the BM25 ranker – can be left **fixed**.  \n\nIn the experiments in the paper this is shown by the “Frozen” variants:\n\n* **RAG‑Token‑Frozen / RAG‑Sequence‑Frozen** – the DPR retriever is frozen (kept fixed) while the generator is fine‑tuned.  \n* In the regular **RAG‑Token / RAG‑Sequence** runs the retriever is also fine‑tuned along with the generator.  \n\nSo, in short: the generator is fine‑tuned; the retriever (DPR) and the BM25 ranker are the components that can be kept fixed."
+    },
+    "rag-06": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_recall": 0.0,
+      "answer": "I’m sorry, but the information about “Thorough Decoding” and “Fast Decoding” for RAG‑Sequence isn’t included in the provided context."
+    },
+    "rag-07": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_recall": 0.0,
+      "answer": "The exact match score for RAG‑Sequence on Natural Questions is not provided in the supplied context."
+    },
+    "rag-08": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8513,
+      "context_recall": 1.0,
+      "answer": "The index hot‑swapping experiment demonstrated that RAG’s knowledge can be updated simply by replacing its non‑parametric memory. When the model was queried with a “Who is {position}?” template on the NQ dataset, it achieved 70 % accuracy on 2016 world leaders using the 2016 index and 68 % on 2018 world leaders using the 2018 index. Accuracy dropped sharply when the index and the target year were mismatched (12 % with the 2018 index on 2016 leaders, 4 % with the 2016 index on 2018 leaders). This shows that swapping the index effectively updates the model’s world knowledge."
+    },
+    "rag-09": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7272,
+      "context_recall": 1.0,
+      "answer": "In the human evaluation of Jeopardy question generation, RAG was judged more factual than BART in **42.7 % of the evaluated pairs**."
+    },
+    "rag-10": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "context_recall": 0.0,
+      "answer": "The provided documents do not contain any information about the hardware that was used to train the RAG models."
+    },
+    "sbert-01": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8017,
+      "context_recall": 1.0,
+      "answer": "Plain BERT is built as a **cross‑encoder**: to judge the similarity of two sentences it must feed *both* sentences through the transformer at the same time and produce a single score.  \nBecause of this design, finding the most similar pair in a large set requires running the model on **every possible pair**. For a collection of \\(n\\) sentences you need \\(n\\!\\times\\!(n-1)/2\\) inferences. In the example, 10 000 sentences lead to almost 50 million forward passes, which on a modern GPU takes on the order of 60–70 hours.  \n\nThus plain BERT is computationally prohibitive for similarity search or clustering in large corpora, making it unsuitable for efficiently finding the most similar pair."
+    },
+    "sbert-02": {
+      "faithfulness": 0.6667,
+      "answer_relevancy": 1.0,
+      "context_recall": 1.0,
+      "answer": "SBERT takes only a few seconds—about **5 seconds** (≈5 s for embedding 10,000 sentences plus ≈0.01 s for the cosine‑similarity step) to find the most similar pair among 10,000 sentences."
+    },
+    "sbert-03": {
+      "faithfulness": 0.6,
+      "answer_relevancy": 0.8734,
+      "context_recall": 1.0,
+      "answer": "SBERT derives sentence embeddings by feeding each sentence into a **siamese network architecture built on top of BERT**.  In this setup two identical BERT encoders (sharing weights) process the two sentences, and the resulting fixed‑size vectors are then compared with a similarity measure (e.g., cosine similarity).  This siamese‑BERT structure is the key network design that produces the sentence embeddings used for downstream similarity tasks."
+    },
+    "sbert-04": {
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.9328,
+      "context_recall": 0.0,
+      "answer": "**Datasets used to fine‑tune SBERT on NLI**\n\n| Stage | Dataset(s) |\n|-------|------------|\n| **Pre‑training** (SBERT‑NLI) | **SNLI** and **Multi‑NLI** |\n| **Fine‑tuning** | **STSb** (STS benchmark) – the regression objective is applied on the STSb training set |\n\n**Hyper‑parameters reported for the fine‑tuning runs**\n\n| Hyper‑parameter | Value (as reported in the paper) |\n|-----------------|----------------------------------|\n| Number of random seeds | **10** (runs were averaged to reduce variance) |\n| Number of training epochs | **4** epochs (used for all BERT‑based systems) |\n| Objective function | **Regression** (cosine‑similarity between sentence embeddings) |\n| Optimizer / learning‑rate schedule | Not explicitly specified in the excerpt (the paper does not provide a learning‑rate value or scheduler). |\n| Pooling strategy | Not tied to the NLI fine‑tuning itself (the ablation study tested MEAN, MAX, CLS, but the final SBERT‑NLI models used the default pooling strategy from the paper). |\n\n**Summary**\n\nSBERT‑NLI was first pre‑trained on the SNLI and Multi‑NLI datasets. It was then fine‑tuned on the STSb dataset using a regression objective (cosine‑similarity). The experiments were run with 10 random seeds and trained for 4 epochs. No further hyper‑parameter values (e.g., learning‑rate, batch size) are provided in the supplied context."
+    },
+    "sbert-05": {
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.9785,
+      "context_recall": 1.0,
+      "answer": "The default pooling strategy used by SBERT is **MEAN pooling**."
+    },
+    "sbert-06": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "context_recall": 0.0,
+      "answer": "The provided excerpt does not specify which concatenation component was found to be most important in the SBERT ablation study."
+    },
+    "sbert-07": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8465,
+      "context_recall": 1.0,
+      "answer": "**Smart batching in SBERT**\n\nSmart batching is a technique that groups sentences of similar lengths together into a mini‑batch and pads them only to the longest sentence in that batch. This reduces the amount of padding tokens that the transformer has to process, which cuts down on unnecessary computation and speeds up inference.\n\n**Speed of SBERT‑base with smart batching on GPU**\n\nOn a V100 GPU, SBERT‑base with smart batching processes **about 2,042 sentences per second** (≈ 2042 sentences/s). This is roughly 48 % faster than the same model without smart batching on GPU."
+    },
+    "sbert-08": {
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9041,
+      "context_recall": 0.0,
+      "answer": "SBERT improves the average performance on the seven STS tasks by roughly **2 percentage points** over both InferSent and the Universal Sentence Encoder."
+    }
+  }
+}
