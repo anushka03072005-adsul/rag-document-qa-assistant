@@ -42,7 +42,7 @@ export function AnswerText({
               key={`c${m.index}-${i}`}
               onClick={() => onCite(cite)}
               title={`${cite.filename}, page ${cite.page_number}`}
-              className="mx-0.5 inline-flex items-center rounded-md bg-indigo-50 px-1.5 py-0.5 align-baseline text-xs font-medium text-indigo-700 ring-1 ring-indigo-200 hover:bg-indigo-100"
+              className="mx-0.5 inline-flex items-center rounded-md bg-brand-soft px-1.5 py-0.5 align-baseline text-xs font-medium text-brand-text ring-1 ring-brand-ring hover:bg-brand-soft-2"
             >
               {shortName(cite.filename)} p.{cite.page_number}
             </button>
@@ -50,7 +50,7 @@ export function AnswerText({
             <span
               key={`u${m.index}-${i}`}
               title="This citation could not be matched to a retrieved passage"
-              className="mx-0.5 rounded bg-amber-50 px-1 text-xs text-amber-800 line-through decoration-amber-400"
+              className="mx-0.5 rounded bg-warn-soft px-1 text-xs text-warn-text line-through decoration-warn"
             >
               {label}
             </span>

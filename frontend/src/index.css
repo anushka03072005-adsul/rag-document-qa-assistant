@@ -1,12 +1,142 @@
 @import "tailwindcss";
 
+/* Dark mode follows a `dark` class on <html> (set before first paint in index.html,
+   toggled by the header button), not only the OS setting, so users can choose. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colour roles. Components use these names (bg-surface, text-muted, bg-brand…)
+   instead of raw palette colours, so one set of classes works in both themes. */
+:root {
+  --canvas: #f6f5fb;
+  --surface: #ffffff;
+  --surface-2: #f1f0f8;
+  --line: #e6e4f0;
+  --line-strong: #d4d1e3;
+  --fg: #17142b;
+  --fg-2: #3f3b57;
+  --muted: #6b6785;
+  --subtle: #9a96b0;
+
+  --brand: #6d4aff;
+  --brand-2: #c026d3;
+  --brand-hover: #5b37f0;
+  --brand-soft: #efeaff;
+  --brand-soft-2: #e3dafe;
+  --brand-text: #5a36e6;
+  --brand-ring: #cfc2ff;
+
+  --ok: #047857;
+  --ok-soft: #dcfce7;
+  --ok-text: #065f46;
+  --warn: #d97706;
+  --warn-soft: #fef3c7;
+  --warn-text: #92400e;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --danger-line: #fecaca;
+  --danger-text: #991b1b;
+
+  --glow-1: rgba(124, 92, 255, 0.16);
+  --glow-2: rgba(217, 70, 239, 0.1);
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0c0a16;
+  --surface: #15121f;
+  --surface-2: #1e1a2c;
+  --line: #2a2540;
+  --line-strong: #3a3455;
+  --fg: #eeecf8;
+  --fg-2: #cdc9de;
+  --muted: #9b96b5;
+  --subtle: #6f6a8a;
+
+  --brand: #8b6cff;
+  --brand-2: #e052f0;
+  --brand-hover: #9d83ff;
+  --brand-soft: rgba(139, 108, 255, 0.14);
+  --brand-soft-2: rgba(139, 108, 255, 0.24);
+  --brand-text: #c4b5ff;
+  --brand-ring: rgba(139, 108, 255, 0.45);
+
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --ok-text: #6ee7b7;
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --warn-text: #fcd34d;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --danger-line: rgba(248, 113, 113, 0.35);
+  --danger-text: #fca5a5;
+
+  --glow-1: rgba(124, 92, 255, 0.22);
+  --glow-2: rgba(217, 70, 239, 0.12);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-2: var(--brand-soft-2);
+  --color-brand-text: var(--brand-text);
+  --color-brand-ring: var(--brand-ring);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-text: var(--ok-text);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-text: var(--warn-text);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+  --color-danger-text: var(--danger-text);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Soft brand-coloured glow behind the app, so pages aren't a flat grey. */
+.app-backdrop {
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(50rem 28rem at 100% 0%, var(--glow-2), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Gradient text for the logo and headings. */
+.text-gradient {
+  background-image: linear-gradient(90deg, var(--brand), var(--brand-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* Chart colour roles (dataviz reference palette, categorical slot 1). */
 .viz-root {
   --series-1: #257de0;
+}
+.dark .viz-root {
+  --series-1: #4f9bf0;
 }
 
 html,
 body,
 #root {
   height: 100%;
+}
+
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
 }

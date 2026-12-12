@@ -9,10 +9,10 @@ import { Button, EmptyState, ErrorBanner, FullPageSpinner, Spinner, formatBytes 
 const MAX_MB = 25; // matches the backend's MAX_UPLOAD_MB default
 
 const STATUS_STYLE: Record<DocumentStatus, string> = {
-  queued: "bg-slate-100 text-slate-700",
-  processing: "bg-amber-100 text-amber-800",
-  ready: "bg-emerald-100 text-emerald-800",
-  failed: "bg-red-100 text-red-800",
+  queued: "bg-surface-2 text-fg-2",
+  processing: "bg-warn-soft text-warn-text",
+  ready: "bg-ok-soft text-ok-text",
+  failed: "bg-danger-soft text-danger-text",
 };
 
 export function DocumentsPage() {
@@ -71,18 +71,19 @@ export function DocumentsPage() {
       ) : docs.data.length === 0 ? (
         <EmptyState title="No documents yet">Upload PDFs above. Once they are “ready” you can ask questions in Chat.</EmptyState>
       ) : (
-        <ul className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
           {docs.data.map((d) => (
-            <li key={d.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
+            <li key={d.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4 transition hover:bg-surface-2/60">
+              <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-danger-soft text-[10px] font-bold text-danger-text">PDF</span>
               <div className="min-w-0 flex-1">
                 <div className="truncate font-medium" title={d.filename}>
                   {d.filename}
                 </div>
-                <div className="text-xs text-slate-500">
+                <div className="text-xs text-muted">
                   {formatBytes(d.size_bytes)}
                   {d.page_count != null && ` · ${d.page_count} pages`}
                   {d.status === "ready" && ` · ${d.chunk_count} chunks`}
-                  {d.error && <span className="text-red-600"> · {d.error}</span>}
+                  {d.error && <span className="text-danger"> · {d.error}</span>}
                 </div>
               </div>
               <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_STYLE[d.status]}`}>
@@ -125,21 +126,28 @@ function DropZone({ busy, onFiles }: { busy: boolean; onFiles: (files: File[]) =
       }}
       onDragLeave={() => setOver(false)}
       onDrop={drop}
-      className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition ${
-        over ? "border-indigo-500 bg-indigo-50" : "border-slate-300 bg-white"
+      className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-12 text-center transition ${
+        over ? "scale-[1.01] border-brand bg-brand-soft" : "border-line-strong bg-surface/70 backdrop-blur-sm"
       }`}
     >
       {busy ? (
-        <div className="flex items-center gap-2 text-sm text-slate-600">
+        <div className="flex items-center gap-2 text-sm text-fg-2">
           <Spinner /> Uploading…
         </div>
       ) : (
         <>
-          <p className="text-sm text-slate-600">Drag and drop PDFs here, or</p>
+          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-brand to-brand-2 text-white shadow-lg shadow-brand/25">
+            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 16V4M7 9l5-5 5 5" />
+              <path d="M20 16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3" />
+            </svg>
+          </div>
+          <p className="text-base font-semibold text-fg">Drop PDFs here</p>
+          <p className="text-sm text-muted">or pick them from your computer</p>
           <Button variant="secondary" className="mt-3" onClick={() => input.current?.click()}>
             Choose files
           </Button>
-          <p className="mt-2 text-xs text-slate-400">PDF only, up to {MAX_MB} MB each</p>
+          <p className="mt-2 text-xs text-subtle">PDF only, up to {MAX_MB} MB each</p>
         </>
       )}
       <input

@@ -64,8 +64,10 @@ export function EvalPage() {
   return (
     <div className="viz-root mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Evaluation</h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-500">
+        <h1 className="text-3xl font-bold tracking-tight">
+          <span className="text-gradient">Evaluation</span> results
+        </h1>
+        <p className="mt-1 max-w-3xl text-sm text-muted">
           Every configuration answered the same 47-question golden set over 4 PDFs. Retrieval is scored against the known source page;
           answer quality is judged with RAGAS. Full method and analysis: <code className="text-xs">eval/RESULTS.md</code>.
         </p>
@@ -101,17 +103,17 @@ function KpiRow({ baseline, shipped }: { baseline?: EvalRun; shipped?: EvalRun }
         const delta = now != null && before != null ? now - before : null;
         const better = delta != null && delta !== 0 && (delta > 0) === m.higherIsBetter;
         return (
-          <div key={key} className="rounded-xl border border-slate-200 bg-white p-4" title={m.help}>
-            <div className="text-xs font-medium text-slate-500">{m.label}</div>
-            <div className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">{format(now, m.fmt)}</div>
+          <div key={key} className="rounded-2xl border border-line bg-surface p-5 shadow-sm" title={m.help}>
+            <div className="text-xs font-medium text-muted">{m.label}</div>
+            <div className="mt-1 text-3xl font-bold tabular-nums text-fg">{format(now, m.fmt)}</div>
             {delta != null && (
-              <div className="mt-1 flex items-center gap-1 text-xs text-slate-600">
+              <div className="mt-1 flex items-center gap-1 text-xs text-fg-2">
                 {/* direction arrow + words, so the change never relies on color alone */}
-                <span aria-hidden className={better ? "text-emerald-700" : delta === 0 ? "text-slate-400" : "text-red-700"}>
+                <span aria-hidden className={better ? "text-ok" : delta === 0 ? "text-subtle" : "text-danger"}>
                   {delta === 0 ? "■" : better ? "▲" : "▼"}
                 </span>
                 <span className="tabular-nums">{formatDelta(delta, m.fmt)}</span>
-                <span className="text-slate-400">vs baseline</span>
+                <span className="text-subtle">vs baseline</span>
               </div>
             )}
           </div>
@@ -140,25 +142,25 @@ function MetricChart({
   const axisMax = ticks[ticks.length - 1];
 
   return (
-    <section aria-labelledby="chart-title" className="rounded-xl border border-slate-200 bg-white p-5">
+    <section aria-labelledby="chart-title" className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
-          <h2 id="chart-title" className="font-medium text-slate-900">
+          <h2 id="chart-title" className="font-medium text-fg">
             {m.label} by configuration
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted">
             {m.help}. {m.higherIsBetter ? "Higher is better." : "Lower is better."}
           </p>
         </div>
         {/* One metric at a time: these have different scales and never share an axis. */}
-        <div role="radiogroup" aria-label="Metric" className="flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1">
+        <div role="radiogroup" aria-label="Metric" className="flex flex-wrap gap-1 rounded-lg bg-surface-2 p-1">
           {CHART_METRICS.map((k) => (
             <button
               key={k}
               role="radio"
               aria-checked={k === chartKey}
               onClick={() => onChange(k)}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium ${k === chartKey ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}
+              className={`rounded-md px-2.5 py-1 text-xs font-medium ${k === chartKey ? "bg-surface text-fg shadow-sm" : "text-fg-2 hover:text-fg"}`}
             >
               {METRICS.find((x) => x.key === k)!.label}
             </button>
@@ -172,33 +174,33 @@ function MetricChart({
           const isHover = hover === row.name;
           return (
             <div key={row.name} className="contents">
-              <div className="flex h-10 items-center text-right text-sm text-slate-700">
+              <div className="flex h-10 items-center text-right text-sm text-fg-2">
                 <span className="w-full truncate" title={row.label}>
                   {row.label}
                 </span>
               </div>
               <div
-                className="relative flex h-10 items-center border-l border-slate-300"
+                className="relative flex h-10 items-center border-l border-line-strong"
                 onMouseEnter={() => setHover(row.name)}
                 onMouseLeave={() => setHover(null)}
               >
                 {/* gridlines */}
                 {ticks.slice(1).map((t) => (
-                  <span key={t} aria-hidden className="absolute inset-y-0 w-px bg-slate-100" style={{ left: `${(t / axisMax) * 100}%` }} />
+                  <span key={t} aria-hidden className="absolute inset-y-0 w-px bg-surface-2" style={{ left: `${(t / axisMax) * 100}%` }} />
                 ))}
                 {row.v == null ? (
-                  <span className="relative pl-2 text-xs text-slate-400">not measured</span>
+                  <span className="relative pl-2 text-xs text-subtle">not measured</span>
                 ) : (
                   <>
                     <span
                       className="relative h-5 rounded-r transition-[width] duration-300"
                       style={{ width: `${pct}%`, background: "var(--series-1)", opacity: hover && !isHover ? 0.55 : 1 }}
                     />
-                    <span className="relative ml-2 text-xs font-medium tabular-nums text-slate-700">{format(row.v, m.fmt)}</span>
+                    <span className="relative ml-2 text-xs font-medium tabular-nums text-fg-2">{format(row.v, m.fmt)}</span>
                   </>
                 )}
                 {isHover && row.v != null && (
-                  <div role="tooltip" className="absolute bottom-full left-2 z-10 mb-1 whitespace-nowrap rounded-md bg-slate-900 px-2.5 py-1.5 text-xs text-white shadow-lg">
+                  <div role="tooltip" className="absolute bottom-full left-2 z-10 mb-1 whitespace-nowrap rounded-md bg-fg px-2.5 py-1.5 text-xs text-canvas shadow-lg">
                     <div className="font-medium">{row.label}</div>
                     <div className="tabular-nums">
                       {m.label}: {format(row.v, m.fmt)}
@@ -213,7 +215,7 @@ function MetricChart({
         })}
         {/* x axis */}
         <div />
-        <div className="relative mt-1 h-4 text-[11px] tabular-nums text-slate-500">
+        <div className="relative mt-1 h-4 text-[11px] tabular-nums text-muted">
           {ticks.map((t) => (
             <span key={t} className="absolute -translate-x-1/2" style={{ left: `${(t / axisMax) * 100}%` }}>
               {m.fmt === "sec" ? `${t / 1000}s` : m.fmt === "pct" ? `${t * 100}%` : t}
@@ -233,13 +235,13 @@ function niceTicks(maxMs: number): number[] {
 
 function MetricTable({ configs, byName }: { configs: typeof CONFIGS; byName: Map<string, EvalRun> }) {
   return (
-    <section aria-labelledby="table-title" className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <h2 id="table-title" className="border-b border-slate-200 px-5 py-3 font-medium">
+    <section aria-labelledby="table-title" className="overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
+      <h2 id="table-title" className="border-b border-line px-5 py-3 font-medium">
         All metrics
       </h2>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-slate-50 text-left text-xs text-slate-500">
+          <thead className="bg-surface-2 text-left text-xs text-muted">
             <tr>
               <th className="px-5 py-2 font-medium">Metric</th>
               {configs.map((c) => (
@@ -249,15 +251,15 @@ function MetricTable({ configs, byName }: { configs: typeof CONFIGS; byName: Map
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-line">
             {METRICS.map((m) => (
               <tr key={m.key}>
-                <th scope="row" className="px-5 py-2 text-left font-normal text-slate-700" title={m.help}>
+                <th scope="row" className="px-5 py-2 text-left font-normal text-fg-2" title={m.help}>
                   {m.label}
-                  <span className="ml-1 text-xs text-slate-400">{m.higherIsBetter ? "↑" : "↓"}</span>
+                  <span className="ml-1 text-xs text-subtle">{m.higherIsBetter ? "↑" : "↓"}</span>
                 </th>
                 {configs.map((c) => (
-                  <td key={c.name} className="px-4 py-2 text-right tabular-nums text-slate-900">
+                  <td key={c.name} className="px-4 py-2 text-right tabular-nums text-fg">
                     {format(num(byName.get(c.name), m.key), m.fmt)}
                   </td>
                 ))}
@@ -266,7 +268,7 @@ function MetricTable({ configs, byName }: { configs: typeof CONFIGS; byName: Map
           </tbody>
         </table>
       </div>
-      <p className="border-t border-slate-200 px-5 py-2 text-xs text-slate-500">
+      <p className="border-t border-line px-5 py-2 text-xs text-muted">
         RAGAS metrics are measured for the baseline and the shipped config (Groq free-tier quota); “–” means not measured.
       </p>
     </section>

@@ -42,7 +42,7 @@ export function ChatPage() {
     <div className="relative flex h-full">
       {/* Conversation sidebar (slides in on small screens) */}
       <aside
-        className={`absolute inset-y-0 left-0 z-20 w-64 shrink-0 border-r border-slate-200 bg-white transition-transform md:static md:translate-x-0 ${
+        className={`absolute inset-y-0 left-0 z-20 w-64 shrink-0 border-r border-line bg-surface/80 backdrop-blur-md transition-transform md:static md:translate-x-0 ${
           sidebarOpen ? "translate-x-0 shadow-xl" : "-translate-x-full"
         }`}
       >
@@ -51,7 +51,7 @@ export function ChatPage() {
             <Link
               to={`/w/${workspaceId}/chat`}
               onClick={() => setSidebarOpen(false)}
-              className="block rounded-lg border border-slate-300 px-3 py-2 text-center text-sm font-medium hover:bg-slate-50"
+              className="block rounded-xl bg-linear-to-r from-brand to-brand-2 px-3 py-2.5 text-center text-sm font-semibold text-white shadow-md shadow-brand/25 transition hover:brightness-110"
             >
               + New chat
             </Link>
@@ -64,7 +64,7 @@ export function ChatPage() {
             ) : convs.isError ? (
               <ErrorBanner error={convs.error} onRetry={() => convs.refetch()} />
             ) : convs.data.length === 0 ? (
-              <p className="px-2 text-sm text-slate-500">No conversations yet.</p>
+              <p className="px-2 text-sm text-muted">No conversations yet.</p>
             ) : (
               <ul className="space-y-0.5">
                 {convs.data.map((c) => (
@@ -72,8 +72,8 @@ export function ChatPage() {
                     <Link
                       to={`/w/${workspaceId}/chat/${c.id}`}
                       onClick={() => setSidebarOpen(false)}
-                      className={`min-w-0 flex-1 truncate rounded-md px-2.5 py-1.5 text-sm ${
-                        c.id === conversationId ? "bg-indigo-50 font-medium text-indigo-800" : "text-slate-700 hover:bg-slate-100"
+                      className={`min-w-0 flex-1 truncate rounded-lg px-3 py-2 text-sm transition ${
+                        c.id === conversationId ? "bg-brand-soft font-semibold text-brand-text" : "text-fg-2 hover:bg-surface-2"
                       }`}
                       title={c.title}
                     >
@@ -82,7 +82,7 @@ export function ChatPage() {
                     <button
                       aria-label={`Delete conversation ${c.title}`}
                       onClick={() => confirm("Delete this conversation?") && remove.mutate(c.id)}
-                      className="ml-1 rounded px-1.5 text-slate-400 opacity-0 hover:text-red-600 group-hover:opacity-100 focus:opacity-100"
+                      className="ml-1 rounded px-1.5 text-subtle opacity-0 hover:text-danger group-hover:opacity-100 focus:opacity-100"
                     >
                       ×
                     </button>
@@ -210,7 +210,7 @@ function ChatThread({
   const shown = messages.data ?? [];
   return (
     <section className="flex min-w-0 flex-1 flex-col">
-      <div className="flex items-center gap-2 border-b border-slate-200 bg-white px-3 py-2 md:hidden">
+      <div className="flex items-center gap-2 border-b border-line bg-surface px-3 py-2 md:hidden">
         <Button variant="ghost" className="px-2 py-1" onClick={onOpenSidebar}>
           ☰ Conversations
         </Button>
@@ -233,8 +233,8 @@ function ChatThread({
         </div>
       </div>
 
-      <form onSubmit={submit} className="border-t border-slate-200 bg-white px-4 py-3 sm:px-8">
-        <div className="mx-auto flex max-w-3xl items-end gap-2">
+      <form onSubmit={submit} className="px-4 pt-2 pb-4 sm:px-8">
+        <div className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border border-line bg-surface p-2 shadow-lg shadow-brand/5 focus-within:border-brand focus-within:ring-4 focus-within:ring-brand-ring/30">
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -243,14 +243,14 @@ function ChatThread({
             maxLength={4000}
             placeholder="Ask about your documents…  (Enter to send, Shift+Enter for a new line)"
             aria-label="Question"
-            className="max-h-40 min-h-[2.5rem] flex-1 resize-y rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+            className="max-h-40 min-h-[2.5rem] flex-1 resize-none bg-transparent px-2 py-2 text-sm text-fg outline-none placeholder:text-subtle"
           />
           <select
             value={mode}
             onChange={(e) => setMode(e.target.value as RetrievalMode)}
             aria-label="Retrieval mode"
             title="Retrieval mode"
-            className="hidden rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-600 sm:block"
+            className="hidden rounded-xl border border-line bg-surface-2 px-2 py-2 text-xs font-medium text-fg-2 outline-none sm:block"
           >
             {MODES.map((m) => (
               <option key={m.value} value={m.value}>
@@ -277,17 +277,17 @@ function MessageBubble({ message, onCite }: { message: Message; onCite: (c: Cita
   if (message.role === "user") {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-indigo-600 px-4 py-2.5 text-sm text-white">
+        <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-linear-to-br from-brand to-brand-2 px-4 py-2.5 text-sm text-white shadow-md shadow-brand/20">
           {message.content}
         </div>
       </div>
     );
   }
   return (
-    <div className="rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm">
+    <div className="rounded-2xl rounded-bl-md border border-line bg-surface px-5 py-4 text-sm text-fg shadow-sm">
       <AnswerText text={message.content} citations={message.citations ?? []} onCite={onCite} />
       {message.latency_ms != null && (
-        <div className="mt-2 text-xs text-slate-400">{(message.latency_ms / 1000).toFixed(1)} s</div>
+        <div className="mt-2 text-xs text-subtle">{(message.latency_ms / 1000).toFixed(1)} s</div>
       )}
     </div>
   );
@@ -297,18 +297,18 @@ function PendingBubble({ turn, streaming }: { turn: PendingTurn; streaming: bool
   return (
     <>
       <div className="flex justify-end">
-        <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-indigo-600 px-4 py-2.5 text-sm text-white">
+        <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-linear-to-br from-brand to-brand-2 px-4 py-2.5 text-sm text-white shadow-md shadow-brand/20">
           {turn.question}
         </div>
       </div>
-      <div className="rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm">
-        {turn.rewritten && <div className="mb-2 text-xs text-slate-400">Searching for: “{turn.rewritten}”</div>}
+      <div className="rounded-2xl rounded-bl-md border border-line bg-surface px-5 py-4 text-sm text-fg shadow-sm">
+        {turn.rewritten && <div className="mb-2 text-xs text-subtle">Searching for: “{turn.rewritten}”</div>}
         {turn.answer ? (
           // Citations become clickable once the answer is saved and verified.
           <div className="whitespace-pre-wrap break-words leading-relaxed">{turn.answer}</div>
         ) : (
           streaming && (
-            <div className="flex items-center gap-2 text-slate-500">
+            <div className="flex items-center gap-2 text-muted">
               <Spinner className="h-4 w-4" />
               {turn.sources.length ? `Read ${turn.sources.length} passages, writing answer…` : "Searching documents…"}
             </div>
@@ -334,20 +334,20 @@ function CitationPanel({ citation, onClose }: { citation: Citation; onClose: () 
     <aside
       role="dialog"
       aria-label="Citation"
-      className="absolute inset-y-0 right-0 z-30 flex w-full max-w-sm flex-col border-l border-slate-200 bg-white shadow-xl lg:static lg:shadow-none"
+      className="absolute inset-y-0 right-0 z-30 flex w-full max-w-sm flex-col border-l border-line bg-surface shadow-xl lg:static lg:shadow-none"
     >
-      <div className="flex items-start justify-between gap-2 border-b border-slate-200 px-4 py-3">
+      <div className="flex items-start justify-between gap-2 border-b border-line px-4 py-3">
         <div className="min-w-0">
           <div className="truncate text-sm font-medium" title={citation.filename}>
             {citation.filename}
           </div>
-          <div className="text-xs text-slate-500">Page {citation.page_number}</div>
+          <div className="text-xs text-muted">Page {citation.page_number}</div>
         </div>
-        <button onClick={onClose} aria-label="Close" className="rounded px-2 text-lg leading-none text-slate-400 hover:text-slate-700">
+        <button onClick={onClose} aria-label="Close" className="rounded px-2 text-lg leading-none text-subtle hover:text-fg-2">
           ×
         </button>
       </div>
-      <blockquote className="m-4 whitespace-pre-wrap border-l-4 border-indigo-200 pl-3 text-sm leading-relaxed text-slate-700">
+      <blockquote className="m-4 whitespace-pre-wrap border-l-4 border-brand-ring pl-3 text-sm leading-relaxed text-fg-2">
         {citation.snippet}
       </blockquote>
     </aside>

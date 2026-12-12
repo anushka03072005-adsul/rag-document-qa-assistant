@@ -4,7 +4,7 @@ import { workspaces } from "../api/endpoints";
 import { ErrorBanner } from "../components/ui";
 
 const tabClass = ({ isActive }: { isActive: boolean }) =>
-  `border-b-2 px-1 pb-2 text-sm font-medium ${isActive ? "border-indigo-600 text-indigo-700" : "border-transparent text-slate-500 hover:text-slate-800"}`;
+  `border-b-2 px-1 pb-2.5 text-sm font-semibold transition ${isActive ? "border-brand text-brand-text" : "border-transparent text-muted hover:text-fg"}`;
 
 /** Header + Chat/Documents tabs for one workspace. A non-member gets the API's 404. */
 export function WorkspaceLayout() {
@@ -20,8 +20,8 @@ export function WorkspaceLayout() {
   }
   return (
     <div className="flex h-full flex-col">
-      <div className="shrink-0 border-b border-slate-200 bg-white px-4 pt-3 sm:px-6">
-        <h1 className="truncate text-lg font-semibold">{ws.data?.name ?? "…"}</h1>
+      <div className="shrink-0 border-b border-line bg-surface/70 px-4 pt-4 backdrop-blur-md sm:px-6">
+        <h1 className="truncate text-xl font-bold tracking-tight">{ws.data?.name ?? "…"}</h1>
         <nav className="mt-2 flex gap-5">
           <NavLink to="chat" className={tabClass}>
             Chat
