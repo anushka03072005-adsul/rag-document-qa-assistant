@@ -1,254 +1,166 @@
-# RAG Document Q&A Assistant
+# DocMind
 
-A high-performance, full-stack Retrieval-Augmented Generation (RAG) Document Q&A system built with **FastAPI**, **FAISS**, **Sentence Transformers**, **LangChain**, and **Groq LLM**.
+**Ask questions about your PDFs and get answers that cite the exact page.**
+A multi-user document Q&A app: upload PDFs into a shared workspace, ask in plain
+language, and read a streamed answer whose every claim links back to its source
+page. Retrieval quality is measured, not assumed: see [Evaluation](#evaluation).
 
-This application allows users to upload multi-format documents (PDF, TXT, CSV, Excel, Word, JSON), automatically chunk and index them into a high-speed FAISS vector store using open-source Hugging Face embeddings (`all-MiniLM-L6-v2`), and perform semantic similarity search to generate precise, context-aware answers powered by Groq's ultra-fast LLM inference.
-
----
-
-## 1. Project Overview
-
-Traditional Large Language Models (LLMs) often hallucinate or lack access to domain-specific private documents. This project implements a local RAG architecture that bridges private document stores with modern LLMs. By retrieving the exact matching passages from local files and feeding them to Groq's LLM as context, the system provides accurate, verifiable, and fast document-based answers.
-
-The repository includes both an **interactive Web Application** (FastAPI backend + responsive HTML/CSS/JS frontend) and a **Command Line Interface (CLI)** script.
+FastAPI · PostgreSQL + pgvector · Celery + Redis · Sentence-Transformers · Groq LLM · React + TypeScript · Docker
 
 ---
 
-## 2. Features
+## Features
 
-- **Multi-Format Document Support**: Automatically parses `.pdf`, `.txt`, `.csv`, `.xlsx`, `.docx`, and `.json` documents.
-- **Dynamic Re-indexing**: Live background re-indexing upon document upload via the web interface without restarting the server.
-- **Ultra-Fast Vector Search**: Powered by Facebook AI Similarity Search (FAISS) and local `all-MiniLM-L6-v2` embeddings.
-- **Sub-Second LLM Generation**: Powered by Groq AI infrastructure (`openai/gpt-oss-20b` or `llama-3.3-70b-versatile`).
-- **Responsive Single-Page Frontend**: Drag-and-drop file uploader, real-time index status monitoring, and clean chat UI.
-- **Dual Interface**: Operate via browser-based UI or terminal CLI.
+- **Workspaces and teams.** Sign up, create workspaces, invite members. Every
+  query is scoped to one workspace, and outsiders get `404` for everything in it.
+- **Background ingestion.** Uploads return immediately. A Celery worker parses the
+  PDF page by page, chunks it, embeds it, and the UI shows *queued → processing → ready*.
+- **Hybrid retrieval with reranking.** pgvector similarity search and Postgres
+  full-text search are merged with Reciprocal Rank Fusion, then re-ordered by a
+  cross-encoder.
+- **Streamed answers with verified citations.** Tokens stream over Server-Sent
+  Events. Each citation is checked against the pages actually retrieved: verified
+  ones are clickable and show the source passage, and invented ones are flagged.
+- **Follow-up questions.** "What about the second one?" is rewritten into a
+  standalone question using the conversation history.
+- **Production basics.** Rate limiting, request-id logging, tests, CI, and a free
+  public deployment (Hugging Face Spaces + Neon Postgres).
 
----
+## Evaluation
 
-## 3. Architecture
+A hand-written golden set of 47 questions over 4 public PDFs (44 answerable, 3
+deliberately unanswerable), each labelled with the page that holds the answer.
+The same questions are run through the original prototype (**baseline**) and DocMind.
 
-```
-                                +---------------------------+
-                                | User Query / File Upload  |
-                                +-------------+-------------+
-                                              |
-                                              v
-                                +-------------+-------------+
-                                |  FastAPI Web App (REST)   |
-                                +-------------+-------------+
-                                              |
-                   +--------------------------+--------------------------+
-                   |                                                     |
-                   v                                                     v
-      +------------+------------+                           +------------+------------+
-      | Document Loader & Chunk   |                           |  FAISS Vector Store Query |
-      | (PyPDF, Text, Docx, etc.) |                           | (Cosine/L2 Similarity)    |
-      +------------+------------+                           +------------+------------+
-                   |                                                     |
-                   v                                                     v
-      +------------+------------+                           +------------+------------+
-      | SentenceTransformers     |                           | Top-K Relevant Passages   |
-      | (all-MiniLM-L6-v2)        |                           +------------+------------+
-      +------------+------------+                                        |
-                   |                                                     v
-                   v                                        +------------+------------+
-      +------------+------------+                           | Groq LLM Inference        |
-      | FAISS Index & Metadata    |                           | (Context + Question)      |
-      +-------------------------+                           +------------+------------+
-                                                                         |
-                                                                         v
-                                                            +------------+------------+
-                                                            | Verified Answer Response  |
-                                                            +-------------------------+
-```
+| Metric (44 answerable questions) | Baseline (FAISS prototype) | DocMind (hybrid + rerank) |
+|---|---|---|
+| Hit@1: correct page ranked first | 47.7% | **72.7%** |
+| Hit@5: correct page in the top 5 | 81.8% | **90.9%** |
+| MRR@5 | 0.606 | **0.818** |
+| Faithfulness (RAGAS): claims supported by the sources | 0.861 | **0.976** |
+| Context recall (RAGAS): answer facts present in retrieved text | 0.682 | **0.830** |
+| Answer relevancy (RAGAS) | 0.669 | 0.637 (about the same) |
+| Wrongly says "not found" | 25.0% | **11.4%** |
+| Correctly says "I don't know" (unanswerable) | 3/3 | 3/3 |
 
----
+Ablation: plain vector search (pgvector) matches the baseline, and adding
+keyword search with RRF alone doesn't help. **The cross-encoder reranker
+produces the gain.** Its cost is latency: re-ranking 20 candidates takes about
+3.7 s on a laptop CPU. The full results, per-document breakdown, latency and
+analysis are in [`eval/RESULTS.md`](eval/RESULTS.md).
 
-## 4. How RAG Works in This Project
+## Architecture
 
-1. **Ingestion & Loading**: Documents placed in the `data/` folder (or uploaded via UI) are ingested by format-specific document loaders.
-2. **Text Splitting**: Long documents are split into manageable passages (1000 characters with 200 overlap) using `RecursiveCharacterTextSplitter`.
-3. **Embedding Generation**: Passages are transformed into 384-dimensional dense vector representations using SentenceTransformers (`all-MiniLM-L6-v2`).
-4. **FAISS Indexing**: Embeddings and corresponding raw text metadata are stored in a FAISS FlatL2 index (`faiss_store/`).
-5. **Similarity Retrieval**: When a query is submitted, it is embedded into the vector space, and FAISS returns the top $K=3$ nearest document chunks.
-6. **Augmented Prompt Synthesis**: The retrieved chunks are synthesized into a grounded prompt context.
-7. **LLM Response**: Groq generates a concise, accurate answer strictly grounded in the retrieved text.
-
----
-
-## 5. Technology Stack
-
-- **Backend Framework**: [FastAPI](https://fastapi.tiangolo.com/) (Python 3.10+)
-- **Server**: [Uvicorn](https://www.uvicorn.org/)
-- **Vector Database**: [FAISS (faiss-cpu)](https://github.com/facebookresearch/faiss)
-- **Embeddings**: [Sentence-Transformers](https://www.sbert.net/) (`all-MiniLM-L6-v2`)
-- **LLM Orchestration**: [LangChain](https://www.langchain.com/) & [LangChain-Groq](https://python.langchain.com/docs/integrations/chat/groq/)
-- **LLM Engine**: [Groq AI Cloud](https://groq.com/)
-- **Document Parsers**: `pypdf`, `pymupdf`, `docx2txt`, `openpyxl`
-- **Frontend**: HTML5, Modern CSS3, JavaScript (Fetch API)
-
----
-
-## 6. Project Structure
-
-```
-RAG-Document-QA-Assistant/
-├── data/                       # Storage for source documents (.pdf, .txt, .docx, .csv, etc.)
-│   ├── CIVICSPHERE AI.pdf
-│   └── HYB-KALYAN updated ticket 18-19.pdf
-├── src/                        # Core RAG pipeline modules
-│   ├── __init__.py
-│   ├── data_loader.py          # Multi-format document loading logic
-│   ├── embedding.py            # SentenceTransformers text chunking & embedding
-│   ├── vectorstore.py          # FAISS vector store indexing, storage, and search
-│   └── search.py               # RAG end-to-end search & Groq LLM integration
-├── app.py                      # Interactive Command-Line (CLI) entrypoint
-├── web_app.py                  # FastAPI REST web server entrypoint
-├── index.html                  # Responsive Single-Page Frontend UI
-├── requirements.txt            # Python dependencies
-├── .env.example                # Environment variables template
-├── .gitignore                  # Git exclude rules
-└── README.md                   # Project documentation
+```mermaid
+flowchart LR
+    B[Browser<br/>React SPA] -->|HTTPS| W[nginx<br/>static files + /api proxy]
+    W -->|REST + SSE| A[FastAPI]
+    A -->|enqueue| R[(Redis)]
+    R --> K[Celery worker<br/>parse · chunk · embed]
+    K --> P[(Postgres<br/>+ pgvector)]
+    A --> P
+    A -->|rate-limit counters| R
+    A -->|answer| G[Groq LLM]
 ```
 
----
+**How a question is answered**
 
-## 7. Installation
+1. If there is history, the LLM rewrites the follow-up into a standalone question.
+2. The question is embedded (MiniLM-L6), then searched two ways *inside the
+   workspace only*: pgvector cosine search and Postgres full-text search, 20
+   candidates each.
+3. Reciprocal Rank Fusion merges the two lists using only ranks, so their
+   incomparable scores never need normalising.
+4. A cross-encoder reads each (question, passage) pair and re-orders them. The top 5 go to the LLM.
+5. The LLM must cite `[file.pdf, p. N]` after each fact. The answer streams to
+   the browser token by token.
+6. Citations are matched against the retrieved pages. The answer, citations and
+   latency are saved to the conversation.
 
-### Prerequisites
-- Python 3.10 or higher
-- Git
+## Run it locally
 
-### Steps
+You need Docker and a free [Groq API key](https://console.groq.com).
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/anushka03072005-adsul/rag-document-qa-assistant.git
-   cd rag-document-qa-assistant
-   ```
-
-2. **Create a Virtual Environment**:
-   ```bash
-   # On Windows
-   python -m venv .venv
-   .venv\Scripts\activate
-
-   # On macOS/Linux
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-3. **Install Dependencies**:
-   ```bash
-   pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
-
----
-
-## 8. Environment Variables
-
-The application requires a **Groq API Key** to perform LLM synthesis.
-
-1. Copy the example environment file:
-   ```bash
-   cp .env.example .env
-   ```
-2. Open `.env` and insert your API key from [Groq Console](https://console.groq.com):
-   ```env
-   GROQ_API_KEY=gsk_your_actual_groq_api_key_here
-   ```
-
----
-
-## 9. How to Run
-
-### Method 1: Web Application (FastAPI + UI)
-
-Start the Uvicorn server:
 ```bash
-uvicorn web_app:app --reload --host 127.0.0.1 --port 8000
+cp .env.example .env        # set GROQ_API_KEY and JWT_SECRET
+docker compose up -d --build
 ```
 
-Open your browser and navigate to:
-👉 **`http://127.0.0.1:8000`**
+Open <http://localhost:8080>. API docs are at <http://localhost:8000/docs>.
 
-### Method 2: Command Line Interface (CLI)
+<details>
+<summary>Development mode (hot reload)</summary>
 
-Run the CLI script directly in your terminal:
 ```bash
-python app.py
+docker compose up -d postgres redis
+cd backend
+python -m venv .venv && .venv/Scripts/activate      # Linux/macOS: source .venv/bin/activate
+pip install -r requirements-dev.txt
+alembic upgrade head
+uvicorn app.main:app --reload                        # API on :8000
+celery -A app.worker.celery_app worker --pool=solo   # in another terminal
+
+cd ../frontend
+npm ci && npm run dev                                # UI on :5173, proxies /api to :8000
 ```
-Type your question when prompted to receive terminal output answers.
+</details>
 
----
+## Tests and CI
 
-## 10. How to Upload Documents
-
-1. **Via Web UI**:
-   - Navigate to `http://127.0.0.1:8000`.
-   - Drag and drop or browse for a document (`.pdf`, `.txt`, `.csv`, `.xlsx`, `.docx`, `.json`) in the upload panel.
-   - Click **Upload & Index**. The backend will automatically save the file to `data/` and rebuild the FAISS vector index.
-
-2. **Manual File Addition**:
-   - Place files directly into the `data/` directory.
-   - Restart the server or trigger the upload endpoint to refresh the vector store.
-
----
-
-## 11. Example Questions
-
-Once documents are loaded (e.g. `CIVICSPHERE AI.pdf`), you can ask questions like:
-- *"What is CIVICSPHERE AI and what core problem does it solve?"*
-- *"Summarize the key objectives outlined in the loaded documents."*
-- *"What are the technical requirements and architecture details mentioned?"*
-
----
-
-## 12. API Endpoints
-
-| Endpoint | Method | Description |
-| :--- | :--- | :--- |
-| `/` | `GET` | Serves the single-page HTML frontend (`index.html`) |
-| `/info` | `GET` | Returns vector store status, indexed chunk counts, and document list |
-| `/query` | `POST` | Submits a question `{ "question": "..." }` and returns `{ "answer": "..." }` |
-| `/upload` | `POST` | Accepts multipart file upload, saves to `data/`, and re-indexes FAISS |
-
----
-
-## 13. RAG Pipeline Flow
-
-```
-Document
-  ↓
-Document Loader (PyPDF / Text / CSV / Docx / JSON)
-  ↓
-Text Chunking (RecursiveCharacterTextSplitter: 1000 chars)
-  ↓
-Sentence Transformer Embeddings (all-MiniLM-L6-v2)
-  ↓
-FAISS Vector Store (FlatL2 Indexing)
-  ↓
-Similarity Search (Top K=3 matches)
-  ↓
-Retrieved Context Synthesis
-  ↓
-Groq LLM (Grounded Prompting)
-  ↓
-Final Verified Answer
+```bash
+cd backend && pytest
 ```
 
----
+The tests run against a separate `*_test` database, with fake embeddings
+and a stubbed LLM, so they need no model downloads and no API key. They cover
+workspace isolation (every route), retrieval staying inside its workspace in all
+three modes, upload validation, citation verification, the streamed chat turn,
+rate limits and error handling. GitHub Actions runs lint and tests against real
+Postgres + pgvector and Redis, and type-checks and builds the frontend
+([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
-## 14. Future Improvements
+## Deployment
 
-- [ ] **Hybrid Search**: Combine sparse keyword search (BM25) with dense vector search (FAISS).
-- [ ] **Conversational Memory**: Add multi-turn memory buffers for persistent chat sessions.
-- [ ] **Metadata Filtering**: Support filtering documents by category, date, or source file.
-- [ ] **Source Citation Highlighting**: Display exact page numbers and snippet citations in the web UI.
+The live demo runs for free on a **Hugging Face Docker Space** with a
+**Neon** Postgres database (pgvector included):
 
----
+- [`deploy/huggingface/Dockerfile`](deploy/huggingface/Dockerfile) builds one container
+  that runs nginx, the API, the Celery worker and a local Redis under supervisord.
+  Both ML models are downloaded at build time, so startup needs no downloads.
+- The database is external, so accounts, documents and chunks survive Space restarts.
+  The uploaded PDF files themselves aren't kept after a restart: their text and
+  vectors are already in the database.
+- Secrets (`GROQ_API_KEY`, `JWT_SECRET`, `DATABASE_URL`) are set as Space secrets,
+  never in the repository.
 
-## License
+Locally, or on any server with Docker, the same app runs as separate services
+with `docker compose up`.
 
-MIT License. Free for educational and open-source use.
+## Design decisions
+
+| Decision | Why |
+|---|---|
+| **pgvector instead of FAISS files** | Vectors live next to the rows they belong to, so the workspace filter, deletes (cascade) and backups are all ordinary SQL. There's no separate index file to keep in sync. |
+| **Hybrid search + RRF** | Embeddings miss exact terms (names, acronyms, numbers), and keyword search misses paraphrases. RRF merges them without score calibration. |
+| **Cross-encoder rerank on 20 candidates** | Much more precise than comparing embeddings, but too slow for the whole workspace, so it only re-orders the shortlist. This is where the measured gain comes from. |
+| **Chunks split per page** | Every chunk keeps an exact page number, which citations depend on. |
+| **Citations verified server-side** | The UI never links a page that wasn't retrieved, and invented citations are visible instead of silently trusted. |
+| **`404` instead of `403` for other workspaces** | It doesn't reveal that a workspace or document exists. |
+| **Celery for ingestion** | Parsing and embedding a large PDF takes seconds to minutes. The upload request returns `202` at once, and a crashed worker's task is redelivered (`acks_late`). |
+| **Redis rate limits that fail open** | Limits protect the free LLM quota and slow password guessing. If Redis is down, users aren't locked out. |
+| **Same model as the prototype (Groq `gpt-oss-20b`)** | The evaluation compares retrieval, not LLMs. |
+
+**Known trade-offs:**
+- Access tokens are kept in `localStorage`, which is simple but readable by XSS. An httpOnly-cookie refresh flow would be the next step.
+- Scanned PDFs need OCR, which isn't supported.
+- The free Groq tier limits daily usage.
+
+## Project structure
+
+```
+backend/     FastAPI app (routers → services → models), Celery worker, Alembic migrations, tests
+frontend/    React + Vite + TypeScript + Tailwind single-page app, nginx config
+eval/        golden set, evaluation runner, RAGAS judge, report → eval/RESULTS.md
+deploy/      single-container setup for the Hugging Face Space
+legacy/      the original FAISS prototype, kept unchanged as the evaluation baseline
+```

@@ -5,7 +5,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -71,6 +71,16 @@ class Settings(BaseSettings):
     rate_limit_auth_per_minute: int = 10  # login/register/refresh, per client IP
     rate_limit_questions_per_minute: int = 15  # chat questions, per user
     rate_limit_uploads_per_hour: int = 30  # document uploads, per user
+
+    @field_validator("database_url")
+    @classmethod
+    def _use_psycopg_driver(cls, v: str) -> str:
+        """Hosted databases (e.g. Neon) hand out postgres:// or postgresql:// URLs;
+        SQLAlchemy needs the driver named, so accept those and add it."""
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix):]
+        return v
 
     @property
     def cors_origin_list(self) -> list[str]:
