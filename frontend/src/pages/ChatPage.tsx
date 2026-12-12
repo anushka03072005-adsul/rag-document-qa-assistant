@@ -134,7 +134,11 @@ function ChatThread({
     enabled: Boolean(conversationId),
   });
 
-  useEffect(() => bottom.current?.scrollIntoView({ behavior: "smooth" }), [messages.data, pending?.answer]);
+  // Block body on purpose: newer browsers return a Promise from smooth scrollIntoView,
+  // and React would try to call a returned value as the effect's cleanup and crash.
+  useEffect(() => {
+    bottom.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages.data, pending?.answer]);
   useEffect(() => () => abort.current?.abort(), []);
 
   // A question typed on the "new chat" screen is carried over after we create the
