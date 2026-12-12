@@ -7,6 +7,9 @@ page. Retrieval quality is measured, not assumed: see [Evaluation](#evaluation).
 
 FastAPI · PostgreSQL + pgvector · Celery + Redis · Sentence-Transformers · Groq LLM · React + TypeScript · Docker
 
+**Live demo:** http://docmind-demo.indiasouthcentral.cloudapp.azure.com
+(runs on a student-credit VM that is switched off at night, so it may be offline)
+
 ---
 
 ## Features
@@ -23,8 +26,12 @@ FastAPI · PostgreSQL + pgvector · Celery + Redis · Sentence-Transformers · G
   ones are clickable and show the source passage, and invented ones are flagged.
 - **Follow-up questions.** "What about the second one?" is rewritten into a
   standalone question using the conversation history.
-- **Production basics.** Rate limiting, request-id logging, tests, CI, and a free
-  public deployment (Hugging Face Spaces + Neon Postgres).
+- **Evaluation dashboard.** An in-app page compares every retrieval configuration
+  on the golden-set metrics.
+- **Light and dark themes.** The theme follows the OS setting, can be toggled, and
+  is applied before the first paint.
+- **Production basics.** Rate limiting, request-id logging, tests, CI, and a public
+  deployment on an Azure VM.
 
 ## Evaluation
 
@@ -121,20 +128,27 @@ Postgres + pgvector and Redis, and type-checks and builds the frontend
 
 ## Deployment
 
-The live demo runs for free on a **Hugging Face Docker Space** with a
-**Neon** Postgres database (pgvector included):
+The live demo runs the same `docker compose` stack on one small **Azure VM**
+(Ubuntu 24.04, 2 vCPU, 4 GB RAM + 4 GB swap):
 
-- [`deploy/huggingface/Dockerfile`](deploy/huggingface/Dockerfile) builds one container
-  that runs nginx, the API, the Celery worker and a local Redis under supervisord.
-  Both ML models are downloaded at build time, so startup needs no downloads.
-- The database is external, so accounts, documents and chunks survive Space restarts.
-  The uploaded PDF files themselves aren't kept after a restart: their text and
-  vectors are already in the database.
-- Secrets (`GROQ_API_KEY`, `JWT_SECRET`, `DATABASE_URL`) are set as Space secrets,
-  never in the repository.
+```bash
+git clone https://github.com/anushka03072005-adsul/rag-document-qa-assistant.git docmind
+cd docmind && cp .env.example .env
+# in .env: GROQ_API_KEY, a new JWT_SECRET and POSTGRES_PASSWORD,
+#          WEB_BIND=0.0.0.0 and WEB_HOST_PORT=80 to publish the site
+docker compose up -d --build
+```
 
-Locally, or on any server with Docker, the same app runs as separate services
-with `docker compose up`.
+- Only port 80 (nginx) is public. The API, Postgres and Redis stay bound to the VM itself.
+- A systemd unit runs `docker compose up -d` at boot, so the app comes back after a restart.
+  To save credit, a cron job stops (deallocates) the VM every night. It uses the
+  VM's managed identity, whose permissions cover only that one VM.
+- On Azure, Docker's default MTU (1500) made HTTPS downloads from inside containers
+  hang. Setting MTU 1400 for the Docker daemon and the compose network fixed it.
+- Secrets exist only in the server's `.env` (mode 600), never in the repository.
+- `deploy/huggingface/` holds an alternative single-container image (nginx, API,
+  worker and Redis under supervisord) for a Hugging Face Docker Space with an
+  external Postgres such as Neon.
 
 ## Design decisions
 
@@ -161,6 +175,6 @@ with `docker compose up`.
 backend/     FastAPI app (routers → services → models), Celery worker, Alembic migrations, tests
 frontend/    React + Vite + TypeScript + Tailwind single-page app, nginx config
 eval/        golden set, evaluation runner, RAGAS judge, report → eval/RESULTS.md
-deploy/      single-container setup for the Hugging Face Space
+deploy/      alternative single-container image (Hugging Face Space)
 legacy/      the original FAISS prototype, kept unchanged as the evaluation baseline
 ```
