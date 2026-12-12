@@ -64,7 +64,8 @@ services:
     build: ./frontend
     image: docmind-web
     ports:
-      - "127.0.0.1:${WEB_HOST_PORT:-8080}:80"   # open http://localhost:8080
+      # WEB_BIND=0.0.0.0 on a server makes the site public (default: this machine only)
+      - "${WEB_BIND:-127.0.0.1}:${WEB_HOST_PORT:-8080}:80"   # open http://localhost:8080
     depends_on:
       - api
 
